@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[checkout]
+enabled = "POLICY_CHECKOUT_ENABLED"
+email_max_length = "POLICY_CHECKOUT_EMAIL_MAX_LENGTH"
+name_max_length = "POLICY_CHECKOUT_NAME_MAX_LENGTH"
+max_delivery_options = "POLICY_CHECKOUT_MAX_DELIVERY_OPTIONS"

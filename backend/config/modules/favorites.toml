@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[favorites]
+max_items = "POLICY_FAVORITES_MAX_ITEMS"
+product_id_max_length = "POLICY_FAVORITES_PRODUCT_ID_MAX_LENGTH"

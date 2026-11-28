@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[seller_orders]
+enabled = "POLICY_SELLER_ORDERS_ENABLED"
+page_size = "POLICY_SELLER_ORDERS_PAGE_SIZE"
+max_lines = "POLICY_SELLER_ORDERS_MAX_LINES"
+message_max_length = "POLICY_SELLER_ORDERS_MESSAGE_MAX_LENGTH"

@@ -1,0 +1,7 @@
+# Environment variable references; values belong in the project .env.
+
+[catalog]
+default_page_size = "POLICY_CATALOG_DEFAULT_PAGE_SIZE"
+max_page_size = "POLICY_CATALOG_MAX_PAGE_SIZE"
+featured_enabled = "POLICY_CATALOG_FEATURED_ENABLED"
+featured_collection_slug = "POLICY_CATALOG_FEATURED_COLLECTION_SLUG"

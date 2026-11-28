@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Loaded explicitly by fuzcake-setup after its active-data confirmation.
+services:
+  builtin-saleor-setup:
+    # Reuse the runtime settings, including DEBUG and any configured JWT keys.
+    # Do not introduce a separate production-mode configuration for management commands.
+    extends:
+      file: compose.yaml
+      service: saleor
+    environment:
+      CXTRA_BUILTIN_DATA_ACK: ${CXTRA_BUILTIN_DATA_ACK:-}
+      BUILTIN_SALEOR_ADMIN_EMAIL: ${BUILTIN_SALEOR_ADMIN_EMAIL:?Run devctl init}
+      BUILTIN_SALEOR_ADMIN_PASSWORD: ${BUILTIN_SALEOR_ADMIN_PASSWORD:?Run devctl init}
+      BUILTIN_CATALOG_APP_TOKEN: ${BUILTIN_CATALOG_APP_TOKEN:?Run devctl init}
+      BUILTIN_SHIPPING_APP_TOKEN: ${BUILTIN_SHIPPING_APP_TOKEN:?Run devctl init}
+      SALEOR_SHIPPING_APP_TOKEN: ${SALEOR_SHIPPING_APP_TOKEN:-}
+      BUILTIN_ORDERS_APP_TOKEN: ${BUILTIN_ORDERS_APP_TOKEN:?Run devctl init}
+      SALEOR_APP_TOKEN: ${SALEOR_APP_TOKEN:-}
+      SALEOR_ORDERS_APP_TOKEN: ${SALEOR_ORDERS_APP_TOKEN:-}
+      PLAYGROUND_ENABLED: 'False'
+      ENABLE_DEBUG_TOOLBAR: 'False'
+    volumes:
+      - ../scripts:/ops:ro
+    command: [python, manage.py, shell, -c, "exec(open('/ops/provision_builtin_saleor.py').read())"]
+    healthcheck:
+      test: [NONE]
+    restart: 'no'
+  builtin-sync-env:
+    image: ${PYTHON_IMAGE:-python:3.12-slim-bookworm}
+    user: '0:0'
+    environment:
+      CXTRA_BUILTIN_DATA_ACK: ${CXTRA_BUILTIN_DATA_ACK:-}
+      CXTRA_DASHBOARD_URL: ${CXTRA_DASHBOARD_URL:-}
+      SALEOR_APP_TOKEN: ${SALEOR_APP_TOKEN:-}
+      SALEOR_ORDERS_APP_TOKEN: ${SALEOR_ORDERS_APP_TOKEN:-}
+      SALEOR_SHIPPING_APP_TOKEN: ${SALEOR_SHIPPING_APP_TOKEN:-}
+    volumes:
+      - ..:/workspace
+    command: [python, /workspace/scripts/sync_builtin_env.py]
+    restart: 'no'
+  builtin-dataset:
+    image: ${COMPOSE_PROJECT_NAME:-cxtra}-backend:local
+    env_file:
+      - ../.env
+      - ../.env.fuzcake
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run devctl init}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-cxtra}:${POSTGRES_PASSWORD:?Run devctl init}@db:18473/cxtra
+      SALEOR_API_URL: http://saleor:18472/graphql/
+      SALEOR_APP_TOKEN: ${SALEOR_APP_TOKEN:-}
+      SALEOR_ORDERS_APP_TOKEN: ${SALEOR_ORDERS_APP_TOKEN:-}
+    volumes:
+      - cxtra-media:/app/media
+      - ../media/fuzcake/datas:/app/fuzcake-datas:ro
+    command: [python, manage.py, seed_fuzcake_accounts, --yes]
+    restart: 'no'

@@ -1,0 +1,4 @@
+# Environment variable references; values belong in the project .env.
+
+[grading]
+retention_policy_approved = "POLICY_GRADING_RETENTION_POLICY_APPROVED"

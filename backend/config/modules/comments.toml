@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[comments]
+enabled = "POLICY_COMMENTS_ENABLED"
+moderation_required = "POLICY_COMMENTS_MODERATION_REQUIRED"
+body_max_length = "POLICY_COMMENTS_BODY_MAX_LENGTH"
+posts_per_window = "POLICY_COMMENTS_POSTS_PER_WINDOW"
+window_seconds = "POLICY_COMMENTS_WINDOW_SECONDS"
+audit_retention_days = "POLICY_COMMENTS_AUDIT_RETENTION_DAYS"

@@ -1,0 +1,102 @@
+/* Copyright (C) 2026 rango-udi. SPDX-License-Identifier: AGPL-3.0-only */
+.advanced-search-form h3 {
+  margin-top: 0;
+}
+.advanced-search-form > label,
+.advanced-search-form fieldset > label {
+  display: block;
+  font-size: 0.76rem;
+  margin: 16px 0 7px;
+}
+.advanced-search-form input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #adb9a5;
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+}
+.advanced-search-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 22px 0;
+  min-width: 0;
+}
+.advanced-search-form legend {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.advanced-help {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 10px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.advanced-help svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.advanced-choices {
+  display: grid;
+  gap: 8px;
+  max-height: 240px;
+  overflow: auto;
+  margin-top: 12px;
+}
+.advanced-choices button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: var(--paper);
+  font-size: 0.78rem;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.advanced-choices button[aria-pressed="true"] {
+  background: #e5ebdd;
+  border-color: #687e66;
+}
+.advanced-choices svg {
+  flex-shrink: 0;
+}
+.advanced-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.advanced-actions button {
+  font-size: 0.75rem;
+}
+.advanced-error {
+  font-size: 0.8rem;
+  color: #803f30;
+  line-height: 1.8;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f3e6df;
+}
+.advanced-search-form {
+  animation: card-arrive 0.18s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .advanced-search-form,
+  .advanced-search-form * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

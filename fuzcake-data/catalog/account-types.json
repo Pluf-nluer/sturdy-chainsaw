@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "collection": "Fuzcake Universe",
+  "owner": "rango-udi",
+  "license": "CC-BY-4.0",
+  "account_types": [
+    {
+      "id": "fuzcake-account",
+      "name": "fuzcake account",
+      "kind": "platform-account",
+      "description": "A personal account for deployments using the fuzcake profile, created with an email address and a password. One identity can take part as a customer, a seller or an administrator according to the permissions granted on that deployment. Your identity and each platform's permissions remain separate, so future platforms can support the same account service without inheriting access to another platform's stores, orders or wallet.",
+      "registration_method": "email-and-password",
+      "email_required": true,
+      "current_identity_scope": "one-platform-installation",
+      "current_federation_status": "not-implemented",
+      "future_direction": "An independently operated account service may later offer standards-based sign-in for platforms developed by rango-udi. Each platform must trust a configured issuer, obtain the person's explicit agreement and maintain its own membership and permissions. Matching email addresses alone must never link identities.",
+      "roles": ["Customer", "Seller", "Admin"],
+      "fictional": true
+    }
+  ]
+}

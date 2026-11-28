@@ -1,0 +1,107 @@
+/* Copyright (C) 2026 rango-udi. SPDX-License-Identifier: AGPL-3.0-only */
+.security-field {
+  margin: 0 0 24px;
+}
+.security-field > label {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+}
+.security-field input {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 13px 15px;
+  border: 1px solid #aab7a9;
+  border-radius: 10px;
+  background: #fffef9;
+  color: var(--ink);
+  font: inherit;
+}
+.security-field .account-field-help {
+  margin: 10px 0 0;
+}
+.security-password {
+  position: relative;
+}
+.security-password input {
+  padding-right: 52px;
+}
+.security-password > button {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
+}
+.security-field-error {
+  color: #9b3525;
+  margin: 9px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.security-field input[aria-invalid="true"] {
+  border-color: #ad4c35;
+}
+.security-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #aabfac;
+  border-radius: 15px;
+  background: #edf3e9;
+  animation: card-arrive 180ms ease-out;
+}
+.security-notice svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.security-notice p {
+  margin: 0;
+  line-height: 1.8;
+  font-size: 0.87rem;
+}
+.security-send {
+  margin: 0 0 18px;
+}
+.security-owner {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+.security-other-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 24px;
+  font-size: 0.8rem;
+}
+.security-other-actions a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.security-app .account-success > .text-link {
+  margin-top: 24px;
+}
+@media (max-width: 600px) {
+  .security-app .site-header {
+    gap: 14px;
+  }
+  .security-app .site-wordmark {
+    font-size: 0.95rem;
+  }
+  .security-app .site-header > .text-link {
+    font-size: 0.75rem;
+  }
+  .security-app .security-wordmark-title,
+  .security-app .wordmark-divider {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .security-notice {
+    animation: none;
+  }
+}

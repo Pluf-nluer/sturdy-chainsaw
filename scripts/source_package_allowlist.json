@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "local_documents": [
+    ".local/AUTHORITY_AND_SCOPE.md",
+    ".local/BACKEND_AND_API.md",
+    ".local/CHECKLISTS.md",
+    ".local/COMMERCE_AND_MONEY.md",
+    ".local/CONFIGURATION_AND_OPERATIONS.md",
+    ".local/DEVELOPMENT_PRINCIPLES.md",
+    ".local/DOCUMENTATION_AND_HISTORY.md",
+    ".local/DOMAIN_CONTRACTS.md",
+    ".local/EXAMPLES.md",
+    ".local/FRONTEND.md",
+    ".local/GRADING_STORAGE_AND_AUCTIONS.md",
+    ".local/IDENTITY_PRIVACY_AND_ACTIVITY.md",
+    ".local/IMPLEMENTATION_WORKFLOW.md",
+    ".local/INDEX.md",
+    ".local/LESSONS_LEARNED.md",
+    ".local/MIGRATION_PROVENANCE.md",
+    ".local/PROJECT_MAP.md",
+    ".local/REVIEW_CHECKLIST.md",
+    ".local/RULE_COVERAGE.md",
+    ".local/RULE_MAINTENANCE.md",
+    ".local/VALIDATION_AND_HANDOVER.md"
+  ]
+}

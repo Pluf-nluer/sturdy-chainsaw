@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[seller_reviews]
+enabled = "POLICY_SELLER_REVIEWS_ENABLED"
+body_max_length = "POLICY_SELLER_REVIEWS_BODY_MAX_LENGTH"
+page_size = "POLICY_SELLER_REVIEWS_PAGE_SIZE"
+max_updates = "POLICY_SELLER_REVIEWS_MAX_UPDATES"

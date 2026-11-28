@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Only for destroy: no application env_file, required secrets, health or policy.
+# --project-name and --remove-orphans select the existing project's containers.
+services:
+  teardown:
+    image: busybox:1.37
+    # Reference every declared volume so model resolution retains all resources.
+    # This service is never started by destroy.
+    volumes:
+      - postgres-data:/data/postgres:ro
+      - cache-data:/data/cache:ro
+      - cxtra-media:/data/cxtra-media:ro
+      - saleor-media:/data/saleor-media:ro
+      - cxtra-activity:/data/activity:ro
+volumes:
+  postgres-data:
+  cache-data:
+  cxtra-media:
+  saleor-media:
+  cxtra-activity:

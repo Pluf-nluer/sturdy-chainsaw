@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+
+# Preserve the original uploaded catalog bytes.
+/media/fuzcake/datas/cardList_en.json -text
+
+# Preserve licensed upstream assets and rendered composition bytes on every platform.
+/fuzcake-data/assets/** -text
+/frontend-fuzcake-v1/public/licenses/** -text
+/frontend-fuzcake-v1/**/*.js text eol=lf
+/frontend-fuzcake-v1/**/*.jsx text eol=lf
+/frontend-fuzcake-v1/**/*.mjs text eol=lf
+/frontend-fuzcake-v1/**/*.css text eol=lf
+
+# Upstream OFL notices keep their original CRLF and spaces; hashes verify their bytes.
+/fuzcake-data/assets/fonts/*/OFL.txt -whitespace
+/frontend-fuzcake-v1/public/licenses/fonts/*/OFL.txt -whitespace

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "usage": "Fictional display records only. A consuming setup creates account-owned methods with the current persona; these records never authorize access to another account or an external provider.",
+  "methods": [
+    {
+      "id": "treasurarity-bank-source",
+      "brand_id": "treasurarity-bank",
+      "kind": "bank-card",
+      "display_name": "Treasurarity Bank",
+      "fictional_holder": "John Atkinson",
+      "display_ending": "4821",
+      "reference": "FZ-SRC-0001",
+      "fictional": true,
+      "requires_external_verification": false,
+      "external_provider_connection": false
+    },
+    {
+      "id": "united-pantry-bank-source",
+      "brand_id": "united-pantry-bank",
+      "kind": "bank-card",
+      "display_name": "United Pantry Bank",
+      "fictional_holder": "Alex Bennett",
+      "display_ending": "7364",
+      "reference": "FZ-SRC-0002",
+      "fictional": true,
+      "requires_external_verification": false,
+      "external_provider_connection": false
+    },
+    {
+      "id": "delivas-bank-source",
+      "brand_id": "delivas-bank",
+      "kind": "bank-card",
+      "display_name": "Delivas Bank",
+      "fictional_holder": "Amelia Brooks",
+      "display_ending": "1958",
+      "reference": "FZ-SRC-0003",
+      "fictional": true,
+      "requires_external_verification": false,
+      "external_provider_connection": false
+    },
+    {
+      "id": "quantumgem-source",
+      "brand_id": "quantumgem",
+      "kind": "wallet",
+      "display_name": "QuantumGem",
+      "fictional_holder": "Benjamin Carter",
+      "display_ending": "6207",
+      "reference": "FZ-SRC-0004",
+      "fictional": true,
+      "requires_external_verification": false,
+      "external_provider_connection": false
+    },
+    {
+      "id": "onecard-source",
+      "brand_id": "onecard",
+      "kind": "wallet",
+      "display_name": "OneCard",
+      "fictional_holder": "Charlotte Davis",
+      "display_ending": "8493",
+      "reference": "FZ-SRC-0005",
+      "fictional": true,
+      "requires_external_verification": false,
+      "external_provider_connection": false
+    },
+    {
+      "id": "velvetr-source",
+      "brand_id": "velvetr",
+      "kind": "wallet",
+      "display_name": "VelvetR",
+      "fictional_holder": "Daniel Edwards",
+      "display_ending": "3106",
+      "reference": "FZ-SRC-0006",
+      "fictional": true,
+      "requires_external_verification": false,
+      "external_provider_connection": false
+    },
+    {
+      "id": "limy-source",
+      "brand_id": "limy",
+      "kind": "wallet",
+      "display_name": "Limy",
+      "fictional_holder": "Eleanor Foster",
+      "display_ending": "5742",
+      "reference": "FZ-SRC-0007",
+      "fictional": true,
+      "requires_external_verification": false,
+      "external_provider_connection": false
+    }
+  ]
+}

@@ -1,0 +1,5150 @@
+type Query {
+  managedProductMedia(id: UUID!): [ProductMedia!]!
+  myManagedProducts(first: Int, afterId: UUID): [ManagedProductType!]!
+  managedProducts(first: Int, afterId: UUID, storeId: Int): [ManagedProductType!]!
+  managementAccess: ManagementAccess!
+  adminProducts(first: Int, after: String, search: String): AdminProductPage
+  managementProductTypes: [CatalogOption!]!
+  managementWarehouses: [CatalogOption!]!
+  storeProducts(slug: String!, first: Int, afterId: UUID): StoreProductPage!
+  myStoreStatusHistory(first: Int, beforeId: ID): StoreStatusHistory!
+  adminStoreStatusHistory(storeId: ID!, first: Int, beforeId: ID): AdminStoreStatusHistory!
+  stores(search: String, first: Int, afterId: Int): [StoreType!]!
+  storeDirectory(search: String, first: Int, afterId: Int, seller: String, country: String, order: StoreDirectoryOrder = DIRECTORY, after: String, includeTotal: Boolean = false): StoreDirectoryPage!
+  storeCountries: [String!]!
+  store(slug: String!): StoreType
+  myStore: StoreType
+  adminStores(first: Int, afterId: Int): [StoreType!]!
+  myActivityAccess: ActivityAccess!
+  myActivityStatistics: ActivityStatisticsResult!
+  myCart: CartResult!
+  isFavorite(productId: ID!): Boolean!
+  favorites(first: Int, beforeId: Int): [FavoriteType!]!
+  categories(first: Int, after: String, parentId: ID): CategoryPage!
+  products(first: Int, after: String, search: String, categoryId: ID, minimumPrice: Decimal, maximumPrice: Decimal, stock: ProductStockFilter, order: ProductOrder = NAME_ASC, includeTotal: Boolean = false): ProductPage!
+  product(id: ID!): Product
+  catalogSearchCurrency: String
+  sellerApplicationQueue(status: String = "PENDING", first: Int, beforeId: ID): SellerApplicationQueuePage!
+  mySellerApplicationHistory(first: Int, beforeId: ID): SellerApplicationHistory!
+  adminSellerApplicationHistory(applicationId: ID!, first: Int, beforeId: ID): AdminSellerApplicationHistory!
+  sellerApplicationForReview(id: ID!): SellerApplicationType!
+  mySellerApplication: SellerApplicationType
+  sellerApplications(first: Int): [SellerApplicationType!]!
+  addresses(first: Int): [AddressType!]!
+  addressBook(first: Int, after: String, search: String, country: String, isDefault: Boolean, order: AddressBookOrder = DEFAULT_FIRST): AddressBookPage!
+  myAddress(id: Int!): AddressType!
+  me: UserType
+  loginMethods: [String!]!
+  featuredProducts(first: Int, after: String): ProductPage!
+  adminAccounts(first: Int, afterId: ID, search: String, active: Boolean, role: String): AdminAccountPage!
+  adminAccount(id: ID!): AdminAccount!
+  accountStatusHistory(userId: ID!, first: Int, beforeId: ID): AccountStatusPage!
+  productComments(productId: ID!, parentId: ID, first: Int, afterId: ID): ProductCommentPage!
+  myProductComments(first: Int, beforeId: ID): ProductCommentPage!
+  adminProductComments(first: Int, beforeId: ID, status: String, productId: ID): ProductCommentPage!
+  productCommentHistory(commentId: ID!, first: Int, beforeId: ID): ModerationHistoryPage!
+  myViolationReports(first: Int, beforeId: ID): MyViolationReportPage!
+  myViolationReport(id: ID!): ViolationReportType!
+  adminViolationReports(first: Int, beforeId: ID, status: String, targetKind: String): AdminViolationReportPage!
+  adminViolationReport(id: ID!): AdminViolationReportType!
+  violationReportHistory(reportId: ID!, first: Int, beforeId: ID): ReportDecisionPage!
+  myCheckout(auctionOfferId: UUID): CheckoutResult!
+  adminBuyingRequests(hidden: Boolean, first: Int, beforeId: ID): BuyingPostPage!
+  adminBuyingRequestModeration(id: ID!, first: Int, beforeId: ID): BuyingModerationHistoryPage!
+  adminReportedProposalModeration(reportId: ID!, first: Int, beforeId: ID): BuyingModerationHistoryPage!
+  buyingRequests(first: Int, beforeId: ID): BuyingPostPage!
+  myBuyingRequests(first: Int, beforeId: ID): BuyingPostPage!
+  buyingRequest(id: ID!): BuyingPost!
+  buyingRequestProposals(requestId: ID!, first: Int, beforeId: ID): BuyingProposalPage!
+  myBuyingProposals(first: Int, beforeId: ID): BuyingProposalPage!
+  gradingPackages(organization: String, currency: String, first: Int, beforeId: ID): GradingPackagePage!
+  gradingPackage(code: String!): GradingPackage!
+  compareGradingPackages(codes: [String!]!, cards: Int!, declaredValuePerCard: Decimal): GradingComparison!
+  adminGradingPackages(first: Int, beforeId: ID): GradingPackagePage!
+  gradingPackageHistory(code: String!, first: Int, beforeId: ID): GradingPackageHistoryPage!
+  myGradingSubmissions(first: Int, beforeId: ID, status: String): GradingSubmissionPage!
+  myGradingSubmission(id: ID!): GradingSubmission!
+  myGradingSubmissionHistory(id: ID!, first: Int, beforeId: ID): GradingSubmissionHistoryPage!
+  adminGradingSubmissions(first: Int, beforeId: ID, status: String): AdminGradingSubmissionPage!
+  adminGradingSubmission(id: ID!): AdminGradingSubmission!
+  adminGradingSubmissionHistory(id: ID!, first: Int, beforeId: ID): GradingSubmissionHistoryPage!
+  myGradingReceipt(id: ID!): IntakeReceipt
+  adminGradingReceipt(id: ID!): IntakeReceipt
+  myGradingReceiptHistory(id: ID!, first: Int, beforeId: ID): IntakeReceiptPage!
+  adminGradingReceiptHistory(id: ID!, first: Int, beforeId: ID): IntakeReceiptPage!
+  gradingBatchCandidates(packageCode: String, first: Int, beforeId: ID): BatchCandidatePage!
+  adminGradingBatches(status: String, first: Int, beforeId: ID): GradingBatchPage!
+  myGradingBatches(status: String, first: Int, beforeId: ID): GradingBatchPage!
+  adminGradingBatch(id: ID!): AdminGradingBatch!
+  myGradingBatch(id: ID!): GradingBatch!
+  adminGradingBatchHistory(id: ID!, first: Int, beforeId: ID): AdminBatchHistoryPage!
+  myGradingBatchHistory(id: ID!, first: Int, beforeId: ID): BatchHistoryPage!
+  myGradingCases(status: String, kind: String, shipmentLeg: String, first: Int, beforeId: ID): GradingCasePage!
+  adminGradingCases(status: String, kind: String, shipmentLeg: String, first: Int, beforeId: ID): AdminGradingCasePage!
+  myGradingCase(id: ID!): GradingCase!
+  adminGradingCase(id: ID!): AdminGradingCase!
+  myGradingCaseHistory(id: ID!, first: Int, beforeId: ID): GradingCaseHistoryPage!
+  adminGradingCaseHistory(id: ID!, first: Int, beforeId: ID): AdminGradingCaseHistoryPage!
+  myPendingOrderPlacement: BuyerOrderPlacement
+  myOrders(first: Int, beforeId: ID, after: String, filter: BuyerOrderHistoryFilter, order: BuyerOrderHistoryOrder): BuyerOrderPage!
+  myOrder(id: ID!): BuyerOrder!
+  myOrderPlacement(clientReference: UUID!): BuyerOrderPlacement!
+  myOrderDelivery(id: ID!): BuyerOrderDelivery
+  myOrderReceipt(id: ID!): BuyerOrderReceipt
+  adminDemoOrders(first: Int, beforeId: ID): DemoOrderPage!
+  adminDemoShipments(orderId: ID!): [DemoShipmentType!]!
+  myDemoShipments(orderId: ID!): [DemoShipmentType!]!
+  mySandboxPayments(orderId: ID!): [SandboxPaymentType!]!
+  myGradingResults(submissionId: ID!): [GradingResult!]!
+  adminGradingResults(submissionId: ID!): [AdminGradingResult!]!
+  sellerReviews(storeSlug: String!, first: Int, beforeId: ID): SellerReviewPage!
+  sellerReputation(storeSlug: String!): SellerReputation!
+  mySellerReviews(first: Int, beforeId: ID): SellerReviewPage!
+  myStoreReviews(first: Int, beforeId: ID): SellerReviewPage!
+  adminSellerReviews(status: String = "PENDING", first: Int, beforeId: ID): SellerReviewPage!
+  myReviewableStores(orderId: ID!): [ReviewableStore!]!
+  myOrderCancellations(status: String, first: Int, beforeId: ID): CancellationPage!
+  adminOrderCancellations(status: String, first: Int, beforeId: ID): AdminCancellationPage!
+  myOrderCancellationHistory(id: ID!, first: Int, beforeId: ID): CancellationHistory!
+  adminOrderCancellationHistory(id: ID!, first: Int, beforeId: ID): AdminCancellationHistory!
+  mySellerCancellationOrders(first: Int, beforeId: ID): SellerCancellationOrders!
+  mySellerOrderSummary: SellerOrderSummary!
+  mySellerOrders(first: Int, beforeId: ID, status: String, search: String): SellerOrdersPage!
+  mySellerOrder(id: ID!): SellerOrder!
+  mySellerOrderHistory(id: ID!): [SellerWorkEvent!]!
+  myOrderSellerProgress(orderId: ID!): [BuyerSellerProgress!]!
+  adminOrderOverview(dateFrom: Date!, dateTo: Date!): OrderOverview!
+  myStoreSalesOverview(dateFrom: Date!, dateTo: Date!): OrderOverview!
+  myDemoPhoneVerification: PhoneDemoState!
+  myDemoSmsMessage(challengeId: UUID!): DemoSmsMessage
+  myIdentitySubmissions(beforeId: UUID, status: String): IdentityPage!
+  myIdentitySubmission(id: UUID!): IdentitySubmission!
+  adminIdentitySubmissions(beforeId: UUID, status: String): IdentityPage!
+  adminIdentitySubmission(id: UUID!): IdentitySubmission!
+  myDemoGradingReturns(beforeId: ID, status: String): ReturnPage!
+  adminDemoGradingReturns(beforeId: ID, status: String): ReturnPage!
+  myDemoGradingReturn(id: ID!): GradingReturn!
+  adminDemoGradingReturn(id: ID!): GradingReturn!
+  myProductCommentBlocks(beforeId: ID, includeWithdrawn: Boolean = false): CommentBlockPage!
+  myAuctionPlans(beforeId: ID, status: String): PlanPage!
+  myAuctionPlan(id: ID!): AuctionPlan!
+  adminAuctionPlans(beforeId: ID, status: String): PlanPage!
+  adminAuctionPlan(id: ID!): AuctionPlan!
+  demoAuctionPreviews(beforeId: UUID, search: String, currency: String): PublicPreviewPage!
+  demoAuctionPreview(id: UUID!): PublicAuctionPreview!
+  myAuctionPreviewPublication(id: UUID!): PrivateAuctionPreview!
+  adminAuctionPreviewPublication(id: UUID!): PrivateAuctionPreview!
+  myDemoAuctionFollows(beforeId: ID, includeUnfollowed: Boolean = false): AuctionFollowPage!
+  demoAuctionSimulation(id: UUID!): DemoAuctionSession!
+  demoAuctionSimulationForPreview(id: UUID!): DemoAuctionSession
+  myDemoAuctionParticipation(id: UUID!): DemoAuctionParticipant
+  myDemoAuctionBids(id: UUID!): [DemoAuctionBid!]!
+  adminDemoAuctionParticipants(id: UUID!): [AdminDemoAuctionParticipant!]!
+  mySimulatedBidWithdrawalRequests(sessionId: UUID!): [BidWithdrawal!]!
+  adminSimulatedBidWithdrawalRequests(sessionId: UUID!): [AdminBidWithdrawal!]!
+  auctionPreviews(beforeId: UUID, search: String, currency: String): PublicPreviewPage!
+  auctionPreview(id: UUID!): PublicAuctionPreview!
+  myAuctionFollows(beforeId: ID, includeUnfollowed: Boolean = false): AuctionFollowPage!
+  adminShipmentOrders(first: Int, beforeId: ID): ShipmentOrderPage!
+  adminShipmentRecords(orderId: ID!): [ShipmentRecord!]!
+  myShipmentRecords(orderId: ID!): [ShipmentRecord!]!
+  myGradingReturns(beforeId: ID, status: String): ReturnPage!
+  adminGradingReturns(beforeId: ID, status: String): ReturnPage!
+  myGradingReturn(id: ID!): GradingReturn!
+  adminGradingReturn(id: ID!): GradingReturn!
+  myStorageOffer(submissionId: ID!): StorageOffer!
+  myStorageHolding(id: ID!): StorageHolding!
+  myStorageHoldings(beforeId: ID, status: String): StoragePage!
+  adminStorageHolding(id: ID!): AdminStorageHolding!
+  adminStorageHoldings(beforeId: ID, status: String): AdminStoragePage!
+  myGradingListingOffer(submissionId: ID!): ListingOffer!
+  myGradingListingRequest(id: UUID!): GradingListingRequest!
+  adminGradingListingRequest(id: UUID!): AdminGradingListingRequest!
+  myGradingListingRequests(beforeId: UUID, status: String): ListingPage!
+  adminGradingListingRequests(beforeId: UUID, status: String): AdminListingPage!
+  myGradingReturnBatches(status: String, first: Int, beforeId: ID): GradingReturnBatchPage!
+  adminGradingReturnBatches(status: String, first: Int, beforeId: ID): GradingReturnBatchPage!
+  myGradingReturnBatch(id: ID!): GradingReturnBatch!
+  adminGradingReturnBatch(id: ID!): GradingReturnBatch!
+  myGradingReturnBatchHistory(id: ID!, first: Int, beforeId: ID): GradingReturnBatchHistory!
+  adminGradingReturnBatchHistory(id: ID!, first: Int, beforeId: ID): AdminGradingReturnBatchHistory!
+  myGradingSubmissionProgress(submissionId: ID!): GradingProgress!
+  myOrderCodCollection(orderId: ID!): CodCashRecord
+  adminOrderCodCollection(orderId: ID!): AdminCodCashRecord
+  myOrderCodCollectionHistory(orderId: ID!, first: Int, beforeId: ID): CodCashHistory!
+  adminOrderCodCollectionHistory(orderId: ID!, first: Int, beforeId: ID): AdminCodCashHistory!
+  adminCodCollections(status: String, first: Int, beforeId: ID): AdminCodCashPage!
+  myOrderPaymentOverview(orderId: ID!): OwnerPaymentOverview!
+  myOrderCodNativePosting(orderId: ID!): CodPosting
+  adminOrderCodNativePosting(orderId: ID!): AdminCodPosting
+  myOrderParticipants(orderId: ID!): [OrderParticipant!]!
+  myHeldOrderFundsHistory(orderId: ID!, beforeId: ID): [GovernanceEvent!]!
+  adminHeldOrderFundsHistory(orderId: ID!, beforeId: ID): [GovernanceEvent!]!
+  orderComplaintMessages(id: ID!, beforeId: ID): [GovernanceEvent!]!
+  orderGovernancePolicy: GovernancePolicy!
+  myOrderCancellationAgreements(orderId: ID!, beforeId: ID): [CancellationAgreement!]!
+  myOrderComplaints(orderId: ID!, beforeId: ID): [Complaint!]!
+  adminOrderComplaints(orderId: ID!, beforeId: ID): [Complaint!]!
+  myHeldOrderFunds(orderId: ID!): HeldOrderFunds
+  adminHeldOrderFunds(orderId: ID!): HeldOrderFunds
+  marketplaceAuctions(mine: Boolean = false, before: UUID): GenericScalar!
+  marketplaceAuction(id: UUID!): GenericScalar!
+  marketplaceOfferReview(offerId: UUID!, beforeEvidence: ID, first: Int): GenericScalar!
+  marketplaceProductInventory(createdFrom: DateTime, createdUntil: DateTime, expiresBefore: DateTime, productId: UUID!, warehouseId: UUID, kind: String, before: String): GenericScalar!
+  marketplaceInventoryIntents(search: String, createdFrom: DateTime, createdUntil: DateTime, deadlineBefore: DateTime, needsReview: Boolean, productId: UUID, state: String, first: Int, before: ID): GenericScalar!
+  marketplaceInventoryIntent(auctionId: UUID!, beforeEvent: ID): GenericScalar!
+  notificationCategories: [NotificationCategory!]!
+  myNotificationSummary: NotificationSummary!
+  myNotifications(category: String, unreadOnly: Boolean = false, sort: NotificationSort = NEWEST, after: String, first: Int = 20): NotificationPage!
+  myNotificationSubscriptions(kind: SubscriptionKind, beforeId: ID, first: Int = 20): SubscriptionPage!
+  isNotificationFollowed(kind: SubscriptionKind!, objectId: ID!): Boolean!
+  storeNews(storeId: ID!, beforeId: ID, first: Int = 10): StoreNewsPage!
+  myFuzcakeDeliveries(first: Int, beforeId: ID, orderId: ID, status: String, search: String): FuzcakeDeliveryPage!
+  myFuzcakeDelivery(id: ID!): FuzcakeDeliveryView!
+  mySellerFuzcakeDeliveries(first: Int, beforeId: ID, orderId: ID, status: String, search: String): SellerFuzcakeDeliveryPage!
+  mySellerFuzcakeDelivery(id: ID!): SellerFuzcakeDelivery!
+  adminFuzcakeDeliveries(first: Int, beforeId: ID, orderId: ID, status: String, search: String): OperatorFuzcakeDeliveryPage!
+  adminFuzcakeDelivery(id: ID!): OperatorFuzcakeDelivery!
+  adminFuzcakeDeliverySummary: FuzcakeDeliverySummary!
+  myCarrierChange(id: ID!): CarrierChange!
+  mySellerCarrierChange(id: ID!): CarrierChange!
+  myCarrierChanges(first: Int, beforeId: ID, orderId: ID, status: String): CarrierChangePage!
+  mySellerCarrierChanges(first: Int, beforeId: ID, orderId: ID, status: String): CarrierChangePage!
+  officialDeliveryCarriers: GenericScalar!
+  myStoreDeliveryOptions: GenericScalar!
+  myCheckoutSellerDelivery(auctionOfferId: UUID): GenericScalar!
+  myOrderSellerDelivery(orderId: ID!): GenericScalar!
+  adminPlatformOrders(first: Int, beforeId: ID, state: String, nativeStatus: String, search: String): PlatformOrderPage!
+  adminPlatformOrder(id: ID!): PlatformOrder!
+  adminPlatformOrderSummary: PlatformOrderCounts!
+  productReviews(product: ID!, page: Int = 1, stars: Int, search: String = "", sort: String = "NEWEST"): ProductReviewPage!
+  productReviewSummary(product: ID!): ProductReviewSummary!
+  myProductReviewEligibility(orderId: ID!): ProductReviewEligibility!
+  myProductReviews(first: Int, beforeId: ID, product: ID, status: String): MyProductReviewPage!
+  myProductReview(id: ID!): MyPurchaseProductReview!
+  myStoreProductReviews(first: Int, beforeId: ID, product: ID, status: String): PrivateProductReviewPage!
+  adminProductReviews(first: Int, beforeId: ID, product: ID, status: String): PrivateProductReviewPage!
+  adminProductReview(id: ID!): PurchaseProductReview!
+  adminProductReviewHistory(id: ID!): [ProductReviewAudit!]!
+  myWalletPayments(first: Int, beforeId: ID, status: String, releaseReviewRequired: Boolean): WalletPaymentPage!
+  mySellerWalletPayments(first: Int, beforeId: ID, status: String, releaseReviewRequired: Boolean): WalletPaymentPage!
+  adminWalletPayments(first: Int, beforeId: ID, status: String, releaseReviewRequired: Boolean): WalletPaymentPage!
+  myWalletPayment(id: ID!): WalletOrderPaymentView!
+  adminWalletPayment(id: ID!): WalletOrderPaymentView!
+  myWalletOrderPayment(orderId: ID!): WalletOrderPaymentView
+  myMessageAction(clientReference: UUID!): DirectActionStatus
+  myPendingMessageUploads(id: UUID!, first: Int, beforeId: UUID): DirectUploadPage!
+  myMessagingAccess: DirectAccess!
+  myConversations(first: Int, beforeId: String, search: String, unreadOnly: Boolean): DirectConversationPage!
+  myConversation(id: UUID!): DirectConversationView!
+  myConversationMessages(id: UUID!, first: Int, beforeId: ID, search: String): DirectMessagePage!
+  serviceVersion: String!
+  publicConfig: PublicConfig!
+}
+
+"""Public product gallery entry, with optional accessibility text."""
+type ProductMedia {
+  id: ID!
+  url: String!
+  alt: String
+  contentType: String
+}
+
+"""
+Leverages the internal Python implementation of UUID (uuid.UUID) to provide native UUID objects
+in fields, resolvers and input.
+"""
+scalar UUID
+
+"""
+Desired state and synchronization status; desiredPrice is not a checkout quote.
+"""
+type ManagedProductType {
+  id: UUID!
+  saleorId: ID
+  variantId: ID
+  name: String!
+  slug: String!
+  description: String!
+  productTypeId: String!
+  categoryId: String!
+  sku: String!
+  expectedCurrency: String
+  kind: String!
+  condition: String!
+  language: String!
+  tags: [String!]!
+  lowStockThreshold: Int
+  desiredPublished: Boolean!
+  syncStatus: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  desiredPrice: Decimal!
+  storeId: Int!
+}
+
+"""
+The `DateTime` scalar type represents a DateTime
+value as specified by
+[iso8601](https://en.wikipedia.org/wiki/ISO_8601).
+"""
+scalar DateTime
+
+"""The `Decimal` scalar type represents a python Decimal."""
+scalar Decimal
+
+"""Only permitted admins receive the external staff Dashboard URL."""
+type ManagementAccess {
+  canManageStore: Boolean!
+  canManagePlatform: Boolean!
+  saleorDashboardUrl: String
+  sellerPublication: String!
+  allowedWarehouseIds: [ID!]!
+}
+
+"""
+Keyset-compatible Saleor connection projected without private metadata.
+"""
+type AdminProductPage {
+  products: [AdminProduct!]!
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+"""
+Minimal privileged catalog identity, including unassigned and draft products.
+"""
+type AdminProduct {
+  id: ID!
+  name: String!
+  slug: String!
+  description: String
+}
+
+"""A global type/warehouse reference without private operational fields."""
+type CatalogOption {
+  id: ID!
+  name: String!
+}
+
+"""
+Local ownership cursor with a batch of anonymously visible Saleor products.
+"""
+type StoreProductPage {
+  products: [Product!]!
+  endId: UUID
+  hasNextPage: Boolean!
+}
+
+"""
+Published channel product with optional image, category and price range.
+"""
+type Product {
+  id: ID!
+  name: String!
+  slug: String!
+  description: String
+  category: Category
+  media: [ProductMedia!]
+  thumbnailUrl: String
+  thumbnailAlt: String
+  priceFrom: Money
+  priceTo: Money
+  variants: [Variant!]
+  availability: AvailabilityStatus
+  store: ProductStore
+}
+
+"""Optional Saleor category reference."""
+type Category {
+  id: ID!
+  name: String!
+  slug: String!
+}
+
+"""Exact decimal amount and ISO currency from Saleor."""
+type Money {
+  amount: Decimal!
+  currency: String!
+}
+
+"""Public variant identity; stock changes remain Saleor's responsibility."""
+type Variant {
+  id: ID!
+  name: String!
+  sku: String
+}
+
+"""An enumeration."""
+enum AvailabilityStatus {
+  IN_STOCK
+  LOW_STOCK
+  OUT_OF_STOCK
+}
+
+"""
+Authoritative active storefront attached to a published managed product.
+"""
+type ProductStore {
+  id: ID!
+  name: String!
+  slug: String!
+  description: String!
+  seller: ProductSeller!
+}
+
+"""Public seller identity only; no email, phone or private account state."""
+type ProductSeller {
+  displayName: String!
+  username: String!
+}
+
+type StoreStatusHistory {
+  status: StoreStatus!
+  events: [StoreStatusEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type StoreStatus {
+  id: ID!
+  active: Boolean!
+  suspended: Boolean!
+  revision: Int!
+  locallyAvailable: Boolean!
+}
+
+type StoreStatusEvent {
+  id: ID!
+  source: String!
+  reason: String!
+  previousActive: Boolean!
+  previousSuspended: Boolean!
+  active: Boolean!
+  suspended: Boolean!
+  revision: Int!
+  createdAt: DateTime!
+}
+
+type AdminStoreStatusHistory {
+  status: StoreStatus!
+  events: [AdminStoreStatusEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminStoreStatusEvent {
+  id: ID!
+  source: String!
+  reason: String!
+  previousActive: Boolean!
+  previousSuspended: Boolean!
+  active: Boolean!
+  suspended: Boolean!
+  revision: Int!
+  createdAt: DateTime!
+  actorId: ID!
+}
+
+"""
+Allowlisted public store fields, excluding owner contact and onboarding evidence.
+"""
+type StoreType {
+  id: ID!
+  name: String!
+  slug: String!
+  description: String!
+  shippingPolicy: String!
+  returnPolicy: String!
+  country: String!
+  isActive: Boolean!
+  isSuspended: Boolean!
+  statusRevision: Int!
+  logoRevision: Int!
+  logoAlt: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  logoUrl: String
+  sellerDisplayName: String!
+}
+
+"""
+Bounded public directory with an actual lookahead, never a guessed count.
+"""
+type StoreDirectoryPage {
+  stores: [StoreType!]!
+  hasNextPage: Boolean!
+  endId: Int
+  endCursor: String
+  totalCount: Int
+}
+
+"""An enumeration."""
+enum StoreDirectoryOrder {
+  DIRECTORY
+  NAME_ASC
+  NAME_DESC
+  NEWEST
+}
+
+"""
+The authenticated caller's eligibility, distinct from data availability.
+"""
+type ActivityAccess {
+  enabled: Boolean!
+  role: String!
+  allowed: Boolean!
+  collectionEnabled: Boolean!
+  statisticsAvailable: Boolean!
+}
+
+"""No available metrics implies ok=false and a stable explanation code."""
+type ActivityStatisticsResult {
+  ok: Boolean!
+  metrics: ActivityMetrics
+  errors: [IssueType!]!
+}
+
+"""
+Nullable metric schema; absent data must never be represented by fake zeroes.
+"""
+type ActivityMetrics {
+  interactionCount: Int
+  searchCount: Int
+  productViewCount: Int
+  productViewSeconds: Decimal
+}
+
+"""Stable issue code, severity, safe message and field-relative location."""
+type IssueType {
+  code: String!
+  severity: String!
+  field: String
+  message: String!
+  params: GenericScalar
+}
+
+"""
+The `GenericScalar` scalar type represents a generic
+GraphQL scalar value that could be:
+String, Boolean, Int, Float, List or Object.
+"""
+scalar GenericScalar
+
+"""
+Business errors, optional cart and warnings; no checkout capability is exposed.
+"""
+type CartResult {
+  ok: Boolean!
+  cart: Cart
+  errors: [IssueType!]!
+  warnings: [IssueType!]!
+  context: CartContext
+}
+
+"""
+Saleor-calculated cart snapshot; totals are estimates before final checkout.
+"""
+type Cart {
+  lines: [CartLine!]!
+  subtotalPrice: TaxedAmount!
+  shippingPrice: TaxedAmount!
+  totalPrice: TaxedAmount!
+  updatedAt: DateTime!
+}
+
+"""
+Public line fields; variantId identifies mutation targets, quantity is absolute.
+"""
+type CartLine {
+  variantId: ID!
+  quantity: Int!
+  name: String!
+  sku: String
+  quantityAvailable: Int
+  localPurchaseAllowed: Boolean
+  productId: ID!
+  productName: String!
+  productSlug: String!
+  thumbnailUrl: String
+  unitPrice: TaxedAmount!
+  totalPrice: TaxedAmount!
+}
+
+"""Exact Saleor net/gross amounts in the checkout channel currency."""
+type TaxedAmount {
+  net: Money!
+  gross: Money!
+}
+
+"""
+Private presentation boundary and limits; never authorizes a supplied owner.
+"""
+type CartContext {
+  ownerScope: String!
+  displayName: String!
+  maxQuantityPerLine: Int!
+  maxLines: Int!
+  writesBlocked: Boolean!
+}
+
+"""
+Stable bookmark identity; product is resolved against public Saleor access.
+"""
+type FavoriteType {
+  id: Int!
+  productId: ID!
+  createdAt: DateTime!
+  product: Product
+}
+
+"""
+Bounded category connection; root and child levels are fetched explicitly.
+"""
+type CategoryPage {
+  edges: [CategoryEdge!]!
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+"""Opaque category cursor and public identity."""
+type CategoryEdge {
+  cursor: String!
+  node: Category!
+}
+
+"""Cursor pagination without relying on expensive total counts."""
+type ProductPage {
+  edges: [ProductEdge!]!
+  hasNextPage: Boolean!
+  totalCount: Int
+  endCursor: String
+}
+
+"""Opaque Saleor cursor and normalized product."""
+type ProductEdge {
+  cursor: String!
+  node: Product!
+}
+
+"""An enumeration."""
+enum ProductStockFilter {
+  IN_STOCK
+  OUT_OF_STOCK
+}
+
+"""Allowlisted native channel sorting; no invented popularity ranking."""
+enum ProductOrder {
+  NAME_ASC
+  NAME_DESC
+  PRICE_ASC
+  PRICE_DESC
+  RECENTLY_PUBLISHED
+}
+
+type SellerApplicationQueuePage {
+  items: [SellerApplicationState!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type SellerApplicationState {
+  id: ID!
+  status: String!
+  revision: Int!
+  submissionVersion: Int!
+  updatedAt: DateTime!
+}
+
+type SellerApplicationHistory {
+  application: SellerApplicationState!
+  events: [SellerApplicationHistoryEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type SellerApplicationHistoryEvent {
+  id: ID!
+  action: String!
+  previousStatus: String!
+  status: String!
+  message: String!
+  revision: Int!
+  submissionVersion: Int!
+  createdAt: DateTime!
+}
+
+type AdminSellerApplicationHistory {
+  application: SellerApplicationState!
+  events: [AdminSellerApplicationHistoryEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminSellerApplicationHistoryEvent {
+  id: ID!
+  action: String!
+  previousStatus: String!
+  status: String!
+  message: String!
+  revision: Int!
+  submissionVersion: Int!
+  createdAt: DateTime!
+  actorId: ID!
+}
+
+"""
+Private onboarding details visible to the owner or authorized reviewer.
+"""
+type SellerApplicationType {
+  id: ID!
+  storeName: String!
+  legalName: String!
+  businessRegistration: String!
+  country: String!
+  description: String!
+  evidenceReference: String!
+  status: StoresSellerApplicationStatusChoices!
+  decisionReason: String!
+  revision: Int!
+  submissionVersion: Int!
+  reviewedAt: DateTime
+  submittedAt: DateTime!
+  updatedAt: DateTime!
+}
+
+"""An enumeration."""
+enum StoresSellerApplicationStatusChoices {
+  """Pending review"""
+  PENDING
+
+  """Approved"""
+  APPROVED
+
+  """Rejected"""
+  REJECTED
+
+  """More information required"""
+  NEEDS_INFO
+}
+
+"""Private address representation with explicit field exposure."""
+type AddressType {
+  id: ID!
+  label: String!
+  recipient: String!
+  phoneNumber: String!
+  company: String!
+  streetLine1: String!
+  streetLine2: String!
+  city: String!
+  district: String!
+  region: String!
+  postalCode: String!
+  country: String!
+  deliveryNote: String!
+  isDefault: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type AddressBookPage {
+  addresses: [AddressType!]!
+  defaultAddress: AddressType
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+"""An enumeration."""
+enum AddressBookOrder {
+  DEFAULT_FIRST
+  NEWEST
+  OLDEST
+}
+
+"""Owner-visible account fields; password hashes are excluded."""
+type UserType {
+  id: ID!
+  username: String!
+  displayName: String!
+  email: String
+  phoneNumber: String
+  emailVerified: Boolean!
+  phoneVerified: Boolean!
+  role: String!
+  firstName: String
+  lastName: String
+  bio: String
+  locale: String
+  dateJoined: DateTime
+  updatedAt: DateTime
+}
+
+type AdminAccountPage {
+  accounts: [AdminAccount!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+"""
+Administrative summary; private contacts are masked unless explicitly allowed.
+"""
+type AdminAccount {
+  id: ID!
+  username: String!
+  displayName: String!
+  role: String!
+  isActive: Boolean!
+  revision: Int!
+  emailVerified: Boolean!
+  phoneVerified: Boolean!
+  dateJoined: DateTime!
+  updatedAt: DateTime!
+  contactsVisible: Boolean!
+  email: String
+  phoneNumber: String
+}
+
+type AccountStatusPage {
+  events: [AccountStatusHistory!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AccountStatusHistory {
+  id: ID!
+  actorId: ID!
+  targetId: ID!
+  previousActive: Boolean!
+  active: Boolean!
+  revision: Int!
+  reason: String!
+  createdAt: DateTime!
+}
+
+type ProductCommentPage {
+  comments: [ProductCommentType!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type ProductCommentType {
+  id: ID!
+  productId: ID!
+  parentId: ID
+  body: String
+  authorLabel: String!
+  sellerReply: Boolean!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type ModerationHistoryPage {
+  events: [ModerationEventType!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type ModerationEventType {
+  id: ID!
+  actorId: ID!
+  previousStatus: String!
+  status: String!
+  revision: Int!
+  reason: String!
+  createdAt: DateTime!
+}
+
+type MyViolationReportPage {
+  reports: [ViolationReportType!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+"""
+Only the reporter and reviewers may read this payload; never public content.
+"""
+type ViolationReportType {
+  id: ID!
+  sourceContext: GenericScalar!
+  privateExpiresAt: DateTime
+  targetKind: String!
+  targetReference: ID!
+  reason: String!
+  details: String!
+  status: String!
+  revision: Int!
+  decisionReason: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type AdminViolationReportPage {
+  reports: [AdminViolationReportType!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminViolationReportType {
+  id: ID!
+  sourceContext: GenericScalar!
+  privateExpiresAt: DateTime
+  targetKind: String!
+  targetReference: ID!
+  reason: String!
+  details: String!
+  status: String!
+  revision: Int!
+  decisionReason: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  sourceActorId: ID
+  reporterId: ID!
+  subjectId: ID
+}
+
+type ReportDecisionPage {
+  events: [ReportDecisionType!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type ReportDecisionType {
+  id: ID!
+  actorId: ID!
+  previousStatus: String!
+  status: String!
+  reason: String!
+  revision: Int!
+  createdAt: DateTime!
+}
+
+type CheckoutResult {
+  ok: Boolean!
+  checkout: CheckoutSnapshot
+  errors: [IssueType!]!
+  warnings: [IssueType!]!
+}
+
+type CheckoutSnapshot {
+  cart: Cart!
+  email: String
+  shippingRequired: Boolean!
+  shippingAddress: CheckoutAddress
+  billingAddress: CheckoutAddress
+  selectedOptionId: ID
+  selectedOptionName: String
+  detailsComplete: Boolean!
+  missingFields: [String!]!
+  preparationIssues: [String!]!
+}
+
+type CheckoutAddress {
+  firstName: String!
+  lastName: String!
+  companyName: String!
+  streetAddress1: String!
+  streetAddress2: String!
+  city: String!
+  cityArea: String!
+  postalCode: String!
+  country: String!
+  countryArea: String!
+  phone: String
+}
+
+type BuyingPostPage {
+  items: [BuyingPost!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type BuyingPost {
+  isHidden: Boolean!
+  moderationRevision: Int!
+  moderationReason: String!
+  id: ID!
+  title: String!
+  body: String!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type BuyingModerationHistoryPage {
+  target: BuyingModerationTarget!
+  items: [BuyingModerationEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type BuyingModerationTarget {
+  isHidden: Boolean!
+  moderationRevision: Int!
+  moderationReason: String!
+  id: ID!
+  kind: String!
+  status: String!
+}
+
+type BuyingModerationEvent {
+  id: ID!
+  actorId: ID!
+  previousHidden: Boolean!
+  hidden: Boolean!
+  reason: String!
+  revision: Int!
+  createdAt: DateTime!
+}
+
+type BuyingProposalPage {
+  items: [BuyingProposal!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type BuyingProposal {
+  isHidden: Boolean!
+  moderationRevision: Int!
+  moderationReason: String!
+  id: ID!
+  requestId: ID!
+  storeId: ID!
+  body: String
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type GradingPackagePage {
+  items: [GradingPackage!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradingPackage {
+  code: String!
+  organization: String!
+  name: String!
+  description: String!
+  currency: String!
+  feePerCard: Decimal!
+  handlingFee: Decimal!
+  minimumCards: Int!
+  maximumDeclaredValue: Decimal
+  businessDaysMin: Int!
+  businessDaysMax: Int!
+  timelineNote: String!
+  delayNotice: String!
+  includedFees: String!
+  excludedFees: String!
+  sourceNote: String!
+  validFrom: DateTime!
+  validUntil: DateTime!
+  published: Boolean!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type GradingComparison {
+  cards: Int!
+  currency: String!
+  comparedAt: DateTime!
+  items: [GradingComparisonItem!]!
+}
+
+type GradingComparisonItem {
+  package: GradingPackage!
+  eligible: Boolean!
+  eligibilityIssues: [String!]!
+  listedFeeTotal: GradingFeeTotal
+}
+
+type GradingFeeTotal {
+  amount: Decimal!
+  currency: String!
+}
+
+type GradingPackageHistoryPage {
+  items: [GradingPackageRevision!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradingPackageRevision {
+  id: ID!
+  actorId: ID!
+  revision: Int!
+  snapshot: GenericScalar!
+  createdAt: DateTime!
+}
+
+type GradingSubmissionPage {
+  items: [GradingSubmissionSummary!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradingSubmissionSummary {
+  resultIsDemo: Boolean!
+  id: ID!
+  packageCode: String!
+  cardCount: Int!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type GradingSubmission {
+  resultIsDemo: Boolean!
+  id: ID!
+  cards: [SubmissionCard!]!
+  packageSnapshot: GenericScalar!
+  policySnapshot: GenericScalar!
+  feeTotal: GradingFeeTotal!
+  status: String!
+  revision: Int!
+  canCancel: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type SubmissionCard {
+  reference: String!
+  name: String!
+  declaredValue: Decimal!
+  setName: String!
+  number: String!
+  language: String!
+  notes: String!
+}
+
+type GradingSubmissionHistoryPage {
+  items: [GradingSubmissionEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradingSubmissionEvent {
+  resultIsDemo: Boolean!
+  resultId: ID
+  receiptId: ID
+  batchId: ID
+  id: ID!
+  status: String!
+  reason: String!
+  message: String!
+  revision: Int!
+  createdAt: DateTime!
+}
+
+type AdminGradingSubmissionPage {
+  items: [AdminGradingSubmissionSummary!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminGradingSubmissionSummary {
+  resultIsDemo: Boolean!
+  id: ID!
+  packageCode: String!
+  cardCount: Int!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  ownerId: ID!
+}
+
+type AdminGradingSubmission {
+  resultIsDemo: Boolean!
+  id: ID!
+  cards: [SubmissionCard!]!
+  packageSnapshot: GenericScalar!
+  policySnapshot: GenericScalar!
+  feeTotal: GradingFeeTotal!
+  status: String!
+  revision: Int!
+  canCancel: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  ownerId: ID!
+}
+
+type IntakeReceipt {
+  id: ID!
+  submissionId: ID!
+  payload: GenericScalar!
+  observedIssues: [String!]!
+  unresolvedIssues: [String!]!
+  images: [IntakeImage!]!
+  recordedRevision: Int!
+  submissionRevision: Int!
+  submissionStatus: String!
+  createdAt: DateTime!
+}
+
+type IntakeImage {
+  id: ID!
+  kind: String!
+  cardReference: String!
+  url: String!
+  size: Int!
+  createdAt: DateTime!
+}
+
+type IntakeReceiptPage {
+  items: [IntakeReceipt!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type BatchCandidatePage {
+  items: [BatchCandidate!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type BatchCandidate {
+  id: ID!
+  ownerId: ID!
+  receiptId: ID!
+  cardCount: Int!
+  packageCode: String!
+  packageRevision: Int!
+  organization: String!
+  currency: String!
+}
+
+type GradingBatchPage {
+  items: [GradingBatchSummary!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradingBatchSummary {
+  id: ID!
+  code: String!
+  organization: String!
+  serviceName: String!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type AdminGradingBatch {
+  id: ID!
+  code: String!
+  organization: String!
+  serviceName: String!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  packageCode: String!
+  packageRevision: Int!
+  members: [AdminBatchMember!]!
+  carrier: String!
+  trackingNumber: String!
+  dispatchedAt: DateTime
+  lastObservedAt: DateTime
+  source: String!
+  proofUrl: String
+  cardCount: Int!
+  destination: String!
+  handoverNote: String!
+  packageSnapshot: GenericScalar!
+}
+
+type AdminBatchMember {
+  submissionId: ID!
+  receiptId: ID!
+  cards: GenericScalar!
+  active: Boolean!
+  ownerId: ID!
+}
+
+type GradingBatch {
+  id: ID!
+  code: String!
+  organization: String!
+  serviceName: String!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  packageCode: String!
+  packageRevision: Int!
+  members: [BatchMember!]!
+  carrier: String!
+  trackingNumber: String!
+  dispatchedAt: DateTime
+  lastObservedAt: DateTime
+  source: String!
+  proofUrl: String
+}
+
+type BatchMember {
+  submissionId: ID!
+  receiptId: ID!
+  cards: GenericScalar!
+  active: Boolean!
+}
+
+type AdminBatchHistoryPage {
+  items: [AdminBatchEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminBatchEvent {
+  id: ID!
+  status: String!
+  observedAt: DateTime!
+  publicMessage: String!
+  revision: Int!
+  source: String!
+  createdAt: DateTime!
+  actorId: ID!
+  internalNote: String!
+}
+
+type BatchHistoryPage {
+  items: [BatchEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type BatchEvent {
+  id: ID!
+  status: String!
+  observedAt: DateTime!
+  publicMessage: String!
+  revision: Int!
+  source: String!
+  createdAt: DateTime!
+}
+
+type GradingCasePage {
+  items: [GradingCaseSummary!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradingCaseSummary {
+  id: ID!
+  submissionId: ID!
+  kind: String!
+  shipmentLeg: String!
+  status: String!
+  revision: Int!
+  nextUpdateAt: DateTime
+  closedAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type AdminGradingCasePage {
+  items: [AdminGradingCaseSummary!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminGradingCaseSummary {
+  id: ID!
+  submissionId: ID!
+  kind: String!
+  shipmentLeg: String!
+  status: String!
+  revision: Int!
+  nextUpdateAt: DateTime
+  closedAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  ownerId: ID!
+}
+
+type GradingCase {
+  id: ID!
+  submissionId: ID!
+  kind: String!
+  shipmentLeg: String!
+  status: String!
+  revision: Int!
+  nextUpdateAt: DateTime
+  closedAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  details: String!
+  context: GenericScalar!
+}
+
+type AdminGradingCase {
+  id: ID!
+  submissionId: ID!
+  kind: String!
+  shipmentLeg: String!
+  status: String!
+  revision: Int!
+  nextUpdateAt: DateTime
+  closedAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  details: String!
+  context: GenericScalar!
+  ownerId: ID!
+}
+
+type GradingCaseHistoryPage {
+  items: [GradingCaseEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradingCaseEvent {
+  id: ID!
+  status: String!
+  reason: String!
+  message: String!
+  nextUpdateAt: DateTime
+  revision: Int!
+  createdAt: DateTime!
+}
+
+type AdminGradingCaseHistoryPage {
+  items: [AdminGradingCaseEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminGradingCaseEvent {
+  id: ID!
+  status: String!
+  reason: String!
+  message: String!
+  nextUpdateAt: DateTime
+  revision: Int!
+  createdAt: DateTime!
+  actorId: ID!
+  internalNote: String!
+}
+
+type BuyerOrderPlacement {
+  clientReference: UUID!
+  id: ID!
+  status: String!
+  paymentMethod: String!
+  failureCode: String
+  order: BuyerOrder
+  termsSnapshot: GenericScalar!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type BuyerOrder {
+  paymentMethod: String!
+  id: ID!
+  number: String!
+  status: String!
+  created: DateTime!
+  updatedAt: DateTime!
+  observedAt: DateTime!
+  isPaid: Boolean!
+  chargeStatus: String!
+  totalCharged: Money!
+  email: String
+  shippingRequired: Boolean!
+  shippingMethod: String
+  shippingAddress: CheckoutAddress
+  billingAddress: CheckoutAddress
+  subtotal: TaxedAmount!
+  shippingPrice: TaxedAmount!
+  total: TaxedAmount!
+  lines: [BuyerOrderLine!]!
+  attentionReasons: [String!]!
+}
+
+type BuyerOrderLine {
+  productName: String!
+  variantName: String!
+  sku: String
+  quantity: Int!
+  unitPrice: TaxedAmount!
+  totalPrice: TaxedAmount!
+}
+
+type BuyerOrderPage {
+  items: [BuyerOrderSummary!]!
+  hasNextPage: Boolean!
+  endId: ID
+  endCursor: String
+  totalCount: Int!
+}
+
+type BuyerOrderSummary {
+  paymentMethod: String!
+  id: ID!
+  number: String!
+  status: String!
+  isPaid: Boolean!
+  total: TaxedAmount!
+  attentionReasons: [String!]!
+  observedAt: DateTime!
+  createdAt: DateTime!
+}
+
+input BuyerOrderHistoryFilter {
+  search: String
+  statuses: [BuyerOrderStatus!]
+  isPaid: Boolean
+  needsAttention: Boolean
+  placedFrom: DateTime
+  placedUntil: DateTime
+}
+
+"""An enumeration."""
+enum BuyerOrderStatus {
+  DRAFT
+  UNCONFIRMED
+  UNFULFILLED
+  PARTIALLY_FULFILLED
+  PARTIALLY_RETURNED
+  RETURNED
+  FULFILLED
+  CANCELED
+  EXPIRED
+}
+
+enum BuyerOrderHistoryOrder {
+  NEWEST
+  OLDEST
+}
+
+type BuyerOrderDelivery {
+  id: ID!
+  revision: Int!
+  orderStatus: String!
+  orderUpdatedAt: DateTime!
+  shippingMethod: String
+  source: String!
+  observedAt: DateTime!
+  canConfirmReceipt: Boolean!
+  confirmationIssues: [String!]!
+  shipments: [OrderShipment!]!
+}
+
+type OrderShipment {
+  reference: String!
+  status: String!
+  trackingNumber: String!
+  createdAt: DateTime!
+  lines: [OrderShipmentLine!]!
+}
+
+type OrderShipmentLine {
+  productName: String!
+  variantName: String!
+  sku: String
+  quantity: Int!
+  shippingRequired: Boolean!
+}
+
+type BuyerOrderReceipt {
+  source: String!
+  id: ID!
+  clientReference: UUID!
+  deliveryRevision: Int!
+  confirmedAt: DateTime!
+  orderStatusAtConfirmation: String!
+  orderUpdatedAt: DateTime!
+}
+
+type DemoOrderPage {
+  items: [DemoOrderSummary!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type DemoOrderSummary {
+  id: ID!
+  number: String!
+  status: String!
+  total: Money!
+}
+
+type DemoShipmentType {
+  carrierVerified: Boolean!
+  nativeFulfillmentCreated: Boolean!
+  storeId: ID
+  id: ID!
+  orderId: ID!
+  source: String!
+  isDemo: Boolean!
+  carrier: String!
+  trackingNumber: String!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  events: [DemoShipmentEventType!]!
+}
+
+type DemoShipmentEventType {
+  evidenceReference: UUID
+  id: ID!
+  revision: Int!
+  status: String!
+  location: String!
+  message: String!
+  occurredAt: DateTime!
+  recordedAt: DateTime!
+  actorId: ID
+}
+
+type SandboxPaymentType {
+  id: ID!
+  orderId: ID!
+  reference: String!
+  provider: String!
+  isDemo: Boolean!
+  status: String!
+  amount: Money!
+  createdAt: DateTime!
+  expiresAt: DateTime!
+  expired: Boolean!
+  callbackAt: DateTime
+  paidAt: DateTime
+  responseCode: String
+  transactionStatus: String
+  bankCode: String
+  paymentUrl: String
+}
+
+type GradingResult {
+  id: ID!
+  submissionId: ID!
+  batchId: ID!
+  version: Int!
+  recordedSubmissionRevision: Int!
+  submissionRevision: Int!
+  submissionStatus: String!
+  isLatest: Boolean!
+  source: String!
+  isDemo: Boolean!
+  certificateVerified: Boolean!
+  recordsChecked: Boolean!
+  organization: String!
+  receivedAt: DateTime!
+  carrier: String!
+  trackingNumber: String!
+  publicMessage: String!
+  cards: [ResultCard!]!
+  unresolvedIssues: [ResultIssue!]!
+  createdAt: DateTime!
+  canConfirm: Boolean!
+  ownerDecision: ResultDecision
+}
+
+type ResultCard {
+  reference: String!
+  name: String!
+  outcome: String!
+  grade: String!
+  certificateNumber: String!
+  identityMatches: Boolean!
+  reason: String!
+  notes: String!
+  received: Boolean!
+  certificateVerified: Boolean!
+}
+
+type ResultIssue {
+  reference: String!
+  code: String!
+}
+
+type ResultDecision {
+  id: ID!
+  resultId: ID!
+  submissionId: ID!
+  decision: String!
+  requestedAction: String
+  actionExecuted: Boolean!
+  isDemo: Boolean!
+  message: String!
+  submissionRevision: Int!
+  createdAt: DateTime!
+}
+
+type AdminGradingResult {
+  id: ID!
+  submissionId: ID!
+  batchId: ID!
+  version: Int!
+  recordedSubmissionRevision: Int!
+  submissionRevision: Int!
+  submissionStatus: String!
+  isLatest: Boolean!
+  source: String!
+  isDemo: Boolean!
+  certificateVerified: Boolean!
+  recordsChecked: Boolean!
+  organization: String!
+  receivedAt: DateTime!
+  carrier: String!
+  trackingNumber: String!
+  publicMessage: String!
+  cards: [ResultCard!]!
+  unresolvedIssues: [ResultIssue!]!
+  createdAt: DateTime!
+  canConfirm: Boolean!
+  ownerDecision: ResultDecision
+  evidenceReference: UUID
+  internalNote: String!
+  recordedById: ID!
+}
+
+type SellerReviewPage {
+  items: [TransactionSellerReview!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type TransactionSellerReview {
+  id: ID!
+  storeId: ID!
+  orderId: ID
+  buyerLabel: String!
+  verifiedPurchase: Boolean!
+  source: String!
+  stars: Int
+  body: String!
+  status: String!
+  revision: Int!
+  reply: ReviewResponse
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type ReviewResponse {
+  id: ID!
+  body: String!
+  status: String!
+  createdAt: DateTime!
+}
+
+type SellerReputation {
+  storeId: ID!
+  reviewCount: Int!
+  averageStars: Decimal
+  distribution: [ReputationBucket!]!
+  source: String!
+}
+
+type ReputationBucket {
+  stars: Int!
+  count: Int!
+}
+
+type ReviewableStore {
+  storeId: ID!
+  storeName: String!
+  alreadyReviewed: Boolean!
+}
+
+type CancellationPage {
+  items: [Cancellation!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type Cancellation {
+  id: ID!
+  orderId: ID!
+  requesterKind: String!
+  storeId: ID
+  status: String!
+  revision: Int!
+  reason: String!
+  message: String!
+  context: GenericScalar!
+  nativeStatus: String!
+  nativeUpdatedAt: DateTime!
+  observedAt: DateTime!
+  attentionReasons: [String!]!
+  source: String!
+  nativeWritePerformed: Boolean!
+  executionState: String!
+  closedAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type AdminCancellationPage {
+  items: [AdminCancellation!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminCancellation {
+  id: ID!
+  orderId: ID!
+  requesterKind: String!
+  storeId: ID
+  status: String!
+  revision: Int!
+  reason: String!
+  message: String!
+  context: GenericScalar!
+  nativeStatus: String!
+  nativeUpdatedAt: DateTime!
+  observedAt: DateTime!
+  attentionReasons: [String!]!
+  source: String!
+  nativeWritePerformed: Boolean!
+  executionState: String!
+  closedAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  requesterId: ID!
+}
+
+type CancellationHistory {
+  items: [CancellationEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type CancellationEvent {
+  id: ID!
+  status: String!
+  reason: String!
+  source: String!
+  message: String!
+  revision: Int!
+  createdAt: DateTime!
+}
+
+type AdminCancellationHistory {
+  items: [AdminCancellationEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminCancellationEvent {
+  id: ID!
+  status: String!
+  reason: String!
+  source: String!
+  message: String!
+  revision: Int!
+  createdAt: DateTime!
+  actorId: ID!
+  internalNote: String!
+}
+
+type SellerCancellationOrders {
+  items: [SellerCancellationOrder!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type SellerCancellationOrder {
+  id: ID!
+  orderId: ID!
+  storeId: ID!
+  number: String!
+  nativeStatus: String!
+  orderUpdatedAt: DateTime!
+  observedAt: DateTime!
+  canRequest: Boolean!
+  source: String!
+}
+
+type SellerOrderSummary {
+  total: Int!
+  new: Int!
+  preparing: Int!
+  ready: Int!
+  handedOver: Int!
+  reviewRequired: Int!
+}
+
+type SellerOrdersPage {
+  items: [SellerOrder!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type SellerOrder {
+  deliveryRevision: Int!
+  selectedCarrierCode: String!
+  selectedCarrierName: String!
+  deliveryOptionName: String!
+  deliveryInstructions: String!
+  deliveryFeeNotice: String!
+  deliveryFeePayer: String!
+  handoverReference: String!
+  createdAt: DateTime!
+  itemCount: Int!
+  carrierFeeExternal: Boolean!
+  carrier: String!
+  trackingNumber: String!
+  displayStatus: String!
+  shippingFee: Decimal
+  shippingCurrency: String!
+  id: ID!
+  orderId: ID!
+  storeId: ID!
+  number: String!
+  status: String!
+  revision: Int!
+  snapshotRevision: Int!
+  hasSnapshot: Boolean!
+  lines: [BuyerOrderLine!]!
+  nativeStatus: String!
+  observedAt: DateTime
+  source: String!
+  lineSource: String!
+  isDemo: Boolean!
+  nativeWritePerformed: Boolean!
+  holdReasons: [String!]!
+  canAdvance: Boolean!
+  shipmentId: ID
+}
+
+type SellerWorkEvent {
+  id: ID!
+  status: String!
+  revision: Int!
+  snapshotRevision: Int!
+  snapshot: GenericScalar!
+  message: String!
+  internalNote: String!
+  createdAt: DateTime!
+}
+
+type BuyerSellerProgress {
+  carrierFeeExternal: Boolean!
+  trackingUrl: String
+  carrier: String!
+  trackingNumber: String!
+  displayStatus: String!
+  shippingFee: Decimal
+  shippingCurrency: String!
+  storeId: ID!
+  storeName: String!
+  status: String!
+  isDemo: Boolean!
+  source: String!
+  shipmentId: ID
+  events: [BuyerSellerProgressEvent!]!
+}
+
+type BuyerSellerProgressEvent {
+  status: String!
+  message: String!
+  createdAt: DateTime!
+}
+
+type OrderOverview {
+  scope: String!
+  storeId: ID
+  dateFrom: Date!
+  dateTo: Date!
+  timeZone: String!
+  timeBasis: String!
+  source: String!
+  grossValueBasis: String!
+  generatedAt: DateTime!
+  observedFrom: DateTime
+  observedTo: DateTime
+  orderCount: Int!
+  intentCount: Int
+  unresolvedIntentCount: Int
+  rejectedIntentCount: Int
+  demoHandoverCount: Int!
+  sandboxSucceededAttemptCount: Int
+  ordersOnCancellationHold: Int!
+  coverageComplete: Boolean!
+  warnings: [String!]!
+  currencyGroups: [ReportCurrencyGroup!]!
+  daily: [ReportDay!]!
+  settlementVerified: Boolean!
+}
+
+"""
+The `Date` scalar type represents a Date
+value as specified by
+[iso8601](https://en.wikipedia.org/wiki/ISO_8601).
+"""
+scalar Date
+
+type ReportCurrencyGroup {
+  currency: String!
+  orderCount: Int!
+  fullyPaidOrderCount: Int!
+  partiallyChargedOrderCount: Int!
+  returnedOrderCount: Int!
+  paymentReviewOrderCount: Int!
+  missingLineSnapshotCount: Int!
+  missingPaidLineSnapshotCount: Int!
+  staleOrderCount: Int!
+  observedGrossValue: Decimal
+  fullyPaidOrderGrossValue: Decimal
+  observedNativeChargedAmount: Decimal
+  lineQuantity: Int
+  statusCounts: [ReportStatusCount!]!
+}
+
+type ReportStatusCount {
+  status: String!
+  count: Int!
+}
+
+type ReportDay {
+  date: Date!
+  currencyGroups: [ReportCurrencyGroup!]!
+}
+
+type PhoneDemoState {
+  phonePresent: Boolean!
+  realPhoneVerified: Boolean!
+  demoPhoneVerified: Boolean!
+  demoVerifiedAt: DateTime
+  demoExpiresAt: DateTime
+  source: String!
+  isDemo: Boolean!
+  challenge: PhoneDemoChallenge
+}
+
+type PhoneDemoChallenge {
+  id: UUID!
+  clientReference: UUID!
+  status: String!
+  phoneMasked: String!
+  expiresAt: DateTime!
+  createdAt: DateTime!
+  verifiedAt: DateTime
+  attemptsRemaining: Int!
+  digits: Int!
+  source: String!
+  isDemo: Boolean!
+  realSmsSent: Boolean!
+}
+
+type DemoSmsMessage {
+  challengeId: UUID!
+  phoneMasked: String!
+  code: String!
+  message: String!
+  expiresAt: DateTime!
+  source: String!
+  isDemo: Boolean!
+  realSmsSent: Boolean!
+}
+
+type IdentityPage {
+  submissions: [IdentitySubmission!]!
+  hasNextPage: Boolean!
+  endId: UUID
+}
+
+type IdentitySubmission {
+  id: UUID!
+  ownerId: ID
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  expiresAt: DateTime!
+  source: String!
+  officialIdentityVerified: Boolean!
+  legalName: String
+  country: String
+  evidenceReference: UUID
+  events: [IdentityEvent!]
+  evidenceImages: [IdentityEvidenceImage!]
+}
+
+type IdentityEvent {
+  revision: Int!
+  action: String!
+  status: String!
+  legalName: String!
+  country: String!
+  evidenceReference: UUID!
+  message: String!
+  createdAt: DateTime!
+  actorId: ID
+  evidenceImages: [IdentityEvidenceImage!]!
+}
+
+type IdentityEvidenceImage {
+  id: ID!
+  evidenceReference: UUID!
+  kind: String!
+  size: Int!
+  createdRevision: Int!
+  createdAt: DateTime!
+  url: String!
+}
+
+type ReturnPage {
+  items: [GradingReturn!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradingReturn {
+  id: ID!
+  submissionId: ID!
+  resultId: ID!
+  decisionId: ID!
+  ownerId: ID
+  status: String!
+  revision: Int!
+  source: String!
+  isDemo: Boolean!
+  realShipmentCreated: Boolean!
+  physicalReceiptConfirmed: Boolean!
+  ownerConfirmedDemo: Boolean!
+  cardCount: Int!
+  cardReferences: [String!]
+  address: ReturnAddress
+  carrier: String
+  trackingNumber: String
+  events: [ReturnEvent!]
+  createdAt: DateTime!
+  lastObservedAt: DateTime!
+  closedAt: DateTime
+  privateExpiresAt: DateTime
+}
+
+type ReturnAddress {
+  recipient: String!
+  phoneNumber: String!
+  company: String!
+  streetLine1: String!
+  streetLine2: String!
+  city: String!
+  district: String!
+  region: String!
+  postalCode: String!
+  country: String!
+  deliveryNote: String!
+}
+
+type ReturnEvent {
+  evidenceReference: UUID
+  status: String!
+  revision: Int!
+  observedAt: DateTime!
+  location: String!
+  message: String!
+  createdAt: DateTime!
+  actorId: ID
+}
+
+type CommentBlockPage {
+  items: [CommentBlock!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type CommentBlock {
+  id: ID!
+  sourceCommentId: ID!
+  status: String!
+  revision: Int!
+  authorLabel: String!
+  createdAt: DateTime!
+  withdrawnAt: DateTime
+  expiresAt: DateTime
+  scope: String!
+  isAccountSuspension: Boolean!
+}
+
+type PlanPage {
+  items: [AuctionPlan!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AuctionPlan {
+  id: ID!
+  status: String!
+  revision: Int!
+  title: String!
+  currency: String!
+  startsAt: DateTime!
+  endsAt: DateTime!
+  productId: UUID!
+  productName: String!
+  ownerId: ID
+  source: String!
+  isDemo: Boolean!
+  biddingEnabled: Boolean!
+  publiclyListed: Boolean!
+  inventoryReserved: Boolean!
+  approvalScope: String!
+  previewReference: UUID
+  configuration: AuctionConfiguration
+  productSnapshot: GenericScalar
+  events: [PlanEvent!]
+  createdAt: DateTime!
+  closedAt: DateTime
+  expiresAt: DateTime
+}
+
+type AuctionConfiguration {
+  title: String!
+  participationTerms: String!
+  feeNotice: String!
+  cancellationRules: String!
+  withdrawalRules: String!
+  compensationRules: String!
+  scoRules: String!
+  currency: String!
+  startingPrice: String!
+  bidIncrement: String!
+  buyerFee: String!
+  depositMinimum: String!
+  depositPercent: String!
+  settlementMode: String!
+  maxBids: Int!
+  paymentHours: Int!
+  startsAt: DateTime!
+  endsAt: DateTime!
+}
+
+type PlanEvent {
+  action: String!
+  status: String!
+  revision: Int!
+  configuration: AuctionConfiguration!
+  productSnapshot: GenericScalar!
+  message: String!
+  actorId: ID
+  createdAt: DateTime!
+}
+
+type PublicPreviewPage {
+  items: [PublicPreviewSummary!]!
+  hasNextPage: Boolean!
+  endId: UUID
+}
+
+type PublicPreviewSummary {
+  id: UUID!
+  title: String!
+  currency: String!
+  startsAt: DateTime!
+  endsAt: DateTime!
+  store: PreviewStore!
+  product: PreviewProduct!
+  source: String!
+  isDemo: Boolean!
+  biddingEnabled: Boolean!
+  inventoryReserved: Boolean!
+  guaranteeVerified: Boolean!
+  approvalScope: String!
+  createdAt: DateTime!
+}
+
+type PreviewStore {
+  id: ID!
+  name: String!
+  slug: String!
+}
+
+type PreviewProduct {
+  id: ID!
+  name: String!
+  slug: String!
+  thumbnailUrl: String
+}
+
+type PublicAuctionPreview {
+  id: UUID!
+  title: String!
+  currency: String!
+  startsAt: DateTime!
+  endsAt: DateTime!
+  store: PreviewStore!
+  product: PreviewProduct!
+  source: String!
+  isDemo: Boolean!
+  biddingEnabled: Boolean!
+  inventoryReserved: Boolean!
+  guaranteeVerified: Boolean!
+  approvalScope: String!
+  createdAt: DateTime!
+  configuration: AuctionConfiguration!
+}
+
+type PrivateAuctionPreview {
+  id: UUID!
+  planId: ID!
+  planRevision: Int!
+  ownerId: ID
+  status: String!
+  revision: Int!
+  configuration: AuctionConfiguration!
+  productSnapshot: GenericScalar!
+  events: [PreviewHistory!]!
+  isDemo: Boolean!
+  biddingEnabled: Boolean!
+  createdAt: DateTime!
+}
+
+type PreviewHistory {
+  status: String!
+  reason: String!
+  revision: Int!
+  actorId: ID
+  createdAt: DateTime!
+}
+
+type AuctionFollowPage {
+  items: [AuctionPreviewFollow!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AuctionPreviewFollow {
+  id: ID!
+  previewId: UUID!
+  active: Boolean!
+  createdAt: DateTime!
+  withdrawnAt: DateTime
+  expiresAt: DateTime
+  available: Boolean
+  preview: PublicPreviewSummary
+}
+
+type DemoAuctionSession {
+  id: UUID!
+  previewId: UUID!
+  status: String!
+  revision: Int!
+  currency: String!
+  configuration: AuctionConfiguration!
+  limits: GenericScalar!
+  termsDigest: String!
+  startsAt: DateTime!
+  endsAt: DateTime!
+  expiresAt: DateTime!
+  bidCount: Int!
+  activeBidCount: Int!
+  demoLeaderAlias: UUID
+  currentDemoAmount: String
+  nextMinimum: String!
+  source: String!
+  isDemo: Boolean!
+  realBiddingEnabled: Boolean!
+  pspVerified: Boolean!
+  realFundsHeld: Boolean!
+  inventoryReserved: Boolean!
+  realWinnerSelected: Boolean!
+  orderCreated: Boolean!
+}
+
+type DemoAuctionParticipant {
+  id: UUID!
+  sessionId: UUID!
+  guaranteeRevision: Int!
+  guaranteeStatus: String!
+  confirmedDemoAmount: String!
+  guaranteeExpiresAt: DateTime
+  requiredForNextBid: String!
+  sufficientForNextBid: Boolean!
+  localWindowOpen: Boolean!
+  bidCount: Int!
+  acceptedTermsDigest: String!
+  source: String!
+  pspVerified: Boolean!
+  realFundsHeld: Boolean!
+  guaranteeEvents: [DemoGuaranteeEvent!]!
+}
+
+type DemoGuaranteeEvent {
+  status: String!
+  amount: String!
+  revision: Int!
+  createdAt: DateTime!
+}
+
+type DemoAuctionBid {
+  id: ID!
+  sessionId: UUID!
+  sessionRevision: Int!
+  sequence: Int!
+  amount: String!
+  participantAlias: UUID!
+  withdrawn: Boolean!
+  withdrawnAt: DateTime
+  createdAt: DateTime!
+  source: String!
+  isDemo: Boolean!
+}
+
+type AdminDemoAuctionParticipant {
+  id: UUID!
+  sessionId: UUID!
+  guaranteeRevision: Int!
+  guaranteeStatus: String!
+  confirmedDemoAmount: String!
+  guaranteeExpiresAt: DateTime
+  requiredForNextBid: String!
+  sufficientForNextBid: Boolean!
+  localWindowOpen: Boolean!
+  bidCount: Int!
+  acceptedTermsDigest: String!
+  source: String!
+  pspVerified: Boolean!
+  realFundsHeld: Boolean!
+  guaranteeEvents: [DemoGuaranteeEvent!]!
+  userId: ID!
+}
+
+type BidWithdrawal {
+  id: UUID!
+  sessionId: UUID!
+  bidId: ID!
+  status: String!
+  revision: Int!
+  reason: String!
+  details: String!
+  evidenceReference: UUID
+  context: GenericScalar!
+  decisionMessage: String!
+  createdAt: DateTime!
+  closedAt: DateTime
+  source: String!
+  isDemo: Boolean!
+  realBidWithdrawn: Boolean!
+  realGuaranteeReleased: Boolean!
+  demoBidWithdrawn: Boolean!
+  events: [WithdrawalEvent!]!
+}
+
+type WithdrawalEvent {
+  status: String!
+  revision: Int!
+  sessionRevision: Int!
+  demoLeaderAlias: UUID
+  demoAmount: String
+  createdAt: DateTime!
+  actorId: ID
+}
+
+type AdminBidWithdrawal {
+  id: UUID!
+  sessionId: UUID!
+  bidId: ID!
+  status: String!
+  revision: Int!
+  reason: String!
+  details: String!
+  evidenceReference: UUID
+  context: GenericScalar!
+  decisionMessage: String!
+  createdAt: DateTime!
+  closedAt: DateTime
+  source: String!
+  isDemo: Boolean!
+  realBidWithdrawn: Boolean!
+  realGuaranteeReleased: Boolean!
+  demoBidWithdrawn: Boolean!
+  events: [WithdrawalEvent!]!
+  requesterUserId: ID!
+}
+
+"""Minimal native-linked order discovery for operator recordkeeping."""
+type ShipmentOrderPage {
+  items: [DemoOrderSummary!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+"""
+Actual operator-reported events; never a carrier booking or native fulfillment assertion.
+"""
+type ShipmentRecord {
+  carrierVerified: Boolean!
+  nativeFulfillmentCreated: Boolean!
+  storeId: ID
+  id: ID!
+  orderId: ID!
+  source: String!
+  isDemo: Boolean!
+  carrier: String!
+  trackingNumber: String!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  events: [ShipmentRecordEvent!]!
+  handoverReference: String
+}
+
+"""Actual operator timeline with role-restricted audit references."""
+type ShipmentRecordEvent {
+  evidenceReference: UUID
+  id: ID!
+  revision: Int!
+  status: String!
+  location: String!
+  message: String!
+  occurredAt: DateTime!
+  recordedAt: DateTime!
+  actorId: ID
+}
+
+type StorageOffer {
+  submissionId: ID!
+  resultId: ID!
+  submissionRevision: Int!
+  contract: StorageContract!
+  termsDigest: String!
+  source: String!
+  isDemo: Boolean!
+  paymentCollected: Boolean!
+}
+
+type StorageContract {
+  feeBasis: String!
+  termsVersion: String!
+  terms: String!
+  currency: String!
+  dailyFee: String!
+  initialDays: Int!
+  freeDays: Int!
+  initialFee: String!
+  maxExtensionDays: Int!
+  maxTotalDays: Int!
+  maxExtensions: Int!
+  maxEvents: Int!
+}
+
+type StorageHolding {
+  id: ID!
+  submissionId: ID!
+  resultId: ID!
+  status: String!
+  revision: Int!
+  currency: String!
+  agreedFeeTotal: String!
+  totalDays: Int!
+  storedAt: DateTime
+  endsAt: DateTime
+  lastObservedAt: DateTime
+  overdue: Boolean!
+  closedAt: DateTime
+  privateExpiresAt: DateTime
+  createdAt: DateTime!
+  source: String!
+  isDemo: Boolean!
+  paymentCollected: Boolean!
+  automaticOverdueFee: Boolean!
+  contract: StorageContract
+  cards: [StorageCard!]
+  extensions: [StorageExtension!]
+  events: [StorageEvent!]
+}
+
+type StorageCard {
+  reference: String!
+  name: String!
+  outcome: String!
+  grade: String!
+  certificateNumber: String!
+  certificateVerified: Boolean!
+}
+
+type StorageExtension {
+  id: UUID!
+  days: Int!
+  fee: String!
+  status: String!
+  revision: Int!
+  originalEndsAt: DateTime!
+  proposedEndsAt: DateTime!
+  message: String!
+  createdAt: DateTime!
+  closedAt: DateTime
+}
+
+type StorageEvent {
+  action: String!
+  status: String!
+  revision: Int!
+  extensionId: UUID
+  endsAt: DateTime
+  agreedFeeTotal: String!
+  occurredAt: DateTime!
+  createdAt: DateTime!
+  message: String!
+}
+
+type StoragePage {
+  items: [StorageHolding!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminStorageHolding {
+  id: ID!
+  submissionId: ID!
+  resultId: ID!
+  status: String!
+  revision: Int!
+  currency: String!
+  agreedFeeTotal: String!
+  totalDays: Int!
+  storedAt: DateTime
+  endsAt: DateTime
+  lastObservedAt: DateTime
+  overdue: Boolean!
+  closedAt: DateTime
+  privateExpiresAt: DateTime
+  createdAt: DateTime!
+  source: String!
+  isDemo: Boolean!
+  paymentCollected: Boolean!
+  automaticOverdueFee: Boolean!
+  contract: StorageContract
+  cards: [StorageCard!]
+  extensions: [StorageExtension!]
+  events: [AdminStorageEvent!]
+  ownerId: ID!
+  internalLocation: String!
+}
+
+type AdminStorageEvent {
+  action: String!
+  status: String!
+  revision: Int!
+  extensionId: UUID
+  endsAt: DateTime
+  agreedFeeTotal: String!
+  occurredAt: DateTime!
+  createdAt: DateTime!
+  message: String!
+  actorId: ID!
+  internalNote: String!
+  evidenceReference: UUID
+}
+
+type AdminStoragePage {
+  items: [AdminStorageHolding!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type ListingOffer {
+  submissionId: ID!
+  resultId: ID!
+  submissionRevision: Int!
+  storeId: ID!
+  currency: String!
+  termsVersion: String!
+  terms: String!
+  offerDigest: String!
+  cards: [ListingCard!]!
+  conditions: [String!]!
+  languages: [String!]!
+  source: String!
+  isDemo: Boolean!
+  publicationPerformed: Boolean!
+}
+
+type ListingCard {
+  reference: String!
+  name: String!
+  outcome: String!
+  grade: String!
+  certificateNumber: String!
+  organization: String
+  certificateVerified: Boolean!
+}
+
+type GradingListingRequest {
+  id: UUID!
+  submissionId: ID!
+  resultId: ID!
+  sourceRevision: Int!
+  storeId: ID!
+  status: String!
+  revision: Int!
+  title: String!
+  price: String!
+  currency: String!
+  condition: String!
+  language: String!
+  productId: UUID
+  draftCreated: Boolean!
+  source: String!
+  isDemo: Boolean!
+  nativeWritePerformed: Boolean!
+  publicationPerformed: Boolean!
+  inventoryReserved: Boolean!
+  certificateVerified: Boolean!
+  card: ListingCard
+  terms: ListingTerms
+  sellerNote: String
+  events: [ListingEvent!]
+  createdAt: DateTime!
+  closedAt: DateTime
+  privateExpiresAt: DateTime
+}
+
+type ListingTerms {
+  version: String!
+  notice: String!
+}
+
+type ListingEvent {
+  status: String!
+  revision: Int!
+  message: String!
+  createdAt: DateTime!
+}
+
+type AdminGradingListingRequest {
+  id: UUID!
+  submissionId: ID!
+  resultId: ID!
+  sourceRevision: Int!
+  storeId: ID!
+  status: String!
+  revision: Int!
+  title: String!
+  price: String!
+  currency: String!
+  condition: String!
+  language: String!
+  productId: UUID
+  draftCreated: Boolean!
+  source: String!
+  isDemo: Boolean!
+  nativeWritePerformed: Boolean!
+  publicationPerformed: Boolean!
+  inventoryReserved: Boolean!
+  certificateVerified: Boolean!
+  card: ListingCard
+  terms: ListingTerms
+  sellerNote: String
+  events: [AdminListingEvent!]
+  createdAt: DateTime!
+  closedAt: DateTime
+  privateExpiresAt: DateTime
+  ownerId: ID!
+}
+
+type AdminListingEvent {
+  status: String!
+  revision: Int!
+  message: String!
+  createdAt: DateTime!
+  actorId: ID!
+  internalNote: String!
+  evidenceReference: UUID
+}
+
+type ListingPage {
+  items: [GradingListingRequest!]!
+  hasNextPage: Boolean!
+  endId: UUID
+}
+
+type AdminListingPage {
+  items: [AdminGradingListingRequest!]!
+  hasNextPage: Boolean!
+  endId: UUID
+}
+
+type GradingReturnBatchPage {
+  items: [GradingReturnBatch!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradingReturnBatch {
+  id: ID!
+  outboundBatchId: ID!
+  status: String!
+  revision: Int!
+  source: String!
+  isDemo: Boolean!
+  carrier: String!
+  trackingNumber: String!
+  dispatchedAt: DateTime!
+  lastObservedAt: DateTime!
+  privateExpiresAt: DateTime
+  cardCount: Int!
+  submissionCount: Int!
+  members: GenericScalar
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type GradingReturnBatchHistory {
+  items: [GradingReturnBatchEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradingReturnBatchEvent {
+  id: ID!
+  status: String!
+  revision: Int!
+  observedAt: DateTime!
+  location: String!
+  publicMessage: String!
+  createdAt: DateTime!
+}
+
+type AdminGradingReturnBatchHistory {
+  items: [AdminGradingReturnBatchEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminGradingReturnBatchEvent {
+  id: ID!
+  status: String!
+  revision: Int!
+  observedAt: DateTime!
+  location: String!
+  publicMessage: String!
+  createdAt: DateTime!
+  actorId: ID!
+  internalNote: String!
+  evidenceReference: UUID
+}
+
+type GradingProgress {
+  submissionId: ID!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  observedAt: DateTime!
+  components: [GradingProgressComponent!]!
+}
+
+type GradingProgressComponent {
+  key: String!
+  availability: String!
+  coverage: String!
+  totalCount: Int
+  latest: GradingProgressRecord
+  statusCounts: [GradingProgressStatusCount!]
+}
+
+type GradingProgressRecord {
+  id: ID!
+  status: String!
+  revision: Int
+  version: Int
+  source: String!
+  isDemo: Boolean
+  updatedAt: DateTime
+  requestedAction: String
+}
+
+type GradingProgressStatusCount {
+  status: String!
+  count: Int!
+}
+
+type CodCashRecord {
+  id: ID!
+  orderId: ID!
+  status: String!
+  revision: Int!
+  amount: Money!
+  collectedAt: DateTime!
+  message: String!
+  voidedAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  source: String!
+  isDemo: Boolean!
+  nativePaymentUpdated: Boolean!
+}
+
+type AdminCodCashRecord {
+  id: ID!
+  orderId: ID!
+  status: String!
+  revision: Int!
+  amount: Money!
+  collectedAt: DateTime!
+  message: String!
+  voidedAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  source: String!
+  isDemo: Boolean!
+  nativePaymentUpdated: Boolean!
+  recordedById: ID!
+  evidenceReference: UUID!
+  receiptId: ID!
+  nativeUpdatedAt: DateTime!
+}
+
+type CodCashHistory {
+  items: [CodCashEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type CodCashEvent {
+  id: ID!
+  status: String!
+  revision: Int!
+  amount: Money!
+  collectedAt: DateTime!
+  message: String!
+  createdAt: DateTime!
+  source: String!
+}
+
+type AdminCodCashHistory {
+  items: [AdminCodCashEvent!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminCodCashEvent {
+  id: ID!
+  status: String!
+  revision: Int!
+  amount: Money!
+  collectedAt: DateTime!
+  message: String!
+  createdAt: DateTime!
+  source: String!
+  actorId: ID!
+  evidenceReference: UUID!
+  internalNote: String!
+  nativeUpdatedAt: DateTime!
+}
+
+type AdminCodCashPage {
+  items: [AdminCodCashRecord!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type OwnerPaymentOverview {
+  walletCredit: WalletOrderPaymentView
+  orderId: ID!
+  placementState: String!
+  originalTotal: Money!
+  source: String!
+  asOf: DateTime!
+  native: NativePaymentSource!
+  codCash: CashPaymentSource!
+  vnpaySandbox: SandboxPaymentSource!
+  requiresReview: Boolean!
+  reviewReasons: [String!]!
+  attentionReasons: [String!]!
+  refreshRecommended: Boolean!
+}
+
+type WalletOrderPaymentView {
+  platformFeeCollected: Boolean!
+  platformFee: Money!
+  sellerAmount: Money!
+  id: ID!
+  orderId: ID!
+  storeName: String!
+  amount: Money!
+  status: String!
+  revision: Int!
+  releaseDays: Int!
+  releaseAt: DateTime
+  hasOpenCase: Boolean!
+  releaseReviewRequired: Boolean!
+  terms: GenericScalar!
+  source: String!
+  testCredit: Boolean!
+  nativePaymentCreated: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  completedAt: DateTime
+  events: [WalletPaymentTimeline!]!
+}
+
+type WalletPaymentTimeline {
+  revision: Int!
+  status: String!
+  kind: String!
+  displayName: String!
+  createdAt: DateTime!
+}
+
+type NativePaymentSource {
+  source: String!
+  isDemo: Boolean!
+  availability: String!
+  isPaid: Boolean
+  chargeStatus: String
+  orderStatus: String
+  total: Money
+  totalCharged: Money
+  observedAt: DateTime
+  nativeUpdatedAt: DateTime
+}
+
+type CashPaymentSource {
+  source: String!
+  isDemo: Boolean!
+  availability: String!
+  id: ID
+  status: String
+  revision: Int
+  amount: Money
+  collectedAt: DateTime
+  updatedAt: DateTime
+  voidedAt: DateTime
+  postingState: String
+  postingConfirmedAt: DateTime
+  postingMatchesObservation: Boolean
+}
+
+type SandboxPaymentSource {
+  source: String!
+  isDemo: Boolean!
+  availability: String!
+  attemptCount: Int
+  pendingCount: Int
+  expiredPendingCount: Int
+  succeededCount: Int
+  failedCount: Int
+  reviewRequiredCount: Int
+  latestId: ID
+  latestStatus: String
+  latestExpired: Boolean
+  latestAmount: Money
+  observedAt: DateTime
+}
+
+type CodPosting {
+  id: ID!
+  orderId: ID!
+  state: String!
+  revision: Int!
+  source: String!
+  confirmationSource: String
+  confirmedAt: DateTime
+  lastObservedAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type AdminCodPosting {
+  id: ID!
+  orderId: ID!
+  state: String!
+  revision: Int!
+  source: String!
+  confirmationSource: String
+  confirmedAt: DateTime
+  lastObservedAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  actorId: ID!
+  collectionId: ID!
+  collectionRevision: Int!
+  evidenceReference: UUID!
+  internalNote: String!
+  transactionReference: String!
+}
+
+type OrderParticipant {
+  id: ID!
+  orderId: ID!
+  storeId: ID!
+  storeName: String!
+}
+
+type GovernanceEvent {
+  id: ID!
+  kind: String!
+  actorKind: String!
+  message: String!
+  createdAt: DateTime!
+  evidenceReference: UUID
+}
+
+type GovernancePolicy {
+  enabled: Boolean!
+  heldTransferEnabled: Boolean!
+  pageSize: Int!
+  messageMaxLength: Int!
+  maxCasesPerOrder: Int!
+  maxEventsPerOrder: Int!
+  transferInstructions: String!
+}
+
+type CancellationAgreement {
+  id: ID!
+  orderId: ID!
+  revision: Int!
+  status: String!
+  requesterKind: String!
+  reason: String!
+  message: String!
+  requiredCount: Int!
+  acceptedCount: Int!
+  allAccepted: Boolean!
+  myDecision: String!
+}
+
+type Complaint {
+  id: ID!
+  orderId: ID!
+  entitlementId: ID!
+  status: String!
+  revision: Int!
+  category: String!
+  details: String!
+  resolution: String!
+  createdAt: DateTime!
+  closedAt: DateTime
+}
+
+type HeldOrderFunds {
+  orderId: ID!
+  status: String!
+  revision: Int!
+  amount: Decimal
+  currency: String!
+  buyerCompleted: Boolean!
+  sellersCompleted: Int!
+  sellersRequired: Int!
+  source: String!
+  bankTransferPerformed: Boolean!
+  pspHoldVerified: Boolean!
+  instructions: String!
+}
+
+type NotificationCategory {
+  id: String!
+  label: String!
+  description: String!
+  totalCount: Int!
+  unreadCount: Int!
+  enabled: Boolean!
+}
+
+type NotificationSummary {
+  unreadCount: Int!
+  latestId: ID
+  categories: [NotificationCategory!]!
+}
+
+type NotificationPage {
+  items: [NotificationType!]!
+  hasNextPage: Boolean!
+  endCursor: String
+  latestId: ID
+}
+
+type NotificationType {
+  id: ID!
+  category: String!
+  kind: String!
+  title: String!
+  body: String!
+  target: String!
+  createdAt: DateTime!
+  readAt: DateTime
+}
+
+enum NotificationSort {
+  NEWEST
+  OLDEST
+  UNREAD_FIRST
+}
+
+type SubscriptionPage {
+  items: [NotificationSubscription!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type NotificationSubscription {
+  id: ID!
+  kind: String!
+  objectId: ID!
+  label: String!
+  target: String!
+  createdAt: DateTime!
+}
+
+enum SubscriptionKind {
+  STORE
+  PRODUCT
+  AUCTION
+  PREVIEW
+}
+
+type StoreNewsPage {
+  items: [StoreNewsType!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type StoreNewsType {
+  published: Boolean!
+  id: ID!
+  title: String!
+  body: String!
+  createdAt: DateTime!
+}
+
+type FuzcakeDeliveryPage {
+  items: [FuzcakeDeliveryView!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type FuzcakeDeliveryView {
+  id: ID!
+  orderId: ID!
+  entitlementId: ID!
+  storeName: String!
+  trackingNumber: String!
+  status: String!
+  revision: Int!
+  deliveryRevision: Int!
+  fee: Money!
+  feeFinalized: Boolean!
+  feePayer: String!
+  feeNotice: String!
+  source: String!
+  isFuzcake: Boolean!
+  carrierVerified: Boolean!
+  nativeFulfillmentCreated: Boolean!
+  shipmentId: ID
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  events: [FuzcakeDeliveryEventView!]!
+}
+
+type FuzcakeDeliveryEventView {
+  status: String!
+  kind: String!
+  revision: Int!
+  displayName: String!
+  fee: Money!
+  feeFinalized: Boolean!
+  location: String!
+  message: String!
+  occurredAt: DateTime!
+  recordedAt: DateTime!
+}
+
+type SellerFuzcakeDeliveryPage {
+  items: [SellerFuzcakeDelivery!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type SellerFuzcakeDelivery {
+  id: ID!
+  orderId: ID!
+  entitlementId: ID!
+  storeName: String!
+  trackingNumber: String!
+  status: String!
+  revision: Int!
+  deliveryRevision: Int!
+  fee: Money!
+  feeFinalized: Boolean!
+  feePayer: String!
+  feeNotice: String!
+  source: String!
+  isFuzcake: Boolean!
+  carrierVerified: Boolean!
+  nativeFulfillmentCreated: Boolean!
+  shipmentId: ID
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  events: [FuzcakeDeliveryEventView!]!
+  pickupAddress: GenericScalar!
+}
+
+type OperatorFuzcakeDeliveryPage {
+  items: [OperatorFuzcakeDelivery!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type OperatorFuzcakeDelivery {
+  id: ID!
+  orderId: ID!
+  entitlementId: ID!
+  storeName: String!
+  trackingNumber: String!
+  status: String!
+  revision: Int!
+  deliveryRevision: Int!
+  fee: Money!
+  feeFinalized: Boolean!
+  feePayer: String!
+  feeNotice: String!
+  source: String!
+  isFuzcake: Boolean!
+  carrierVerified: Boolean!
+  nativeFulfillmentCreated: Boolean!
+  shipmentId: ID
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  events: [FuzcakeDeliveryEventView!]!
+  pickupAddress: GenericScalar!
+  destination: GenericScalar!
+  tariff: GenericScalar!
+}
+
+type FuzcakeDeliverySummary {
+  total: Int!
+  requested: Int!
+  active: Int!
+  exceptions: Int!
+  delivered: Int!
+  returned: Int!
+  canceled: Int!
+}
+
+type CarrierChange {
+  id: ID!
+  orderId: ID!
+  entitlementId: ID!
+  storeId: ID!
+  storeName: String!
+  status: String!
+  revision: Int!
+  baseDeliveryRevision: Int!
+  appliedDeliveryRevision: Int
+  reason: String!
+  previous: CarrierChangeArrangement!
+  proposed: CarrierChangeArrangement!
+  requestedBy: String!
+  createdAt: DateTime!
+  decidedAt: DateTime
+  events: [CarrierChangeEvent!]!
+}
+
+type CarrierChangeArrangement {
+  optionName: String!
+  carrierCode: String!
+  carrierName: String!
+  feePayer: String!
+  feeNotice: String!
+  instructions: String!
+}
+
+type CarrierChangeEvent {
+  status: String!
+  displayName: String!
+  createdAt: DateTime!
+}
+
+type CarrierChangePage {
+  items: [CarrierChange!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type PlatformOrderPage {
+  items: [PlatformOrderSummary!]!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type PlatformOrderSummary {
+  id: ID!
+  number: String
+  state: String!
+  nativeStatus: String
+  paymentMethod: String!
+  isPaid: Boolean
+  total: Money!
+  buyerName: String!
+  buyerUsername: String!
+  createdAt: DateTime!
+  observedAt: DateTime
+  attentionReasons: [String!]!
+}
+
+type PlatformOrder {
+  id: ID!
+  number: String
+  state: String!
+  nativeStatus: String
+  paymentMethod: String!
+  isPaid: Boolean
+  total: Money!
+  buyerName: String!
+  buyerUsername: String!
+  createdAt: DateTime!
+  observedAt: DateTime
+  attentionReasons: [String!]!
+  clientReference: UUID!
+  failureCode: String!
+  order: BuyerOrder
+  sellers: [PlatformOrderSeller!]!
+  canManageCancellations: Boolean!
+  canManageShipments: Boolean!
+}
+
+type PlatformOrderSeller {
+  isDemo: Boolean!
+  source: String!
+  id: ID!
+  storeName: String!
+  sellerName: String!
+  status: String!
+  quantity: Int!
+  carrier: String!
+  trackingNumber: String!
+  lines: [BuyerOrderLine!]!
+}
+
+type PlatformOrderCounts {
+  total: Int!
+  pending: Int!
+  reviewRequired: Int!
+  unconfirmed: Int!
+  canceled: Int!
+}
+
+type ProductReviewPage {
+  items: [PurchaseProductReview!]!
+  totalCount: Int!
+  page: Int!
+  pageSize: Int!
+  hasNextPage: Boolean!
+}
+
+type PurchaseProductReview {
+  id: ID!
+  productId: ID!
+  displayName: String!
+  stars: Int!
+  body: String!
+  verifiedPurchase: Boolean!
+  source: String!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  reply: ProductReviewResponse
+}
+
+type ProductReviewResponse {
+  id: ID!
+  displayName: String!
+  body: String!
+  status: String!
+  createdAt: DateTime!
+}
+
+type ProductReviewSummary {
+  productId: ID!
+  reviewCount: Int!
+  averageStars: Decimal
+  distribution: [ProductRatingBucket!]!
+  source: String!
+}
+
+type ProductRatingBucket {
+  stars: Int!
+  count: Int!
+}
+
+type ProductReviewEligibility {
+  items: [ReviewableProduct!]!
+  deadline: DateTime
+  expired: Boolean!
+  receiptRequired: Boolean!
+}
+
+type ReviewableProduct {
+  productId: ID!
+  productName: String!
+  reviewed: Boolean!
+}
+
+type MyProductReviewPage {
+  items: [MyPurchaseProductReview!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type MyPurchaseProductReview {
+  id: ID!
+  productId: ID!
+  displayName: String!
+  stars: Int!
+  body: String!
+  verifiedPurchase: Boolean!
+  source: String!
+  status: String!
+  revision: Int!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  reply: ProductReviewResponse
+  orderId: ID!
+}
+
+type PrivateProductReviewPage {
+  items: [PurchaseProductReview!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type ProductReviewAudit {
+  revision: Int!
+  kind: String!
+  reason: String!
+  displayName: String!
+  createdAt: DateTime!
+}
+
+type WalletPaymentPage {
+  items: [WalletOrderPaymentView!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type DirectActionStatus {
+  kind: String!
+  createdAt: DateTime!
+  conversation: DirectConversationView!
+  message: DirectMessageView
+  attachment: DirectAttachmentView
+}
+
+type DirectConversationView {
+  id: UUID!
+  displayName: String!
+  role: String!
+  revision: Int!
+  blockedByMe: Boolean!
+  canSend: Boolean!
+  unreadCount: Int!
+  lastMessage: DirectMessageView
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type DirectMessageView {
+  id: ID!
+  conversationId: UUID!
+  body: String
+  displayName: String!
+  role: String!
+  revision: Int!
+  editedAt: DateTime
+  deletedAt: DateTime
+  createdAt: DateTime!
+  quote: DirectQuote
+  attachments: [DirectAttachmentView!]!
+}
+
+type DirectQuote {
+  id: ID!
+  body: String
+  displayName: String!
+  editedAt: DateTime
+  deletedAt: DateTime
+}
+
+type DirectAttachmentView {
+  id: UUID!
+  state: String!
+  contentType: String!
+  size: BigInt!
+  width: Int!
+  height: Int!
+  duration: Decimal
+  expiresAt: DateTime!
+  url: String
+  createdAt: DateTime!
+}
+
+"""
+The `BigInt` scalar type represents non-fractional whole numeric values.
+`BigInt` is not constrained to 32-bit like the `Int` type and thus is a less
+compatible type.
+"""
+scalar BigInt
+
+type DirectUploadPage {
+  items: [DirectAttachmentView!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: UUID
+}
+
+type DirectAccess {
+  accountScope: String!
+  enabled: Boolean!
+  uploadsEnabled: Boolean!
+  maxFileBytes: BigInt!
+  mediaRetentionDays: Int!
+}
+
+type DirectConversationPage {
+  items: [DirectConversationView!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: String
+}
+
+type DirectMessagePage {
+  items: [DirectMessageView!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type PublicConfig {
+  directMessaging: DirectMessagingPolicy!
+  walletPayments: WalletPaymentsPolicy!
+  productReviews: ProductReviewsPolicy!
+  fuzcakeDelivery: FuzcakeDeliveryPolicy!
+  carrierChanges: CarrierChangesPolicy!
+  accountLabel: String!
+  catalogBrowsing: CatalogBrowsingPolicy!
+  sellerDelivery: ManualOperationsPolicy!
+  notifications: ManualOperationsPolicy!
+  marketplaceAuctions: ManualOperationsPolicy!
+  gradingListings: GradingListingPolicy!
+  warehouse: WarehousePolicy!
+  manualOperations: ManualOperationsPolicy!
+  commentBlocking: CommentBlockingPolicy!
+  gradingReturns: GradingReturnPolicy!
+  auctionSimulation: AuctionSimulationPolicy!
+  auctionPreviews: AuctionPreviewPolicy!
+  auctionPlans: AuctionPlanPolicy!
+  identityImages: IdentityImagesPolicy!
+  identityReview: IdentityReviewPolicy!
+  phoneDemo: PhoneDemoPolicy!
+  orderReporting: OrderReportingPolicy!
+  sellerOrders: SellerOrderPolicy!
+  orderCancellations: OrderCancellationPolicy!
+  sellerReviews: SellerReviewPolicy!
+  gradingResults: GradingResultPolicy!
+  demoShipping: DemoShippingPolicy!
+  vnpaySandbox: SandboxPaymentPolicy!
+  orders: OrderPolicy!
+  gradingCases: GradingCasePolicy!
+  gradingReturnBatches: GradingReturnBatchPolicy!
+  gradingBatches: GradingBatchPolicy!
+  gradingReceipts: GradingReceiptPolicy!
+  gradingSubmissions: GradingSubmissionPolicy!
+  gradingGuide: GradingGuidePolicy!
+  buyingRequests: BuyingRequestPolicy!
+  checkoutPreparation: CheckoutPreparationPolicy!
+  sellerOnboarding: SellerOnboardingPolicy!
+  storeStatus: StoreStatusPolicy!
+  storeLogos: StoreLogoPolicy!
+  reporting: ReportingPolicy!
+  version: String!
+  featuredProductsEnabled: Boolean!
+  productComments: ProductCommentPolicy!
+  productManagement: ProductManagementPolicy!
+  displayName: LengthPolicy!
+  username: LengthPolicy!
+  password: LengthPolicy!
+  registration: RegistrationPolicy!
+  cart: CartPolicy!
+  usernameGuidance: String!
+  usernamePresets: [String!]!
+}
+
+type DirectMessagingPolicy {
+  enabled: Boolean!
+  uploadsEnabled: Boolean!
+  pageSize: Int!
+  bodyMaxLength: Int!
+  messagesPerHour: Int!
+  uploadsPerHour: Int!
+  maxAttachments: Int!
+  maxLiveBytesMb: Int!
+  stagingHours: Int!
+  videoMaxSeconds: Int!
+  imageMaxPixels: Int!
+  cleanupBatchSize: Int!
+  maxConversations: Int!
+}
+
+type WalletPaymentsPolicy {
+  termsDigest: String!
+  enabled: Boolean!
+  autoReleaseEnabled: Boolean!
+  releaseDays: Int!
+  maxAmountVnd: Decimal!
+  pageSize: Int!
+  batchSize: Int!
+  termsVersion: String!
+  instructions: String!
+}
+
+type ProductReviewsPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  bodyMaxLength: Int!
+  replyMaxLength: Int!
+  maxEvents: Int!
+}
+
+type FuzcakeDeliveryPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  maxRequests: Int!
+  maxEvents: Int!
+  baseFeeVnd: Int!
+  additionalItemFeeVnd: Int!
+  maxFeeVnd: Int!
+}
+
+type CarrierChangesPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  maxRequests: Int!
+  reasonMaxLength: Int!
+}
+
+"""
+Public read bounds only; no channel, credential or permission selectors.
+"""
+type CatalogBrowsingPolicy {
+  defaultPageSize: Int!
+  maxPageSize: Int!
+  searchMaxLength: Int!
+  priceDigits: Int!
+  priceDecimals: Int!
+}
+
+type ManualOperationsPolicy {
+  enabled: Boolean!
+}
+
+type GradingListingPolicy {
+  enabled: Boolean!
+  termsVersion: String!
+  pageSize: Int!
+  maxRequestsPerCard: Int!
+}
+
+type WarehousePolicy {
+  enabled: Boolean!
+  termsVersion: String!
+  maxExtensionDays: Int!
+  pageSize: Int!
+}
+
+type CommentBlockingPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  maxActive: Int!
+  maxRetained: Int!
+  blocksPerWindow: Int!
+  windowSeconds: Int!
+  withdrawnRetentionDays: Int!
+  existingBlocksEnforced: Boolean!
+}
+
+type GradingReturnPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  maxRequestsPerSubmission: Int!
+  maxEvents: Int!
+  messageMaxLength: Int!
+  closedRetentionDays: Int!
+  isDemo: Boolean!
+}
+
+type AuctionSimulationPolicy {
+  maxWithdrawalRequests: Int!
+  maxWithdrawalsPerUser: Int!
+  withdrawalTextMaxLength: Int!
+  enabled: Boolean!
+  isDemo: Boolean!
+  realBiddingEnabled: Boolean!
+  maxParticipants: Int!
+  maxBidsPerSession: Int!
+  maxBidsPerParticipant: Int!
+}
+
+type AuctionPreviewPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  scanLimit: Int!
+  maxFollows: Int!
+  maxRetainedFollows: Int!
+  unfollowedRetentionDays: Int!
+  biddingEnabled: Boolean!
+  isDemo: Boolean!
+}
+
+type AuctionPlanPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  maxOpen: Int!
+  maxRetained: Int!
+  maxEvents: Int!
+  textMaxLength: Int!
+  maxScheduleDays: Int!
+  maxDurationHours: Int!
+  closedRetentionDays: Int!
+  biddingEnabled: Boolean!
+  isDemo: Boolean!
+}
+
+type IdentityImagesPolicy {
+  uploadsEnabled: Boolean!
+  maxImages: Int!
+  submissionMaxBytes: Int!
+  imageInputMaxBytes: Int!
+  imageMaxPixels: Int!
+  imageMaxSide: Int!
+  imageMaxBytes: Int!
+}
+
+type IdentityReviewPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  maxSubmissionsPerUser: Int!
+  maxUpdates: Int!
+  retentionDays: Int!
+  messageMaxLength: Int!
+}
+
+type PhoneDemoPolicy {
+  enabled: Boolean!
+  isDemo: Boolean!
+  realSmsEnabled: Boolean!
+  digits: Int!
+  codeSeconds: Int!
+  proofSeconds: Int!
+  cooldownSeconds: Int!
+}
+
+type OrderReportingPolicy {
+  enabled: Boolean!
+  maxDays: Int!
+  maxOrders: Int!
+  maxSnapshotAgeHours: Int!
+  timeZone: String!
+}
+
+type SellerOrderPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  maxLines: Int!
+  messageMaxLength: Int!
+}
+
+type OrderCancellationPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  messageMaxLength: Int!
+  maxOpenRequests: Int!
+  closedRetentionDays: Int!
+}
+
+type SellerReviewPolicy {
+  enabled: Boolean!
+  bodyMaxLength: Int!
+  pageSize: Int!
+  maxUpdates: Int!
+}
+
+type GradingResultPolicy {
+  manualRecordingEnabled: Boolean!
+  supportedSources: [String!]!
+  enabled: Boolean!
+
+  """
+  Legacy demo API availability; inspect each report source and isDemo for provenance.
+  """
+  isDemo: Boolean!
+  maxCards: Int!
+  maxVersions: Int!
+}
+
+type DemoShippingPolicy {
+  enabled: Boolean!
+  maxShipments: Int!
+  maxEvents: Int!
+}
+
+type SandboxPaymentPolicy {
+  enabled: Boolean!
+  isDemo: Boolean!
+  expiryMinutes: Int!
+}
+
+type OrderPolicy {
+  deliveryEnabled: Boolean!
+  receiptEnabled: Boolean!
+  maxShipments: Int!
+  trackingMaxLength: Int!
+  codEnabled: Boolean!
+  historyEnabled: Boolean!
+  pageSize: Int!
+  maxOrderLines: Int!
+  termsVersion: String!
+  codInstructions: String!
+}
+
+type GradingCasePolicy {
+  enabled: Boolean!
+  detailsMaxLength: Int!
+  messageMaxLength: Int!
+  pageSize: Int!
+  maxOpenCases: Int!
+  casesPerWindow: Int!
+  messagesPerWindow: Int!
+  maxUpdates: Int!
+  windowSeconds: Int!
+  closedRetentionDays: Int!
+  maxFollowupDays: Int!
+}
+
+type GradingReturnBatchPolicy {
+  enabled: Boolean!
+  pageSize: Int!
+  maxEvents: Int!
+  closedRetentionDays: Int!
+  messageMaxLength: Int!
+}
+
+type GradingBatchPolicy {
+  enabled: Boolean!
+  minimumCards: Int!
+  maxCards: Int!
+  maxSubmissions: Int!
+  pageSize: Int!
+  textMaxLength: Int!
+  lookbackDays: Int!
+  maxProofs: Int!
+  proofTotalMaxBytes: Int!
+  imageInputMaxBytes: Int!
+  imageMaxPixels: Int!
+  imageMaxSide: Int!
+  imageMaxBytes: Int!
+}
+
+type GradingReceiptPolicy {
+  enabled: Boolean!
+  maxCards: Int!
+  maxImages: Int!
+  maxVersions: Int!
+  textMaxLength: Int!
+  receiptLookbackDays: Int!
+  imageInputMaxBytes: Int!
+  imageMaxPixels: Int!
+  imageMaxSide: Int!
+  imageMaxBytes: Int!
+  submissionMaxBytes: Int!
+}
+
+type GradingSubmissionPolicy {
+  enabled: Boolean!
+  termsVersion: String!
+  intakeInstructions: String!
+  responsibilityNotice: String!
+  maxCards: Int!
+  maxOpenSubmissions: Int!
+  submissionsPerWindow: Int!
+  windowSeconds: Int!
+  pageSize: Int!
+  messageMaxLength: Int!
+}
+
+type GradingGuidePolicy {
+  enabled: Boolean!
+  textMaxLength: Int!
+  pageSize: Int!
+  maxCompare: Int!
+  maxCards: Int!
+  maxValidityDays: Int!
+  currencies: [String!]!
+}
+
+type BuyingRequestPolicy {
+  moderationEnabled: Boolean!
+  moderationRetentionDays: Int!
+  enabled: Boolean!
+  titleMaxLength: Int!
+  bodyMaxLength: Int!
+  maxOpenPosts: Int!
+  postsPerWindow: Int!
+  windowSeconds: Int!
+  pageSize: Int!
+}
+
+type CheckoutPreparationPolicy {
+  enabled: Boolean!
+  emailMaxLength: Int!
+  nameMaxLength: Int!
+  maxDeliveryOptions: Int!
+}
+
+type SellerOnboardingPolicy {
+  retentionDays: Int!
+  reviewsPerWindow: Int!
+  windowSeconds: Int!
+}
+
+type StoreStatusPolicy {
+  updatesEnabled: Boolean!
+  retentionDays: Int!
+  updatesPerWindow: Int!
+  windowSeconds: Int!
+}
+
+type StoreLogoPolicy {
+  uploadsEnabled: Boolean!
+  inputMaxBytes: Int!
+  maxPixels: Int!
+  maxSide: Int!
+  maxBytes: Int!
+  altMaxLength: Int!
+}
+
+type ReportingPolicy {
+  proposalReportsEnabled: Boolean!
+  certificateReportsEnabled: Boolean!
+  enabled: Boolean!
+  detailsMaxLength: Int!
+  reportsPerWindow: Int!
+  windowSeconds: Int!
+  retentionDays: Int!
+}
+
+type ProductCommentPolicy {
+  enabled: Boolean!
+  moderationRequired: Boolean!
+  bodyMaxLength: Int!
+  postsPerWindow: Int!
+  windowSeconds: Int!
+}
+
+"""
+Read-only client guidance; permission and ownership are always checked again.
+"""
+type ProductManagementPolicy {
+  nameMaxLength: Int!
+  descriptionMaxLength: Int!
+  maxTags: Int!
+  tagMaxLength: Int!
+  maxImages: Int!
+  imageMaxBytes: Int!
+  defaultKind: String!
+  defaultCondition: String!
+  defaultLanguage: String!
+  kinds: [String!]!
+  conditions: [String!]!
+  languages: [String!]!
+}
+
+type LengthPolicy {
+  minLength: Int!
+  maxLength: Int!
+}
+
+type RegistrationPolicy {
+  emailRequired: Boolean!
+  emailEnabled: Boolean!
+  phoneEnabled: Boolean!
+  phoneRequired: Boolean!
+  emailVerificationRequired: Boolean!
+  phoneVerificationRequired: Boolean!
+}
+
+"""Safe client guidance; server still enforces every cart mutation."""
+type CartPolicy {
+  maxLines: Int!
+  maxQuantityPerLine: Int!
+}
+
+"""Platform command registry."""
+type Mutation {
+  """
+  Bounded image bytes; server paths and image source URLs are not accepted.
+  """
+  uploadManagedImage(alt: String = "", expectedRevision: Int!, id: UUID!, imageBase64: String!): ManagementResult
+
+  """Delete an image only after verifying product-gallery membership."""
+  deleteManagedImage(expectedRevision: Int!, id: UUID!, mediaId: ID!): ManagementResult
+
+  """
+  Save a draft/patch without claiming the upstream synchronization succeeded.
+  """
+  saveManagedProduct(expectedRevision: Int, id: UUID, input: ProductInput!, storeId: Int): ManagementResult
+
+  """
+  Apply a stable desired revision to Saleor, or return an explicit failure.
+  """
+  syncManagedProduct(expectedRevision: Int!, id: UUID!): ManagementResult
+
+  """Delete an owned product and retain its local audit tombstone."""
+  deleteManagedProduct(expectedRevision: Int!, id: UUID!): ManagementResult
+
+  """Owner-scoped absolute quantity in an allowlisted shared warehouse."""
+  setManagedStock(expectedRevision: Int!, id: UUID!, quantity: Int!, warehouseId: ID!): ManagementResult
+
+  """
+  Explicit platform-admin ownership transfer using a local UUID and revision.
+  """
+  reassignManagedProduct(expectedRevision: Int!, id: UUID!, storeId: Int!): ManagementResult
+
+  """Edit any Saleor product, including products not linked to a store."""
+  adminEditProduct(expectedRevision: Int, input: AdminProductInput!, productId: ID!): Result
+
+  """Delete any Saleor product with permission and linked revision checks."""
+  adminDeleteProduct(expectedRevision: Int, productId: ID!): Result
+  setMyStoreAvailability(active: Boolean!, clientReference: UUID!, expectedRevision: Int!): StoreStatusResult
+  setStoreModerationStatus(clientReference: UUID!, expectedRevision: Int!, reason: String!, storeId: ID!, suspended: Boolean!): StoreStatusResult
+
+  """Owner-only profile command."""
+  saveMyStore(input: StoreInput!): Result
+
+  """Moderate a store separately from its owner's active toggle."""
+  setStoreSuspended(id: Int!, suspended: Boolean!): Result
+
+  """Strict base64 JPEG/PNG input; no store ID or arbitrary URL accepted."""
+  uploadMyStoreLogo(alt: String = "", expectedRevision: Int!, imageBase64: String!): StoreLogoResult
+  deleteMyStoreLogo(expectedRevision: Int!): StoreLogoResult
+
+  """Add, update or remove a line with an absolute quantity; zero removes."""
+  setCartLine(expectedOwnerScope: String, expectedUpdatedAt: DateTime, quantity: Int!, variantId: ID!): CartResult
+
+  """
+  Set desired bookmark state; expected errors use the common Result payload.
+  """
+  setFavorite(productId: ID!, saved: Boolean!): Result
+  reviewSellerApplicationVersion(clientReference: UUID!, decision: String!, expectedRevision: Int!, id: ID!, reason: String!): SellerApplicationVersionResult
+  submitSellerApplicationVersion(clientReference: UUID!, expectedRevision: Int!, input: SellerInput!): SellerApplicationVersionResult
+
+  """Send an application for human identity review."""
+  submitSellerApplication(input: SellerInput!): Result
+
+  """
+  Approve, reject or request additional evidence; self-review is forbidden.
+  """
+  reviewSellerApplication(decision: String!, id: Int!, reason: String = ""): Result
+
+  """Create without id, or patch a private entry when id is supplied."""
+  saveAddress(expectedUpdatedAt: DateTime, id: Int, input: AddressInput!): Result
+
+  """Delete an owned address without exposing entries owned by other users."""
+  deleteAddress(expectedUpdatedAt: DateTime, id: Int!): Result
+
+  """
+  Select an owned default; never replace a checkout or historical snapshot.
+  """
+  setDefaultAddress(expectedUpdatedAt: DateTime, id: Int!): Result
+
+  """Create an unverified CUSTOMER without signing in automatically."""
+  register(acceptPrivacy: Boolean!, acceptTerms: Boolean!, displayName: String!, email: String, legalPublicationId: UUID!, password: String!, phoneNumber: String, username: String!): Result
+
+  """Start an HttpOnly Django session with a fixed server-side expiry."""
+  login(identifier: String!, password: String!, rememberMe: Boolean = false): Result
+
+  """Revoke this browser session; repeated calls are safe."""
+  logout: Result
+
+  """Patch optional descriptive fields; omitted fields are preserved."""
+  updateProfile(bio: String, displayName: String, firstName: String, lastName: String, locale: String): Result
+
+  """Require the current password and apply all Django password validators."""
+  changePassword(currentPassword: String!, expectedAccountId: ID, newPassword: String!): Result
+
+  """Send email proof to the authenticated account's registered address."""
+  requestEmailVerification: Result
+
+  """
+  Send a mailbox proof after checking credentials, without a login session.
+  """
+  requestSignInEmailVerification(identifier: String!, password: String!): Result
+
+  """Verify email using current credentials and single-use mailbox proof."""
+  confirmSignInEmailVerification(identifier: String!, password: String!, token: String!): Result
+
+  """Confirm a single-use proof for the authenticated owner."""
+  verifyEmail(token: String!): Result
+
+  """Accept an email address without exposing account existence."""
+  requestPasswordRecovery(email: String!): Result
+
+  """Set a validated password using an unexpired recovery proof."""
+  resetPassword(newPassword: String!, token: String!): Result
+  setAccountActive(active: Boolean!, expectedRevision: Int!, id: ID!, reason: String!): SetAccountActive
+
+  """
+  Omit parentId for a root; only the product's seller can supply a parentId.
+  """
+  postProductComment(body: String!, clientReference: UUID!, parentId: ID, productId: ID!): CommentResult
+  deleteMyProductComment(expectedRevision: Int!, id: ID!): CommentResult
+  moderateProductComment(expectedRevision: Int!, id: ID!, reason: String!, status: String!): CommentResult
+
+  """Report an open, visible buying post; no arbitrary author ID input."""
+  reportBuyingRequest(clientReference: UUID!, details: String!, reason: String!, requestId: ID!): ViolationReportResult
+
+  """The buying post owner explicitly shares one received private proposal."""
+  reportReceivedSellerProposal(clientReference: UUID!, details: String!, proposalId: ID!, reason: String!, shareProposalDetails: Boolean!): ViolationReportResult
+  reportCommentAuthor(clientReference: UUID!, commentId: ID!, details: String!, reason: String!): ViolationReportResult
+  reportStoreOwner(clientReference: UUID!, details: String!, reason: String!, storeId: ID!): ViolationReportResult
+  reportMyGradingCertificate(cardReference: String!, clientReference: UUID!, details: String!, reason: String!, resultId: ID!, shareCertificateDetails: Boolean!): ViolationReportResult
+  submitViolationReport(clientReference: UUID!, details: String!, reason: String!, targetKind: String!, targetReference: ID!): ViolationReportResult
+  reviewViolationReport(expectedRevision: Int!, id: ID!, reason: String!, status: String!): ViolationReportResult
+  setMyCheckoutEmail(auctionOfferId: UUID, email: String!, expectedUpdatedAt: DateTime!): CheckoutResult
+  setMyCheckoutAddress(addressId: ID!, auctionOfferId: UUID, expectedUpdatedAt: DateTime!, firstName: String!, kind: String!, lastName: String!): CheckoutResult
+  calculateMyCheckoutDeliveryOptions(auctionOfferId: UUID): CheckoutDeliveryOptionsResult
+  selectMyCheckoutDelivery(auctionOfferId: UUID, expectedUpdatedAt: DateTime!, optionId: ID!): CheckoutResult
+  moderateBuyingRequest(clientReference: UUID!, expectedModerationRevision: Int!, hidden: Boolean!, id: ID!, reason: String!): BuyingModerationResult
+  moderateReportedSellerProposal(clientReference: UUID!, expectedModerationRevision: Int!, hidden: Boolean!, reason: String!, reportId: ID!): BuyingModerationResult
+  publishBuyingRequest(body: String!, clientReference: UUID!, title: String!): BuyingWriteResult
+  closeBuyingRequest(expectedRevision: Int!, id: ID!): BuyingWriteResult
+  submitBuyingProposal(body: String!, requestId: ID!): BuyingWriteResult
+  withdrawBuyingProposal(expectedRevision: Int!, id: ID!): BuyingWriteResult
+  saveGradingPackage(code: String!, expectedRevision: Int!, input: GradingPackageInput!): SaveGradingPackage
+  submitMyGradingSubmission(acceptedTerms: Boolean!, cards: [SubmissionCardInput!]!, clientReference: UUID!, expectedPackageRevision: Int!, packageCode: String!, termsVersion: String!): SubmissionResult
+  cancelMyGradingSubmission(expectedRevision: Int!, id: ID!): SubmissionResult
+  reviewGradingSubmission(expectedRevision: Int!, id: ID!, message: String = "", reason: String!, status: String!): AdminSubmissionResult
+  uploadGradingIntakeImage(cardReference: String = "", clientReference: UUID!, expectedRevision: Int!, id: ID!, imageBase64: String!, kind: String!): UploadGradingIntakeImage
+  recordGradingReceipt(clientReference: UUID!, expectedRevision: Int!, id: ID!, input: IntakeReceiptInput!): ReceiptResult
+  decideMyGradingReceipt(decision: String!, expectedRevision: Int!, id: ID!, message: String = "", receiptId: ID!): ReceiptResult
+  createGradingBatch(code: String!, submissionIds: [ID!]!): BatchResult
+  cancelGradingBatch(clientReference: UUID!, expectedRevision: Int!, id: ID!, message: String!): BatchResult
+  uploadGradingBatchProof(clientReference: UUID!, expectedRevision: Int!, id: ID!, imageBase64: String!, ownerVisible: Boolean = false): UploadGradingBatchProof
+  dispatchGradingBatch(carrier: String!, clientReference: UUID!, destination: String!, dispatchedAt: DateTime!, expectedRevision: Int!, handoverNote: String!, id: ID!, proofId: ID!, publicMessage: String!, serviceConfirmed: Boolean!, trackingNumber: String!): BatchResult
+  reportGradingBatchProgress(clientReference: UUID!, expectedRevision: Int!, id: ID!, internalNote: String = "", observedAt: DateTime!, publicMessage: String!, status: String!): BatchResult
+  openGradingShipmentCase(clientReference: UUID!, details: String!, kind: String!, shareShipmentDetails: Boolean!, shipmentId: ID!, shipmentLeg: String!, submissionId: ID!): GradingCaseResult
+  openMyGradingCase(clientReference: UUID!, details: String!, kind: String!, submissionId: ID!): GradingCaseResult
+  reviewGradingCase(expectedRevision: Int!, id: ID!, internalNote: String = "", message: String!, nextUpdateAt: DateTime, reason: String!, status: String!): AdminGradingCaseResult
+  withdrawMyGradingCase(expectedRevision: Int!, id: ID!, message: String = ""): GradingCaseResult
+  addMyGradingCaseMessage(expectedRevision: Int!, id: ID!, message: String!): GradingCaseResult
+  placeMyCodOrder(acceptedTerms: Boolean!, clientReference: UUID!, currency: String!, expectedTotal: Decimal!, expectedUpdatedAt: DateTime!, termsVersion: String!): PlaceOrderResult
+  reconcileMyOrderPlacement(clientReference: UUID!): PlaceOrderResult
+  refreshMyOrder(id: ID!): RefreshMyOrder
+  refreshMyOrderDelivery(id: ID!): RefreshMyOrderDelivery
+  confirmMyOrderReceived(clientReference: UUID!, expectedDeliveryRevision: Int!, id: ID!, received: Boolean!): ConfirmMyOrderReceived
+  adminCreateDemoShipment(carrier: String!, clientReference: UUID!, orderId: ID!, trackingNumber: String = ""): DemoShipmentResult
+  adminUpdateDemoShipment(clientReference: UUID!, expectedRevision: Int!, id: ID!, location: String = "", message: String = "", occurredAt: DateTime, status: String!): DemoShipmentResult
+  startMyVnpaySandboxPayment(clientReference: UUID!, demoAccepted: Boolean!, expectedOrderUpdatedAt: DateTime!, orderId: ID!): StartVnpaySandboxPayment
+  adminRecordGradingResult(clientReference: UUID!, evidenceReference: UUID!, expectedRevision: Int!, input: GradingResultInput!, internalNote: String = "", recordsChecked: Boolean!, submissionId: ID!): RecordManualGradingResult
+  decideMyGradingResult(clientReference: UUID!, decision: String!, expectedRevision: Int!, message: String = "", requestedAction: String = "", resultId: ID!, resultReviewed: Boolean!, submissionId: ID!): DecideManualGradingResult
+  adminRecordDemoGradingResult(clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, input: GradingResultInput!, internalNote: String = "", submissionId: ID!): RecordGradingResult
+  decideMyDemoGradingResult(clientReference: UUID!, decision: String!, demoAccepted: Boolean!, expectedRevision: Int!, message: String = "", requestedAction: String = "", resultId: ID!, submissionId: ID!): DecideGradingResult
+  createMySellerReview(body: String = "", clientReference: UUID!, orderId: ID!, stars: Int!, storeId: ID!): ReviewOperation
+  replyToMyStoreReview(body: String!, clientReference: UUID!, expectedRevision: Int!, id: ID!): ReviewOperation
+  adminModerateSellerReview(clientReference: UUID!, expectedRevision: Int!, id: ID!, reason: String!, status: String!, target: String!): ReviewOperation
+  withdrawMySellerReview(clientReference: UUID!, expectedRevision: Int!, id: ID!): ReviewOperation
+  requestMyOrderCancellation(clientReference: UUID!, counterpartyMessage: String = "", expectedOrderUpdatedAt: DateTime!, message: String = "", orderId: ID!, reason: String!, shareWithCounterparties: Boolean = false): CancellationResult
+  requestMySellerOrderCancellation(clientReference: UUID!, counterpartyMessage: String = "", expectedOrderUpdatedAt: DateTime!, message: String = "", orderId: ID!, reason: String!, shareWithCounterparties: Boolean = false, storeId: ID!): CancellationResult
+  refreshMyOrderCancellation(id: ID!): CancellationResult
+  adminRefreshOrderCancellation(id: ID!): CancellationResult
+  adminReviewOrderCancellation(clientReference: UUID!, expectedRevision: Int!, id: ID!, internalNote: String = "", message: String!, status: String!): CancellationResult
+  adminExecuteOrderCancellation(clientReference: UUID!, expectedOrderUpdatedAt: DateTime!, expectedRevision: Int!, id: ID!, internalNote: String = "", message: String!): CancellationResult
+  withdrawMyOrderCancellation(clientReference: UUID!, expectedRevision: Int!, id: ID!): CancellationResult
+  refreshMySellerCancellationOrder(orderId: ID!, storeId: ID!): RefreshSellerCancellationOrder
+  refreshMySellerOrder(id: ID!): SellerOrderOperation
+  advanceMySellerOrder(carrier: String = "", clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, expectedSnapshotRevision: Int!, id: ID!, internalNote: String = "", message: String = "", status: String!, trackingNumber: String = ""): SellerOrderOperation
+  requestMyDemoPhoneVerification(clientReference: UUID!, demoAccepted: Boolean!): PhoneDemoOperation
+  verifyMyDemoPhoneCode(challengeId: UUID!, code: String!, demoAccepted: Boolean!): PhoneDemoOperation
+  uploadMyIdentityEvidence(clientReference: UUID!, consent: Boolean!, expectedRevision: Int!, id: UUID!, imageBase64: String!, kind: String!): UploadIdentityEvidence
+  submitMyIdentity(clientReference: UUID!, consent: Boolean!, country: String!, evidenceReference: UUID!, legalName: String!): IdentityOperation
+  resubmitMyIdentity(clientReference: UUID!, country: String!, evidenceReference: UUID!, expectedRevision: Int!, id: UUID!, legalName: String!): IdentityOperation
+  withdrawMyIdentity(clientReference: UUID!, expectedRevision: Int!, id: UUID!): IdentityOperation
+  reviewIdentitySubmission(clientReference: UUID!, decision: String!, evidenceChecked: Boolean!, expectedRevision: Int!, id: UUID!, message: String!): IdentityOperation
+  requestMyDemoGradingReturn(addressId: ID!, clientReference: UUID!, confirmAddress: Boolean!, demoAccepted: Boolean!, expectedSubmissionRevision: Int!, submissionId: ID!): ReturnOperation
+  adminProgressDemoGradingReturn(carrier: String = "", clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: ID!, location: String = "", message: String!, observedAt: DateTime!, status: String!, trackingNumber: String = ""): ReturnOperation
+  cancelMyDemoGradingReturn(clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: ID!): ReturnOperation
+  confirmMyDemoGradingReturn(clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: ID!): ReturnOperation
+  blockProductCommentAuthor(clientReference: UUID!, commentId: ID!): CommentBlockOperation
+  unblockProductCommentAuthor(expectedRevision: Int!, id: ID!): CommentBlockOperation
+  createMyDemoAuctionPlan(clientReference: UUID!, demoAccepted: Boolean!, input: AuctionConfigurationInput!, productId: UUID!): PlanOperation
+  editMyDemoAuctionPlan(clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: ID!, input: AuctionConfigurationInput!): PlanOperation
+  submitMyDemoAuctionPlan(clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: ID!): PlanOperation
+  cancelMyDemoAuctionPlan(clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: ID!): PlanOperation
+  reviewDemoAuctionPlan(clientReference: UUID!, decision: String!, demoAccepted: Boolean!, expectedRevision: Int!, id: ID!, message: String!): PlanOperation
+  publishMyDemoAuctionPreview(clientReference: UUID!, demoAccepted: Boolean!, expectedPlanRevision: Int!, planId: ID!, publicAccepted: Boolean!): PublicationOperation
+  withdrawMyDemoAuctionPreview(clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: UUID!): PublicationOperation
+  hideDemoAuctionPreview(clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: UUID!, reason: String!): PublicationOperation
+  followDemoAuctionPreview(clientReference: UUID!, demoAccepted: Boolean!, id: UUID!): FollowOperation
+  unfollowMyDemoAuctionPreview(id: ID!): FollowOperation
+  createMyLocalAuctionSimulation(clientReference: UUID!, demoAccepted: Boolean!, previewId: UUID!): SessionOperation
+  changeLocalAuctionSimulation(clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: UUID!, status: String!): SessionOperation
+  registerMyLocalAuctionParticipation(clientReference: UUID!, demoAccepted: Boolean!, id: UUID!, termsAccepted: Boolean!, termsDigest: String!): MemberOperation
+  recordDemoAuctionGuarantee(amount: String!, clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, participantId: UUID!, status: String!): MemberOperation
+  placeMySimulatedAuctionBid(amount: String!, clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: UUID!): BidOperation
+  requestMySimulatedBidWithdrawal(bidId: ID!, clientReference: UUID!, demoAccepted: Boolean!, details: String!, evidenceReference: UUID, expectedSessionRevision: Int!, reason: String!): WithdrawalOperation
+  cancelMySimulatedBidWithdrawal(clientReference: UUID!, demoAccepted: Boolean!, expectedRevision: Int!, id: UUID!): WithdrawalOperation
+  reviewSimulatedBidWithdrawal(clientReference: UUID!, decision: String!, demoAccepted: Boolean!, expectedRevision: Int!, expectedSessionRevision: Int!, id: UUID!, message: String!, policyChecked: Boolean!): AdminWithdrawalOperation
+  createMyAuctionPlan(clientReference: UUID!, input: AuctionConfigurationInput!, operationsConfirmed: Boolean!, productId: UUID!): PlanOperation
+  editMyAuctionPlan(clientReference: UUID!, expectedRevision: Int!, id: ID!, input: AuctionConfigurationInput!, operationsConfirmed: Boolean!): PlanOperation
+  submitMyAuctionPlan(clientReference: UUID!, expectedRevision: Int!, id: ID!, operationsConfirmed: Boolean!): PlanOperation
+  cancelMyAuctionPlan(clientReference: UUID!, expectedRevision: Int!, id: ID!, operationsConfirmed: Boolean!): PlanOperation
+  reviewAuctionPlan(clientReference: UUID!, decision: String!, expectedRevision: Int!, id: ID!, message: String!, operationsConfirmed: Boolean!): PlanOperation
+  publishMyAuctionPreview(clientReference: UUID!, expectedPlanRevision: Int!, operationsConfirmed: Boolean!, planId: ID!, publicAccepted: Boolean!): PublicationOperation
+  withdrawMyAuctionPreview(clientReference: UUID!, expectedRevision: Int!, id: UUID!, operationsConfirmed: Boolean!): PublicationOperation
+  hideAuctionPreview(clientReference: UUID!, expectedRevision: Int!, id: UUID!, operationsConfirmed: Boolean!, reason: String!): PublicationOperation
+  followAuctionPreview(clientReference: UUID!, id: UUID!, operationsConfirmed: Boolean!): FollowOperation
+  unfollowMyAuctionPreview(id: ID!): FollowOperation
+  adminCreateShipmentRecord(carrier: String!, clientReference: UUID!, evidenceReference: UUID!, operationsConfirmed: Boolean!, orderId: ID!, trackingNumber: String = ""): ShipmentRecordOperation
+  adminRecordShipmentProgress(clientReference: UUID!, evidenceReference: UUID!, expectedRevision: Int!, id: ID!, location: String = "", message: String = "", occurredAt: DateTime!, operationsConfirmed: Boolean!, status: String!): ShipmentRecordOperation
+  refreshMySellerOrderRecord(id: ID!): SellerOrderOperation
+  recordMySellerOrderPreparation(carrier: String = "", clientReference: UUID!, evidenceReference: UUID, expectedRevision: Int!, expectedSnapshotRevision: Int!, handoverReference: String = "", id: ID!, internalNote: String = "", message: String = "", operationsConfirmed: Boolean!, shippingCurrency: String = "", shippingFee: Decimal, status: String!, trackingNumber: String = ""): SellerOrderOperation
+  requestMyGradingReturn(addressId: ID!, clientReference: UUID!, confirmAddress: Boolean!, expectedSubmissionRevision: Int!, operationsConfirmed: Boolean!, submissionId: ID!): ReturnOperation
+  adminProgressGradingReturn(carrier: String = "", clientReference: UUID!, evidenceReference: UUID!, expectedRevision: Int!, id: ID!, location: String = "", message: String!, observedAt: DateTime!, operationsConfirmed: Boolean!, status: String!, trackingNumber: String = ""): ReturnOperation
+  cancelMyGradingReturn(clientReference: UUID!, expectedRevision: Int!, id: ID!, operationsConfirmed: Boolean!): ReturnOperation
+  confirmMyGradingReturn(clientReference: UUID!, expectedRevision: Int!, id: ID!, operationsConfirmed: Boolean!): ReturnOperation
+  requestMyStorageHolding(clientReference: UUID!, expectedSubmissionRevision: Int!, operationsConfirmed: Boolean!, submissionId: ID!, termsDigest: String!): HoldingOperation
+  changeMyStorageHolding(action: String!, clientReference: UUID!, expectedRevision: Int!, id: ID!, message: String = "", operationsConfirmed: Boolean!): HoldingOperation
+  adminProcessStorageHolding(action: String!, clientReference: UUID!, evidenceReference: UUID!, expectedRevision: Int!, id: ID!, internalLocation: String = "", internalNote: String = "", message: String!, observedAt: DateTime!, operationsConfirmed: Boolean!): AdminHoldingOperation
+  requestMyStorageExtension(acceptedFee: String!, clientReference: UUID!, days: Int!, expectedRevision: Int!, id: ID!, operationsConfirmed: Boolean!): HoldingOperation
+  withdrawMyStorageExtension(clientReference: UUID!, expectedExtensionRevision: Int!, expectedRevision: Int!, extensionId: UUID!, id: ID!, operationsConfirmed: Boolean!): HoldingOperation
+  adminReviewStorageExtension(clientReference: UUID!, decision: String!, evidenceReference: UUID!, expectedExtensionRevision: Int!, expectedRevision: Int!, extensionId: UUID!, id: ID!, message: String!, operationsConfirmed: Boolean!): AdminHoldingOperation
+  requestMyGradingListing(cardReference: String!, clientReference: UUID!, condition: String!, currency: String!, expectedSubmissionRevision: Int!, language: String!, offerDigest: String!, operationsConfirmed: Boolean!, price: String!, sellerNote: String = "", submissionId: ID!, title: String = ""): ListingOperation
+  withdrawMyGradingListingRequest(clientReference: UUID!, expectedRevision: Int!, id: UUID!, message: String = "", operationsConfirmed: Boolean!): ListingOperation
+  adminReviewGradingListingRequest(clientReference: UUID!, decision: String!, evidenceReference: UUID!, expectedRevision: Int!, id: UUID!, internalNote: String = "", message: String!, operationsConfirmed: Boolean!, productTypeId: ID = ""): AdminListingOperation
+  recordGradingReturnDispatch(carrier: String!, clientReference: UUID!, dispatchedAt: DateTime!, evidenceReference: UUID!, internalNote: String = "", operationsConfirmed: Boolean!, outboundBatchId: ID!, publicMessage: String!, trackingNumber: String!): GradingReturnBatchResult
+  reportGradingReturnBatchProgress(clientReference: UUID!, evidenceReference: UUID!, expectedRevision: Int!, id: ID!, internalNote: String = "", location: String = "", observedAt: DateTime!, operationsConfirmed: Boolean!, publicMessage: String!, status: String!): GradingReturnBatchResult
+  adminRecordCodCollection(amount: String!, clientReference: UUID!, collectedAt: DateTime!, currency: String!, evidenceReference: UUID!, expectedOrderUpdatedAt: DateTime!, expectedRevision: Int!, internalNote: String = "", message: String!, operationsConfirmed: Boolean!, orderId: ID!): CodCashResult
+  adminVoidCodCollectionEntry(clientReference: UUID!, evidenceReference: UUID!, expectedRevision: Int!, incorrectEntryConfirmed: Boolean!, internalNote: String = "", message: String!, operationsConfirmed: Boolean!, orderId: ID!): CodCashResult
+  refreshMyOrderPaymentOverview(orderId: ID!): PaymentOverviewResult
+  adminPreviewCodNativePosting(orderId: ID!): PreviewResult
+  adminPostCodCollectionToSaleor(clientReference: UUID!, evidenceReference: UUID!, expectedCollectionRevision: Int!, expectedOrderUpdatedAt: DateTime!, internalNote: String = "", operationsConfirmed: Boolean!, orderId: ID!, recordVerified: Boolean!): CodPostingResult
+  adminRefreshCodNativePosting(orderId: ID!): CodPostingResult
+  messageOrderComplaint(clientReference: UUID!, expectedRevision: Int!, id: ID!, message: String!, shareWithCounterparty: Boolean!): MessageComplaint
+  decideMyOrderCancellation(accepted: Boolean!, clientReference: UUID!, expectedRevision: Int!, id: ID!): DecideCancellation
+  openMyOrderComplaint(category: String!, clientReference: UUID!, details: String!, entitlementId: ID!, shareWithCounterparty: Boolean!): OpenComplaint
+  closeOrderComplaint(clientReference: UUID!, expectedRevision: Int!, id: ID!, message: String!, withdraw: Boolean = false): CloseComplaint
+  actOnHeldOrderFunds(action: String!, amount: Decimal, clientReference: UUID!, currency: String, evidenceReference: UUID, expectedRevision: Int!, operationsConfirmed: Boolean!, orderId: ID!): ActOnHeldFunds
+  placeMyHeldTransferOrder(acceptedTerms: Boolean!, clientReference: UUID!, currency: String!, expectedTotal: Decimal!, expectedUpdatedAt: DateTime!, termsVersion: String!): PlaceOrderResult
+  releaseReviewedMarketplaceOffer(clientReference: UUID!, expectedRevision: Int!, id: UUID!, offerId: UUID!, reason: String!): MarketplaceAuctionResult
+  createMarketplaceAuction(clientReference: UUID!, input: MarketplaceAuctionInput!, productId: UUID!, simulationAccepted: Boolean!): MarketplaceAuctionResult
+  actOnMarketplaceAuction(action: MarketplaceAuctionAction!, clientReference: UUID!, expectedRevision: Int!, guaranteeAccepted: Boolean = false, id: UUID!, offerId: UUID, reason: String = "", simulationAccepted: Boolean!, termsAccepted: Boolean = false, termsDigest: String, value: String): MarketplaceAuctionResult
+  publishCreditMarketplaceAuction(acceptedTerms: Boolean!, clientReference: UUID!, compensationLimit: String = "0", creditPolicy: AuctionCreditPolicy!, expectedRevision: Int!, input: MarketplaceAuctionInput!, productId: UUID!): MarketplaceAuctionResult
+  reconcileMarketplaceInventory(cancel: Boolean = false, id: UUID!): MarketplaceAuctionResult
+  prepareMarketplaceCheckout(acceptedTerms: Boolean!, clientReference: UUID!, expectedRevision: Int!, offerId: UUID!, termsDigest: String!): MarketplaceAuctionResult
+  reconcileMarketplaceCheckout(offerId: UUID!): MarketplaceAuctionResult
+  submitMarketplaceOfferEvidence(clientReference: UUID!, offerId: UUID!, statement: String!): MarketplaceAuctionResult
+  reviewMarketplaceOffer(action: String!, clientReference: UUID!, compensationAmount: String = "0", evidenceIds: [ID!]!, expectedRevision: Int!, offerId: UUID!, reason: String!, verified: Boolean!): MarketplaceAuctionResult
+  markNotificationRead(id: ID!, read: Boolean = true): Result
+  markNotificationsRead(category: String, upToId: ID!): Result
+  setNotificationPreference(category: String!, enabled: Boolean!): Result
+  setNotificationSubscription(followed: Boolean!, kind: SubscriptionKind!, objectId: ID!): Result
+  publishMyStoreNews(body: String!, clientReference: UUID!, title: String!): PublishStoreNewsResult
+  withdrawMyStoreNews(id: ID!): Result
+  requestMyFuzcakePickup(clientReference: UUID!, entitlementId: ID!, expectedAddressUpdatedAt: DateTime!, expectedRevision: Int!, expectedSnapshotRevision: Int!, pickupAddressId: Int!): FuzcakeDeliveryResult
+  cancelMyFuzcakePickup(clientReference: UUID!, expectedRevision: Int!, id: ID!): FuzcakeDeliveryResult
+  updateAdminFuzcakeDelivery(clientReference: UUID!, correction: Boolean = false, expectedRevision: Int!, fee: Decimal, id: ID!, location: String = "", message: String = "", occurredAt: DateTime, operationsConfirmed: Boolean!, status: String!): OperatorFuzcakeDeliveryResult
+  requestMySellerCarrierChange(clientReference: UUID!, entitlementId: ID!, expectedDeliveryRevision: Int!, expectedOptionRevision: Int!, optionId: ID!, reason: String!): CarrierChangeResult
+  respondMyCarrierChange(accept: Boolean!, clientReference: UUID!, expectedRevision: Int!, id: ID!): CarrierChangeResult
+  withdrawMySellerCarrierChange(clientReference: UUID!, expectedRevision: Int!, id: ID!): CarrierChangeResult
+  saveMyDeliveryOption(code: String!, expectedRevision: Int!, input: SellerDeliveryInput!): Result
+  selectMySellerDelivery(auctionOfferId: UUID, expectedRevision: Int!, optionId: ID!): Result
+  adminRefreshPlatformOrder(id: ID!): RefreshPlatformOrder
+  createMyProductReview(body: String = "", clientReference: UUID!, orderId: ID!, product: ID!, stars: Int!): MyProductReviewResult
+  respondMyProductReview(body: String!, clientReference: UUID!, expectedRevision: Int!, id: ID!): ProductReviewResult
+  moderateProductReview(clientReference: UUID!, expectedRevision: Int!, hidden: Boolean!, id: ID!, reason: String, target: String!): ProductReviewResult
+  placeMyWalletOrder(acceptedTerms: Boolean!, auctionOfferId: UUID, clientReference: UUID!, currency: String!, expectedTotal: Decimal!, expectedUpdatedAt: DateTime!, termsVersion: String!, walletScope: String!, walletTermsDigest: String!): PlaceOrderResult
+  completeMyWalletOrder(clientReference: UUID!, expectedRevision: Int!, id: ID!, received: Boolean!): WalletPaymentResult
+  refundMyCanceledWalletOrder(clientReference: UUID!, confirmed: Boolean!, expectedRevision: Int!, id: ID!): WalletPaymentResult
+  settleAdminWalletOrder(action: String!, clientReference: UUID!, expectedRevision: Int!, id: ID!, operationsConfirmed: Boolean!): WalletPaymentResult
+  openMyConversation(accountScope: String!, clientReference: UUID!, sourceId: ID!, sourceKind: String!): DirectResult
+  sendMyDirectMessage(accountScope: String!, attachmentIds: [UUID!], body: String!, clientReference: UUID!, id: UUID!, replyToId: ID): DirectResult
+  changeMyDirectMessage(accountScope: String!, action: String!, body: String, clientReference: UUID!, expectedRevision: Int!, id: ID!): DirectResult
+  setMyConversationState(accountScope: String!, action: String!, clientReference: UUID!, expectedRevision: Int, id: UUID!, throughMessageId: ID): DirectResult
+  dropMyMessageUpload(accountScope: String!, clientReference: UUID!, id: UUID!): DirectResult
+}
+
+"""An explicit desired-state save or sync result with safe errors."""
+type ManagementResult {
+  ok: Boolean!
+  product: ManagedProductType
+  errors: [IssueType!]!
+}
+
+"""
+Optional patch fields; create requires name, productTypeId, sku and price.
+"""
+input ProductInput {
+  name: String
+  slug: String
+  description: String
+  productTypeId: ID
+  categoryId: ID
+  sku: String
+  price: Decimal
+  kind: ProductKind
+  condition: CardCondition
+  language: ProductLanguage
+  tags: [String!]
+  desiredPublished: Boolean
+  lowStockThreshold: Int
+}
+
+"""An enumeration."""
+enum ProductKind {
+  SINGLE
+  SEALED
+  ACCESSORY
+}
+
+"""An enumeration."""
+enum CardCondition {
+  NEAR_MINT
+  EXCELLENT
+  GOOD
+  PLAYED
+}
+
+"""An enumeration."""
+enum ProductLanguage {
+  ENGLISH
+  JAPANESE
+  KOREAN
+  CHINESE
+  OTHER
+}
+
+"""Expected failures return issues; successful commands return ok=true."""
+type Result {
+  ok: Boolean!
+  user: UserType
+  errors: [IssueType!]!
+  warnings: [IssueType!]!
+}
+
+"""
+Allowlisted platform edits; no ownership, custom token or arbitrary upstream input.
+"""
+input AdminProductInput {
+  name: String
+  description: String
+  desiredPublished: Boolean
+  lowStockThreshold: Int
+}
+
+type StoreStatusResult {
+  ok: Boolean!
+  changed: Boolean!
+  status: StoreStatus
+  errors: [IssueType!]!
+}
+
+"""
+Optional profile patch; name is required on first creation, null is rejected.
+"""
+input StoreInput {
+  name: String
+  description: String
+  shippingPolicy: String
+  returnPolicy: String
+  country: String
+  isActive: Boolean
+}
+
+type StoreLogoResult {
+  ok: Boolean!
+  changed: Boolean!
+  store: StoreType
+  errors: [IssueType!]!
+}
+
+type SellerApplicationVersionResult {
+  ok: Boolean!
+  changed: Boolean!
+  application: SellerApplicationState
+  errors: [IssueType!]!
+}
+
+"""
+Required store and legal names; supporting identity evidence is optional.
+"""
+input SellerInput {
+  storeName: String!
+  legalName: String!
+  businessRegistration: String
+  country: String
+  description: String
+  evidenceReference: String
+}
+
+"""
+Patch fields are optional; creation requires recipient, line1, city and country.
+"""
+input AddressInput {
+  label: String
+  recipient: String
+  phoneNumber: String
+  company: String
+  streetLine1: String
+  streetLine2: String
+  city: String
+  district: String
+  region: String
+  postalCode: String
+  country: String
+  deliveryNote: String
+  isDefault: Boolean
+}
+
+type SetAccountActive {
+  ok: Boolean!
+  changed: Boolean!
+  account: AdminAccount
+  errors: [IssueType!]!
+}
+
+type CommentResult {
+  ok: Boolean!
+  changed: Boolean!
+  comment: ProductCommentType
+  errors: [IssueType!]!
+}
+
+type ViolationReportResult {
+  ok: Boolean!
+  changed: Boolean!
+  report: ViolationReportType
+  errors: [IssueType!]!
+}
+
+type CheckoutDeliveryOptionsResult {
+  ok: Boolean!
+  options: [CheckoutDeliveryOption!]
+  errors: [IssueType!]!
+}
+
+type CheckoutDeliveryOption {
+  optionId: ID!
+  name: String!
+  quotedPrice: Money!
+  minimumDeliveryDays: Int
+  maximumDeliveryDays: Int
+}
+
+type BuyingModerationResult {
+  ok: Boolean!
+  changed: Boolean!
+  target: BuyingModerationTarget
+  errors: [IssueType!]!
+}
+
+type BuyingWriteResult {
+  ok: Boolean!
+  changed: Boolean!
+  post: BuyingPost
+  proposal: BuyingProposal
+  errors: [IssueType!]!
+}
+
+type SaveGradingPackage {
+  ok: Boolean!
+  changed: Boolean!
+  package: GradingPackage
+  errors: [IssueType!]!
+}
+
+input GradingPackageInput {
+  organization: String!
+  name: String!
+  description: String = ""
+  currency: String!
+  feePerCard: Decimal!
+  handlingFee: Decimal!
+  minimumCards: Int = 1
+  maximumDeclaredValue: Decimal
+  businessDaysMin: Int!
+  businessDaysMax: Int!
+  timelineNote: String!
+  delayNotice: String = ""
+  includedFees: String!
+  excludedFees: String!
+  sourceNote: String!
+  validFrom: DateTime!
+  validUntil: DateTime!
+  published: Boolean = false
+}
+
+type SubmissionResult {
+  ok: Boolean!
+  changed: Boolean!
+  submission: GradingSubmission
+  errors: [IssueType!]!
+}
+
+input SubmissionCardInput {
+  reference: String!
+  name: String!
+  declaredValue: Decimal!
+  setName: String = ""
+  number: String = ""
+  language: String = ""
+  notes: String = ""
+}
+
+type AdminSubmissionResult {
+  ok: Boolean!
+  changed: Boolean!
+  submission: AdminGradingSubmission
+  errors: [IssueType!]!
+}
+
+type UploadGradingIntakeImage {
+  ok: Boolean!
+  changed: Boolean!
+  image: IntakeImage
+  errors: [IssueType!]!
+}
+
+type ReceiptResult {
+  ok: Boolean!
+  changed: Boolean!
+  receipt: IntakeReceipt
+  errors: [IssueType!]!
+}
+
+input IntakeReceiptInput {
+  handoverMethod: String!
+  receivedAt: DateTime!
+  packageCondition: String!
+  labelNote: String = ""
+  packingListPresent: Boolean!
+  documentNotes: String = ""
+  packageImageId: ID!
+  labelImageId: ID
+  packingListImageId: ID
+  cards: [ReceivedCardInput!]!
+  resolvedIssues: [String!] = []
+  resolutionNote: String = ""
+}
+
+input ReceivedCardInput {
+  reference: String!
+  declaredReference: String
+  name: String!
+  setName: String = ""
+  number: String = ""
+  language: String = ""
+  notes: String = ""
+  condition: String!
+  identityMatches: Boolean!
+  frontImageId: ID!
+  backImageId: ID!
+}
+
+type BatchResult {
+  ok: Boolean!
+  changed: Boolean!
+  batch: AdminGradingBatch
+  errors: [IssueType!]!
+}
+
+type UploadGradingBatchProof {
+  ok: Boolean!
+  changed: Boolean!
+  proof: BatchProof
+  errors: [IssueType!]!
+}
+
+type BatchProof {
+  id: ID!
+  url: String!
+  ownerVisible: Boolean!
+  size: Int!
+  createdAt: DateTime!
+}
+
+type GradingCaseResult {
+  ok: Boolean!
+  changed: Boolean!
+  case: GradingCase
+  errors: [IssueType!]!
+}
+
+type AdminGradingCaseResult {
+  ok: Boolean!
+  changed: Boolean!
+  case: AdminGradingCase
+  errors: [IssueType!]!
+}
+
+type PlaceOrderResult {
+  ok: Boolean!
+  placement: BuyerOrderPlacement
+  errors: [IssueType!]!
+}
+
+type RefreshMyOrder {
+  ok: Boolean!
+  order: BuyerOrder
+  errors: [IssueType!]!
+}
+
+type RefreshMyOrderDelivery {
+  ok: Boolean!
+  delivery: BuyerOrderDelivery
+  errors: [IssueType!]!
+}
+
+type ConfirmMyOrderReceived {
+  ok: Boolean!
+  changed: Boolean!
+  receipt: BuyerOrderReceipt
+  errors: [IssueType!]!
+}
+
+type DemoShipmentResult {
+  ok: Boolean!
+  changed: Boolean!
+  shipment: DemoShipmentType
+  errors: [IssueType!]!
+}
+
+type StartVnpaySandboxPayment {
+  ok: Boolean!
+  changed: Boolean!
+  payment: SandboxPaymentType
+  errors: [IssueType!]!
+}
+
+type RecordManualGradingResult {
+  ok: Boolean!
+  changed: Boolean!
+  result: AdminGradingResult
+  errors: [IssueType!]!
+}
+
+input GradingResultInput {
+  receivedAt: DateTime!
+  cards: [ResultCardInput!]!
+  carrier: String = ""
+  trackingNumber: String = ""
+  publicMessage: String = ""
+}
+
+input ResultCardInput {
+  reference: String!
+  outcome: String!
+  identityMatches: Boolean!
+  grade: String = ""
+  certificateNumber: String = ""
+  reason: String = ""
+  notes: String = ""
+}
+
+type DecideManualGradingResult {
+  ok: Boolean!
+  changed: Boolean!
+  decision: ResultDecision
+  errors: [IssueType!]!
+}
+
+type RecordGradingResult {
+  ok: Boolean!
+  changed: Boolean!
+  result: AdminGradingResult
+  errors: [IssueType!]!
+}
+
+type DecideGradingResult {
+  ok: Boolean!
+  changed: Boolean!
+  decision: ResultDecision
+  errors: [IssueType!]!
+}
+
+type ReviewOperation {
+  ok: Boolean!
+  changed: Boolean!
+  review: TransactionSellerReview
+  errors: [IssueType!]!
+}
+
+type CancellationResult {
+  ok: Boolean!
+  changed: Boolean!
+  request: Cancellation
+  errors: [IssueType!]!
+}
+
+type RefreshSellerCancellationOrder {
+  ok: Boolean!
+  order: SellerCancellationOrder
+  errors: [IssueType!]!
+}
+
+type SellerOrderOperation {
+  ok: Boolean!
+  changed: Boolean!
+  order: SellerOrder
+  errors: [IssueType!]!
+}
+
+type PhoneDemoOperation {
+  ok: Boolean!
+  changed: Boolean!
+  challenge: PhoneDemoChallenge
+  errors: [IssueType!]!
+}
+
+type UploadIdentityEvidence {
+  ok: Boolean!
+  changed: Boolean!
+  image: IdentityEvidenceImage
+  submissionRevision: Int
+  errors: [IssueType!]!
+}
+
+type IdentityOperation {
+  ok: Boolean!
+  changed: Boolean!
+  submission: IdentitySubmission
+  errors: [IssueType!]!
+}
+
+type ReturnOperation {
+  ok: Boolean!
+  changed: Boolean!
+  request: GradingReturn
+  errors: [IssueType!]!
+}
+
+type CommentBlockOperation {
+  ok: Boolean!
+  changed: Boolean!
+  block: CommentBlock
+  errors: [IssueType!]!
+}
+
+type PlanOperation {
+  ok: Boolean!
+  changed: Boolean!
+  plan: AuctionPlan
+  errors: [IssueType!]!
+}
+
+input AuctionConfigurationInput {
+  title: String!
+  participationTerms: String!
+  feeNotice: String!
+  cancellationRules: String!
+  withdrawalRules: String!
+  compensationRules: String!
+  scoRules: String!
+  currency: String!
+  startingPrice: String!
+  bidIncrement: String!
+  buyerFee: String!
+  depositMinimum: String!
+  depositPercent: String!
+  settlementMode: String!
+  maxBids: Int!
+  paymentHours: Int!
+  startsAt: DateTime!
+  endsAt: DateTime!
+}
+
+type PublicationOperation {
+  ok: Boolean!
+  changed: Boolean!
+  publication: PrivateAuctionPreview
+  errors: [IssueType!]!
+}
+
+type FollowOperation {
+  ok: Boolean!
+  changed: Boolean!
+  follow: AuctionPreviewFollow
+  errors: [IssueType!]!
+}
+
+type SessionOperation {
+  ok: Boolean!
+  changed: Boolean!
+  session: DemoAuctionSession
+  errors: [IssueType!]!
+}
+
+type MemberOperation {
+  ok: Boolean!
+  changed: Boolean!
+  participant: DemoAuctionParticipant
+  errors: [IssueType!]!
+}
+
+type BidOperation {
+  ok: Boolean!
+  changed: Boolean!
+  bid: DemoAuctionBid
+  errors: [IssueType!]!
+}
+
+type WithdrawalOperation {
+  ok: Boolean!
+  changed: Boolean!
+  request: BidWithdrawal
+  errors: [IssueType!]!
+}
+
+type AdminWithdrawalOperation {
+  ok: Boolean!
+  changed: Boolean!
+  request: AdminBidWithdrawal
+  errors: [IssueType!]!
+}
+
+type ShipmentRecordOperation {
+  ok: Boolean!
+  changed: Boolean!
+  shipment: ShipmentRecord
+  errors: [IssueType!]!
+}
+
+type HoldingOperation {
+  ok: Boolean!
+  changed: Boolean!
+  holding: StorageHolding
+  errors: [IssueType!]!
+}
+
+type AdminHoldingOperation {
+  ok: Boolean!
+  changed: Boolean!
+  holding: AdminStorageHolding
+  errors: [IssueType!]!
+}
+
+type ListingOperation {
+  ok: Boolean!
+  changed: Boolean!
+  request: GradingListingRequest
+  errors: [IssueType!]!
+}
+
+type AdminListingOperation {
+  ok: Boolean!
+  changed: Boolean!
+  request: AdminGradingListingRequest
+  errors: [IssueType!]!
+}
+
+type GradingReturnBatchResult {
+  ok: Boolean!
+  changed: Boolean!
+  batch: GradingReturnBatch
+  errors: [IssueType!]!
+}
+
+type CodCashResult {
+  ok: Boolean!
+  changed: Boolean!
+  collection: AdminCodCashRecord
+  errors: [IssueType!]!
+}
+
+type PaymentOverviewResult {
+  ok: Boolean!
+  overview: OwnerPaymentOverview
+  errors: [IssueType!]!
+}
+
+type PreviewResult {
+  ok: Boolean!
+  quote: CodPostingQuote
+  errors: [IssueType!]!
+}
+
+type CodPostingQuote {
+  orderId: ID!
+  collectionId: ID!
+  collectionRevision: Int!
+  amount: Money!
+  orderUpdatedAt: DateTime!
+  observedAt: DateTime!
+}
+
+type CodPostingResult {
+  ok: Boolean!
+  changed: Boolean!
+  posting: AdminCodPosting
+  errors: [IssueType!]!
+}
+
+type MessageComplaint {
+  ok: Boolean!
+  changed: Boolean!
+  complaint: Complaint
+  errors: [IssueType!]!
+}
+
+type DecideCancellation {
+  ok: Boolean!
+  changed: Boolean!
+  agreement: CancellationAgreement
+  errors: [IssueType!]!
+}
+
+type OpenComplaint {
+  ok: Boolean!
+  changed: Boolean!
+  complaint: Complaint
+  errors: [IssueType!]!
+}
+
+type CloseComplaint {
+  ok: Boolean!
+  changed: Boolean!
+  complaint: Complaint
+  errors: [IssueType!]!
+}
+
+type ActOnHeldFunds {
+  ok: Boolean!
+  changed: Boolean!
+  funds: HeldOrderFunds
+  errors: [IssueType!]!
+}
+
+type MarketplaceAuctionResult {
+  ok: Boolean!
+  auction: GenericScalar
+  errors: [IssueType!]!
+}
+
+input MarketplaceAuctionInput {
+  title: String!
+  terms: String!
+  currency: String!
+  startingPrice: String!
+  bidIncrement: String!
+  buyerFee: String!
+  guaranteeAmount: String!
+  startsAt: String!
+  endsAt: String!
+  paymentHours: Int!
+}
+
+enum MarketplaceAuctionAction {
+  BID
+  REGISTER_LIMIT
+  RESOLVE_FAILURE
+  INVITE_SCO
+  CLOSE_UNSOLD
+  ACCEPT_SCO
+  DECLINE_SCO
+  PAY_SIMULATED
+  DISPUTE_PAYMENT
+}
+
+enum AuctionCreditPolicy {
+  PARTICIPATION
+  BID_TOTAL
+  PREFUNDED_LIMIT
+}
+
+type PublishStoreNewsResult {
+  ok: Boolean!
+  changed: Boolean!
+  news: StoreNewsType
+  errors: [IssueType!]!
+}
+
+type FuzcakeDeliveryResult {
+  ok: Boolean!
+  recorded: Boolean!
+  delivery: SellerFuzcakeDelivery
+  errors: [IssueType!]!
+}
+
+type OperatorFuzcakeDeliveryResult {
+  ok: Boolean!
+  recorded: Boolean!
+  delivery: OperatorFuzcakeDelivery
+  errors: [IssueType!]!
+}
+
+type CarrierChangeResult {
+  ok: Boolean!
+  recorded: Boolean!
+  change: CarrierChange
+  errors: [IssueType!]!
+}
+
+input SellerDeliveryInput {
+  name: String!
+  carrierCode: String!
+  feePayer: String!
+  instructions: String!
+  active: Boolean!
+}
+
+type RefreshPlatformOrder {
+  ok: Boolean!
+  order: PlatformOrder
+  errors: [IssueType!]!
+}
+
+type MyProductReviewResult {
+  ok: Boolean!
+  recorded: Boolean!
+  review: MyPurchaseProductReview
+  errors: [IssueType!]!
+}
+
+type ProductReviewResult {
+  ok: Boolean!
+  recorded: Boolean!
+  review: PurchaseProductReview
+  errors: [IssueType!]!
+}
+
+type WalletPaymentResult {
+  ok: Boolean!
+  recorded: Boolean!
+  payment: WalletOrderPaymentView
+  errors: [IssueType!]!
+}
+
+type DirectResult {
+  ok: Boolean!
+  recorded: Boolean!
+  conversation: DirectConversationView
+  message: DirectMessageView
+  attachment: DirectAttachmentView
+  errors: [IssueType!]!
+}

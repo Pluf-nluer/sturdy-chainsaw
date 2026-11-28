@@ -1,0 +1,10 @@
+{
+  "provider": "Lucide",
+  "package": "lucide-react",
+  "version": "1.72.0",
+  "source": "https://github.com/lucide-icons/lucide",
+  "license": "ISC",
+  "license_file": "LICENSE.txt",
+  "license_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+  "geometry_modified": false
+}

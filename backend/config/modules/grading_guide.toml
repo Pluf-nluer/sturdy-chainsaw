@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[grading_guide]
+enabled = "POLICY_GRADING_GUIDE_ENABLED"
+text_max_length = "POLICY_GRADING_GUIDE_TEXT_MAX_LENGTH"
+page_size = "POLICY_GRADING_GUIDE_PAGE_SIZE"
+max_compare = "POLICY_GRADING_GUIDE_MAX_COMPARE"
+max_cards = "POLICY_GRADING_GUIDE_MAX_CARDS"
+max_validity_days = "POLICY_GRADING_GUIDE_MAX_VALIDITY_DAYS"
+currencies = "POLICY_GRADING_GUIDE_CURRENCIES"

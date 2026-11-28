@@ -1,0 +1,23 @@
+# Environment variable references; values belong in the project .env.
+
+[accounts]
+
+[accounts.display_name]
+min_length = "POLICY_ACCOUNTS_DISPLAY_NAME_MIN_LENGTH"
+max_length = "POLICY_ACCOUNTS_DISPLAY_NAME_MAX_LENGTH"
+
+[accounts.username]
+presets = "POLICY_ACCOUNTS_USERNAME_PRESETS"
+min_length = "POLICY_ACCOUNTS_USERNAME_MIN_LENGTH"
+max_length = "POLICY_ACCOUNTS_USERNAME_MAX_LENGTH"
+
+[accounts.password]
+min_length = "POLICY_ACCOUNTS_PASSWORD_MIN_LENGTH"
+max_length = "POLICY_ACCOUNTS_PASSWORD_MAX_LENGTH"
+
+[accounts.registration]
+email_enabled = "POLICY_ACCOUNTS_REGISTRATION_EMAIL_ENABLED"
+phone_enabled = "POLICY_ACCOUNTS_REGISTRATION_PHONE_ENABLED"
+phone_required = "POLICY_ACCOUNTS_REGISTRATION_PHONE_REQUIRED"
+email_verification_required = "POLICY_ACCOUNTS_REGISTRATION_EMAIL_VERIFICATION_REQUIRED"
+phone_verification_required = "POLICY_ACCOUNTS_REGISTRATION_PHONE_VERIFICATION_REQUIRED"

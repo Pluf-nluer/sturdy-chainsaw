@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[manual_operations]
+enabled = "POLICY_MANUAL_OPERATIONS_ENABLED"

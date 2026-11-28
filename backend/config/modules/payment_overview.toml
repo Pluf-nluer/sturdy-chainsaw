@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[payment_overview]
+enabled = "POLICY_PAYMENT_OVERVIEW_ENABLED"
+max_snapshot_age_seconds = "POLICY_PAYMENT_OVERVIEW_MAX_SNAPSHOT_AGE_SECONDS"
+max_sandbox_attempts = "POLICY_PAYMENT_OVERVIEW_MAX_SANDBOX_ATTEMPTS"

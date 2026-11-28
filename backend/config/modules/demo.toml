@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[demo]
+count = "POLICY_DEMO_COUNT"
+currency = "POLICY_DEMO_CURRENCY"
+country = "POLICY_DEMO_COUNTRY"
+price_base = "POLICY_DEMO_PRICE_BASE"
+price_step = "POLICY_DEMO_PRICE_STEP"
+allow_seed = "POLICY_DEMO_ALLOW_SEED"

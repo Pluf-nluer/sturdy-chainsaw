@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[reporting]
+enabled = "POLICY_REPORTING_ENABLED"
+max_days = "POLICY_REPORTING_MAX_DAYS"
+max_orders = "POLICY_REPORTING_MAX_ORDERS"
+max_snapshot_age_hours = "POLICY_REPORTING_MAX_SNAPSHOT_AGE_HOURS"
+time_zone = "POLICY_REPORTING_TIME_ZONE"

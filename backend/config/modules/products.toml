@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[products]
+name_max_length = "POLICY_PRODUCTS_NAME_MAX_LENGTH"
+description_max_length = "POLICY_PRODUCTS_DESCRIPTION_MAX_LENGTH"
+max_tags = "POLICY_PRODUCTS_MAX_TAGS"
+tag_max_length = "POLICY_PRODUCTS_TAG_MAX_LENGTH"
+default_kind = "POLICY_PRODUCTS_DEFAULT_KIND"
+default_condition = "POLICY_PRODUCTS_DEFAULT_CONDITION"
+default_language = "POLICY_PRODUCTS_DEFAULT_LANGUAGE"
+seller_publication = "POLICY_PRODUCTS_SELLER_PUBLICATION"
+track_inventory = "POLICY_PRODUCTS_TRACK_INVENTORY"
+warehouse_ids = "POLICY_PRODUCTS_WAREHOUSE_IDS"
+max_stock = "POLICY_PRODUCTS_MAX_STOCK"
+max_images = "POLICY_PRODUCTS_MAX_IMAGES"
+image_max_bytes = "POLICY_PRODUCTS_IMAGE_MAX_BYTES"

@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[demo_shipping]
+enabled = "POLICY_DEMO_SHIPPING_ENABLED"
+page_size = "POLICY_DEMO_SHIPPING_PAGE_SIZE"
+max_shipments = "POLICY_DEMO_SHIPPING_MAX_SHIPMENTS"
+max_events = "POLICY_DEMO_SHIPPING_MAX_EVENTS"
+carrier_max_length = "POLICY_DEMO_SHIPPING_CARRIER_MAX_LENGTH"
+tracking_max_length = "POLICY_DEMO_SHIPPING_TRACKING_MAX_LENGTH"
+location_max_length = "POLICY_DEMO_SHIPPING_LOCATION_MAX_LENGTH"
+message_max_length = "POLICY_DEMO_SHIPPING_MESSAGE_MAX_LENGTH"

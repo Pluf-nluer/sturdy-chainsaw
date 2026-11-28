@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[phone_demo]
+enabled = "POLICY_PHONE_DEMO_ENABLED"
+digits = "POLICY_PHONE_DEMO_DIGITS"
+code_seconds = "POLICY_PHONE_DEMO_CODE_SECONDS"
+proof_seconds = "POLICY_PHONE_DEMO_PROOF_SECONDS"
+max_attempts = "POLICY_PHONE_DEMO_MAX_ATTEMPTS"
+cooldown_seconds = "POLICY_PHONE_DEMO_COOLDOWN_SECONDS"
+requests_per_window = "POLICY_PHONE_DEMO_REQUESTS_PER_WINDOW"
+window_seconds = "POLICY_PHONE_DEMO_WINDOW_SECONDS"
+max_challenges_per_user = "POLICY_PHONE_DEMO_MAX_CHALLENGES_PER_USER"
+retention_days = "POLICY_PHONE_DEMO_RETENTION_DAYS"
+cleanup_batch_size = "POLICY_PHONE_DEMO_CLEANUP_BATCH_SIZE"

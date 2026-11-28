@@ -1,0 +1,26 @@
+Fuzcake Universe — Attribution License Notice
+Copyright (c) 2026 rango-udi (https://github.com/rango-udi)
+
+Except for separately identified third-party material, the original Fuzcake
+Universe data, fictional names, descriptions, original brand identity briefs,
+original artwork when provided with this notice, and written design material
+in this directory are licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0).
+
+You may copy, redistribute, remix, transform and build upon this material for
+any purpose, including commercial use, under the terms of that license. Give
+appropriate credit to rango-udi, provide a link to the license, retain applicable
+notices and indicate if changes were made. Do not imply endorsement by the
+creator. No particular on-screen placement is required; an accessible credits
+page or an accompanying attribution file is suitable where appropriate.
+
+License terms: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode.en
+SPDX-License-Identifier: CC-BY-4.0
+
+This notice does not relicense third-party card images or facts/databases,
+Google Material or Lucide icons, typefaces, software, or external services.
+Their original licenses, attribution and other rights continue to apply.
+No trademark or other rights beyond those granted by CC BY 4.0 are implied.
+Fictional financial and delivery names do not identify actual service providers.
+The material is provided without warranties as described in the license.

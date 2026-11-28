@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[moderation]
+enabled = "POLICY_MODERATION_ENABLED"
+certificate_reports_enabled = "POLICY_MODERATION_CERTIFICATE_REPORTS_ENABLED"
+proposal_reports_enabled = "POLICY_MODERATION_PROPOSAL_REPORTS_ENABLED"
+details_max_length = "POLICY_MODERATION_DETAILS_MAX_LENGTH"
+reports_per_window = "POLICY_MODERATION_REPORTS_PER_WINDOW"
+window_seconds = "POLICY_MODERATION_WINDOW_SECONDS"
+retention_days = "POLICY_MODERATION_RETENTION_DAYS"

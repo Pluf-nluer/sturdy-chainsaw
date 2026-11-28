@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in | Account</title>
+<style>body{background:#f4f6fa;color:#19243b;font:16px/1.6 system-ui,sans-serif}main{max-width:420px;margin:10vh auto;padding:32px;background:white;border-radius:16px}input{box-sizing:border-box;padding:10px;width:100%}button{padding:12px 20px;background:#244bc3;color:white;border:0;border-radius:8px}.errorlist{color:#a52a2a;padding-left:20px}</style></head>
+<body><main><h1>Sign in to view activity insights</h1><p>Use your account username and password to open activity insights.</p><form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button type="submit">Sign in</button></form></main></body></html>

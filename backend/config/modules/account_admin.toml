@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[account_admin]
+enabled = "POLICY_ACCOUNT_ADMIN_ENABLED"
+default_page_size = "POLICY_ACCOUNT_ADMIN_DEFAULT_PAGE_SIZE"
+max_page_size = "POLICY_ACCOUNT_ADMIN_MAX_PAGE_SIZE"
+search_max_length = "POLICY_ACCOUNT_ADMIN_SEARCH_MAX_LENGTH"
+audit_retention_days = "POLICY_ACCOUNT_ADMIN_AUDIT_RETENTION_DAYS"

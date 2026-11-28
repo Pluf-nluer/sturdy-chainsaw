@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "collection": "Fuzcake Universe",
+  "owner": "rango-udi",
+  "license": "CC-BY-4.0",
+  "brands": [
+    {
+      "id": "fuzcake-wallet",
+      "name": "fuzcake Wallet",
+      "kind": "platform-wallet",
+      "tagline": "Your next find starts here.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "wallet-cards",
+        "source": "https://lucide.dev/icons/wallet-cards"
+      },
+      "display_font": "Bodoni Moda",
+      "palette": {
+        "primary": "#8D5032",
+        "surface": "#FFF7E8"
+      },
+      "design_brief": "A warm cream card with copper accents, a generous wordmark and a quiet balance area. The official wallet icon stays intact.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "Your collecting budget, clearly organised.",
+      "description": "fuzcake Wallet brings your marketplace credit into one place, with a clear view of what you can spend and what belongs to an ongoing purchase. Its warm, straightforward character is built around thoughtful collecting and a balance you can understand at a glance."
+    },
+    {
+      "id": "treasurarity-bank",
+      "name": "Treasurarity Bank",
+      "kind": "bank",
+      "tagline": "Keep a little wonder in reserve.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "landmark",
+        "source": "https://lucide.dev/icons/landmark"
+      },
+      "display_font": "Cormorant Garamond",
+      "palette": {
+        "primary": "#184D45",
+        "surface": "#E8D9B5"
+      },
+      "design_brief": "An editorial emerald-and-ivory bank card. The unmodified landmark icon sits inside a solid square beside a refined serif wordmark.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "A considered home for tomorrow’s plans.",
+      "description": "Treasurarity Bank is a fictional banking brand for people who prefer deliberate purchases to hurried decisions. Its character combines the quiet confidence of a traditional treasury with an appreciation for meaningful finds, making it the steady, composed choice in the Fuzcake financial family."
+    },
+    {
+      "id": "united-pantry-bank",
+      "name": "United Pantry Bank",
+      "kind": "bank",
+      "tagline": "Room for every possibility.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "cooking-pot",
+        "source": "https://lucide.dev/icons/cooking-pot"
+      },
+      "display_font": "Fraunces",
+      "palette": {
+        "primary": "#A95531",
+        "surface": "#F9E6BC"
+      },
+      "design_brief": "A warm terracotta identity with soft cream panels, wide margins and a friendly serif wordmark. The cooking-pot icon is a separate official asset.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "Everyday banking with a sense of belonging.",
+      "description": "United Pantry Bank takes its inspiration from a well-stocked pantry: familiar, dependable and ready for everyday life. Designed around households, shared interests and small pleasures, it brings an approachable, community-minded voice to a category that can otherwise feel distant."
+    },
+    {
+      "id": "delivas-bank",
+      "name": "Delivas Bank",
+      "kind": "bank",
+      "tagline": "Move with confidence.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "landmark",
+        "source": "https://lucide.dev/icons/landmark"
+      },
+      "display_font": "Unbounded",
+      "palette": {
+        "primary": "#334A89",
+        "surface": "#E6EBFA"
+      },
+      "design_brief": "A precise indigo card with an oversized cropped color field and a compact geometric wordmark; the official bank icon is never redrawn.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "Purposeful banking for people on the move.",
+      "description": "Delivas Bank is a fictional digital banking identity for people who value momentum and clear next steps. Its precise, forward-looking character suits a life of new projects and considered opportunities, with a direct voice that keeps the essentials easy to find."
+    },
+    {
+      "id": "quantumgem",
+      "name": "QuantumGem",
+      "kind": "external-wallet",
+      "tagline": "A brighter way to carry value.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "gem",
+        "source": "https://lucide.dev/icons/gem"
+      },
+      "display_font": "Oxanium",
+      "palette": {
+        "primary": "#563C8C",
+        "surface": "#EEE8FB"
+      },
+      "design_brief": "A faceted violet palette with a gem icon, a technical display wordmark and a restrained pale-lilac card surface.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "A precise wallet for distinctive discoveries.",
+      "description": "QuantumGem is a fictional wallet brand inspired by the detail and discovery of collecting. Its distinctive, gem-like character speaks to enthusiasts who notice the small things, pairing a sense of possibility with a focused, carefully ordered presentation."
+    },
+    {
+      "id": "onecard",
+      "name": "OneCard",
+      "kind": "external-wallet",
+      "tagline": "One place. More possibilities.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "credit-card",
+        "source": "https://lucide.dev/icons/credit-card"
+      },
+      "display_font": "Chivo",
+      "palette": {
+        "primary": "#173B49",
+        "surface": "#D5EEF0"
+      },
+      "design_brief": "A clean petrol-and-mist card with a strong left-aligned wordmark and the intact credit-card icon.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "One familiar place for everyday choices.",
+      "description": "OneCard is the uncomplicated member of the Fuzcake wallet family, built around familiarity and everyday usefulness. It favours a clear, consistent experience over spectacle, giving occasional shoppers and regular collectors an identity that feels easy to recognise and return to."
+    },
+    {
+      "id": "velvetr",
+      "name": "VelvetR",
+      "kind": "external-wallet",
+      "tagline": "Value, with a softer touch.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "ribbon",
+        "source": "https://lucide.dev/icons/ribbon"
+      },
+      "display_font": "Prata",
+      "palette": {
+        "primary": "#6C2849",
+        "surface": "#F8E1EC"
+      },
+      "design_brief": "A wine-and-blush identity with a large serif wordmark, fine spacing and a ribbon icon kept separate from the lettering.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "A quieter expression of personal taste.",
+      "description": "VelvetR is a fictional lifestyle wallet brand for people who enjoy choosing well and taking their time. Its refined, tactile character treats a payment choice as part of a considered personal experience, with a calm voice and an understated sense of occasion."
+    },
+    {
+      "id": "limy",
+      "name": "Limy",
+      "kind": "external-wallet",
+      "tagline": "Fresh energy for your wallet.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "citrus",
+        "source": "https://lucide.dev/icons/citrus"
+      },
+      "display_font": "Syne",
+      "palette": {
+        "primary": "#355D28",
+        "surface": "#E6F4B6"
+      },
+      "design_brief": "A lime-and-forest card with playful scale and a citrus icon, using generous neutral space to keep amounts readable.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "A fresh outlook on everyday spending.",
+      "description": "Limy brings an optimistic, informal spirit to the Fuzcake wallet family. Inspired by the freshness of citrus, it is the lively choice for spontaneous discoveries and everyday treats, using a friendly voice that makes a financial brand feel less formal and more human."
+    },
+    {
+      "id": "fuzcake-delivery",
+      "name": "fuzcake Delivery",
+      "kind": "platform-delivery",
+      "tagline": "From their shelf to yours.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "truck",
+        "source": "https://lucide.dev/icons/truck"
+      },
+      "display_font": "Fraunces",
+      "palette": {
+        "primary": "#805137",
+        "surface": "#F9E5C6"
+      },
+      "design_brief": "A biscuit-and-copper service card with clear tracking labels, an intact truck icon and a generous serif service name.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "Marketplace delivery, with a connected journey.",
+      "description": "fuzcake Delivery is the platform’s own fictional delivery service, shaped around the journey from a seller’s shelf to a buyer’s collection. Its identity centres on clear handovers and a connected view of each parcel, with platform coordination distinguishing it from seller-arranged delivery brands."
+    },
+    {
+      "id": "sweetlemon-delivery",
+      "name": "SweetLemon Delivery",
+      "kind": "seller-delivery",
+      "tagline": "A little brighter, all the way.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "citrus",
+        "source": "https://lucide.dev/icons/citrus"
+      },
+      "display_font": "Bricolage Grotesque",
+      "palette": {
+        "primary": "#54682C",
+        "surface": "#FFF2A6"
+      },
+      "design_brief": "A soft lemon-and-olive card with rounded color panels, an official citrus icon and a lively display wordmark.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "Careful parcels with a personal touch.",
+      "description": "SweetLemon Delivery is a fictional seller-arranged parcel brand with the welcoming character of a neighbourhood business. It is inspired by thoughtful packaging, small shops and the pleasure of receiving something chosen with care, bringing warmth and approachability to the delivery experience."
+    },
+    {
+      "id": "ultrafazt-delivery",
+      "name": "UltraFazt Delivery",
+      "kind": "seller-delivery",
+      "tagline": "Keep good things moving.",
+      "fictional": true,
+      "owner": "rango-udi",
+      "icon": {
+        "library": "Lucide",
+        "name": "zap",
+        "source": "https://lucide.dev/icons/zap"
+      },
+      "display_font": "Archivo Black",
+      "palette": {
+        "primary": "#273C75",
+        "surface": "#FF805A"
+      },
+      "design_brief": "A bold cobalt-and-coral identity with a wide wordmark and a single official zap icon. Motion comes from layout and transitions, never distorted icon geometry.",
+      "artwork_status": "namecard-ready",
+      "provider_connection": "none",
+      "specialty": "A focused identity for fast-moving shops.",
+      "description": "UltraFazt Delivery is a fictional seller-arranged delivery brand for shops with a busy rhythm and customers who appreciate clear progress. Its energetic, decisive character puts the next handover in focus; the brand expresses momentum without promising an unconfigured delivery time or guaranteed arrival."
+    }
+  ]
+}

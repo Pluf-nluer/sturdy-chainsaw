@@ -1,0 +1,66 @@
+# Agent guidance and principles are versioned; private runtime files are not.
+/.local/config-migration/
+/.local/destroy-project
+/.local/FEATURE_STATUS.json
+
+# Runtime env at any depth; only the documented templates are source files.
+.env
+.env.*
+!/.env.template
+!/.env.fuzcake.template
+!/frontend-builtin/.env.template
+!/frontend-builtin-v*/.env.template
+
+# Python environments, bytecode, tooling caches and coverage output.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local SQLite data, including sidecars that may contain private records.
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+/backend/.activity/
+/backend/staticfiles/
+/backend/media/
+/backups/
+
+# Frontend dependencies, build output and tool caches (lockfiles stay tracked).
+node_modules/
+/frontend-builtin/dist/
+/frontend-builtin-v*/dist/
+/frontend-builtin-v*/coverage/
+/frontend-builtin/coverage/
+.vite/
+.vitest/
+
+# Local logs, editor recovery files and OS metadata; do not ignore source assets.
+*.log
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# User uploads may contain private data; source fixture manifests are versioned.
+/media/uploads/
+/media/fuzcake/uploads/
+
+# New fuzcake frontend source is versioned; build and cache output are private.
+!/frontend-fuzcake-v*/.env.template
+/frontend-fuzcake-v*/dist/
+/frontend-fuzcake-v*/coverage/

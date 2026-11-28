@@ -1,0 +1,27 @@
+/* Copyright (C) 2026 rango-udi. SPDX-License-Identifier: AGPL-3.0-only */
+@media (max-width: 600px) {
+  .site-footer:has(.policy-footer-links) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+  }
+  .site-footer:has(.policy-footer-links) > p {
+    margin: 0;
+    width: auto;
+    max-width: none;
+    font-size: 0.72rem;
+    line-height: 1.7;
+  }
+  .site-footer .policy-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    width: 100%;
+  }
+  .site-footer .policy-footer-links a {
+    font-size: 0.72rem;
+    line-height: 1.7;
+    padding: 8px 0;
+  }
+}

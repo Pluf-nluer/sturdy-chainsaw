@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "collection": "Fuzcake Universe",
+  "renderer": {
+    "browser": "156.0.8078.79",
+    "platform": "linux",
+    "architecture": "x64",
+    "device_scale_factor": 2,
+    "logical_width": 640,
+    "logical_height": 400,
+    "source_directory": "frontend-fuzcake-v1",
+    "source_files": [
+      {
+        "file": "src/brands/BrandCard.jsx",
+        "sha256": "6e50796a7b66dd0af1115fc3dd4aa611c0602b3d703f9f02c676d9ae083763e8"
+      },
+      {
+        "file": "src/styles.css",
+        "sha256": "625c3c41cf360e595050e85d732be50f76b70a28b0a8bb302d55320a1bce64c8"
+      },
+      {
+        "file": "src/fonts.css",
+        "sha256": "d3378ef262724744a3bf880905e0d8c4c6b5a563cf2bdbda97af01f2c5b9286e"
+      }
+    ]
+  },
+  "namecards": [
+    {
+      "brand_id": "fuzcake-wallet",
+      "file": "fuzcake-wallet.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "a4723bb0e2647de00f76eec1c03cb19e2273c2a8f48601630f2b55efa2f9c1ba",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Bodoni Moda",
+      "icon": {
+        "library": "Lucide",
+        "name": "wallet-cards",
+        "source": "https://lucide.dev/icons/wallet-cards"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    },
+    {
+      "brand_id": "treasurarity-bank",
+      "file": "treasurarity-bank.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "96d5b17334b736cfdbfcea60bd7006c3c77f48ac1390f2f54d0b2f84797317dc",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Cormorant Garamond",
+      "icon": {
+        "library": "Lucide",
+        "name": "landmark",
+        "source": "https://lucide.dev/icons/landmark"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    },
+    {
+      "brand_id": "united-pantry-bank",
+      "file": "united-pantry-bank.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "c9b272d32a1e3a4e2a1e47b4d44c860f83f1dfc119baf068f82586a85bb79ff7",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Fraunces",
+      "icon": {
+        "library": "Lucide",
+        "name": "cooking-pot",
+        "source": "https://lucide.dev/icons/cooking-pot"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    },
+    {
+      "brand_id": "delivas-bank",
+      "file": "delivas-bank.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "02e1a657cda005329bef9cda4cc08f4e76c61b3154bec8ccc387a085b67cd0be",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Unbounded",
+      "icon": {
+        "library": "Lucide",
+        "name": "landmark",
+        "source": "https://lucide.dev/icons/landmark"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    },
+    {
+      "brand_id": "quantumgem",
+      "file": "quantumgem.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "ae668c7a4af34f2798f9d553db63d5317d91de9de1cc33d585b5f948e11b1219",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Oxanium",
+      "icon": {
+        "library": "Lucide",
+        "name": "gem",
+        "source": "https://lucide.dev/icons/gem"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    },
+    {
+      "brand_id": "onecard",
+      "file": "onecard.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "5ff2763e2cf295bc34a28ee82556c63a8980881754b8273245c08e7fb6fb37a4",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Chivo",
+      "icon": {
+        "library": "Lucide",
+        "name": "credit-card",
+        "source": "https://lucide.dev/icons/credit-card"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    },
+    {
+      "brand_id": "velvetr",
+      "file": "velvetr.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "9fc681eabbd8e7858c2257ab4867b8aa55ac6a65f0957c81aba142e3788f8864",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Prata",
+      "icon": {
+        "library": "Lucide",
+        "name": "ribbon",
+        "source": "https://lucide.dev/icons/ribbon"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    },
+    {
+      "brand_id": "limy",
+      "file": "limy.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "0363da881548340af07922a6e8b3352e02dfefc7f9d0fda7ee109c5a04f80511",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Syne",
+      "icon": {
+        "library": "Lucide",
+        "name": "citrus",
+        "source": "https://lucide.dev/icons/citrus"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    },
+    {
+      "brand_id": "fuzcake-delivery",
+      "file": "fuzcake-delivery.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "57519cccb4f2160ef0b70bcf244019016edee13233b99f015f775fe3a33f91ed",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Fraunces",
+      "icon": {
+        "library": "Lucide",
+        "name": "truck",
+        "source": "https://lucide.dev/icons/truck"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    },
+    {
+      "brand_id": "sweetlemon-delivery",
+      "file": "sweetlemon-delivery.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "baa5dcdec2f8fced35f120e95e38655e8a3b3d952f039182ceb3c16a7348130d",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Bricolage Grotesque",
+      "icon": {
+        "library": "Lucide",
+        "name": "citrus",
+        "source": "https://lucide.dev/icons/citrus"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    },
+    {
+      "brand_id": "ultrafazt-delivery",
+      "file": "ultrafazt-delivery.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "c966bebce8bfa17363471accd0cb00e9cdadeba53e6cf6ff7eb078f7448d2354",
+      "composition_owner": "rango-udi",
+      "composition_license": "CC-BY-4.0",
+      "font": "Archivo Black",
+      "icon": {
+        "library": "Lucide",
+        "name": "zap",
+        "source": "https://lucide.dev/icons/zap"
+      },
+      "third_party_notices": [
+        "../fonts/manifest.json",
+        "../icons/material-symbols/LICENSE.txt",
+        "../icons/lucide/LICENSE.txt",
+        "../../ATTRIBUTION.md",
+        "../../LICENSE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "addresses": [
+    {
+      "id": "tophat-house",
+      "line1": "18 Tophat Street",
+      "line2": "Apartment 4B",
+      "city": "Maplewick",
+      "region": "Amber Vale",
+      "postal_code": "10428",
+      "fictional": true
+    },
+    {
+      "id": "fuzzy-future-house",
+      "line1": "72 Fuzzy Future Street",
+      "line2": "Unit 12",
+      "city": "Juniper Bay",
+      "region": "Silver Coast",
+      "postal_code": "20516",
+      "fictional": true
+    },
+    {
+      "id": "velvet-market",
+      "line1": "9 Velvet Market Lane",
+      "line2": "Floor 2",
+      "city": "Briarhaven",
+      "region": "Golden Reach",
+      "postal_code": "30842",
+      "fictional": true
+    },
+    {
+      "id": "lemon-orchard",
+      "line1": "36 Lemon Orchard Road",
+      "line2": "Suite 6",
+      "city": "Cloverfield",
+      "region": "Amber Vale",
+      "postal_code": "10436",
+      "fictional": true
+    },
+    {
+      "id": "copper-quay",
+      "line1": "114 Copper Quay",
+      "line2": "Building C",
+      "city": "Juniper Bay",
+      "region": "Silver Coast",
+      "postal_code": "20524",
+      "fictional": true
+    },
+    {
+      "id": "willow-arcade",
+      "line1": "27 Willow Arcade",
+      "line2": "Unit 8",
+      "city": "Briarhaven",
+      "region": "Golden Reach",
+      "postal_code": "30851",
+      "fictional": true
+    }
+  ],
+  "usage": "Fictional address content; the consuming project maps supported country and address fields. These are not deliverable real-world addresses."
+}

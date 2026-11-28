@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[orders]
+cod_enabled = "POLICY_ORDERS_COD_ENABLED"
+history_enabled = "POLICY_ORDERS_HISTORY_ENABLED"
+page_size = "POLICY_ORDERS_PAGE_SIZE"
+max_order_lines = "POLICY_ORDERS_MAX_ORDER_LINES"
+terms_version = "POLICY_ORDERS_TERMS_VERSION"
+cod_instructions = "POLICY_ORDERS_COD_INSTRUCTIONS"
+delivery_enabled = "POLICY_ORDERS_DELIVERY_ENABLED"
+receipt_enabled = "POLICY_ORDERS_RECEIPT_ENABLED"
+max_shipments = "POLICY_ORDERS_MAX_SHIPMENTS"
+tracking_max_length = "POLICY_ORDERS_TRACKING_MAX_LENGTH"

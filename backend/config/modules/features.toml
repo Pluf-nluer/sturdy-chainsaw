@@ -1,0 +1,8 @@
+# Environment variable references; values belong in the project .env.
+
+[features]
+google_login = "POLICY_FEATURES_GOOGLE_LOGIN"
+facebook_login = "POLICY_FEATURES_FACEBOOK_LOGIN"
+online_payments = "POLICY_FEATURES_ONLINE_PAYMENTS"
+auctions = "POLICY_FEATURES_AUCTIONS"
+grade_prediction = "POLICY_FEATURES_GRADE_PREDICTION"

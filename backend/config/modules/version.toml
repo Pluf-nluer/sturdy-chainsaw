@@ -1,0 +1,2 @@
+# Environment variable references; values belong in the project .env.
+version = "POLICY_VERSION"

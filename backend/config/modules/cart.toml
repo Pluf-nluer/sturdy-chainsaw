@@ -1,0 +1,7 @@
+# Environment variable references; values belong in the project .env.
+
+[cart]
+max_lines = "POLICY_CART_MAX_LINES"
+max_quantity_per_line = "POLICY_CART_MAX_QUANTITY_PER_LINE"
+
+identifier_max_length = "POLICY_CART_IDENTIFIER_MAX_LENGTH"

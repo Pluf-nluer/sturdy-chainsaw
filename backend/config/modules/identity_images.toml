@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[identity_images]
+uploads_enabled = "POLICY_IDENTITY_IMAGES_UPLOADS_ENABLED"
+max_images = "POLICY_IDENTITY_IMAGES_MAX_IMAGES"
+submission_max_bytes = "POLICY_IDENTITY_IMAGES_SUBMISSION_MAX_BYTES"
+image_input_max_bytes = "POLICY_IDENTITY_IMAGES_INPUT_MAX_BYTES"
+image_max_pixels = "POLICY_IDENTITY_IMAGES_MAX_PIXELS"
+image_max_side = "POLICY_IDENTITY_IMAGES_MAX_SIDE"
+image_max_bytes = "POLICY_IDENTITY_IMAGES_MAX_BYTES"

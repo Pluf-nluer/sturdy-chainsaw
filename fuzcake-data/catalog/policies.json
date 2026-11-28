@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "scope": "FUZCAKE",
+  "documents": [
+    {
+      "slug": "terms",
+      "version": "2026.11.22-v1",
+      "title": "Terms of service",
+      "effectiveOn": "2026-11-22",
+      "summary": "The ground rules for accounts, fictional credit and participation in the Fuzcake experience.",
+      "sections": [
+        {
+          "id": "about",
+          "title": "About this experience",
+          "paragraphs": [
+            "Fuzcake is an experience built with fuzzy-pancake. Its prepared people, banks, wallets, delivery brands, addresses and listings are fictional. Accounts and actions still create records in this installation. Using fictional brands does not mean that your account information or actions are discarded.",
+            "These terms apply to the Fuzcake experience. A separate operator using fuzzy-pancake for a live marketplace must publish policies for its own service. The software project name does not identify a bank, carrier, grading organization or contracting seller."
+          ]
+        },
+        {
+          "id": "accounts",
+          "title": "Your account and your choices",
+          "paragraphs": [
+            "Provide contact information you are allowed to use, protect your password and do not use another person\u2019s account. Registration creates a Customer account. Seller privileges require a separate approval process; checking these terms does not grant seller or administrator access.",
+            "Creating an account does not verify your email, phone, identity, stock or payment. Accounts prepared by setup do not acquire a recorded acceptance merely because they exist. Registration records the exact Terms and Privacy policy you choose to accept."
+          ]
+        },
+        {
+          "id": "credit",
+          "title": "Fuzcake credit and outside services",
+          "paragraphs": [
+            "Fuzcake Wallet uses simulated VND credit. Adding credit does not charge a real bank card or another wallet, and credit cannot be withdrawn as cash. A wallet is available only when assigned to your account; creating a new Customer account does not automatically assign a prepared persona or an opening credit.",
+            "An account\u2019s available credit can differ from its total when credit is reserved. A top-up does not remove a reservation or settle a purchase or auction by itself. Each supported action must show its own amount and confirmation before it is recorded."
+          ]
+        },
+        {
+          "id": "participation",
+          "title": "Buying, selling and community participation",
+          "paragraphs": [
+            "Read the listing, seller information, delivery arrangement and any service-specific terms before confirming an action. Do not list items you are not entitled to sell, describe an item dishonestly or use another person\u2019s work without permission.",
+            "The Buying and selling, Shipping, Returns and cancellations, Auctions, Grading and Community guidelines in this policy library explain their respective areas. An unavailable feature does not become available because a policy describes it. Reading a page does not place an order, submit a bid, book delivery or request grading."
+          ]
+        },
+        {
+          "id": "records",
+          "title": "Records, moderation and disagreements",
+          "paragraphs": [
+            "Use the support or reporting controls provided by the installation to raise an account, item or interaction concern. Give enough information to identify the issue without posting private contact, payment or identity information in public.",
+            "A report is a request for review, not a finding that somebody violated a rule. The platform may restrict access or content through its available moderation processes. A change recorded by an operator is not automatically a confirmation from a bank, carrier or grading organization."
+          ]
+        },
+        {
+          "id": "versions",
+          "title": "Policy versions and acceptance",
+          "paragraphs": [
+            "Each published policy has a version and an effective date. Registration accepts the Terms and Privacy policy from the collection shown with the form. If that collection changes before registration completes, read the updated documents and make your choices again.",
+            "Your registration record keeps the accepted text even after a new collection is published. Existing accounts are not assigned a new acceptance automatically. A separate purchase, grading or auction confirmation remains a separate action with its own displayed conditions."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "version": "2026.11.22-v1",
+      "title": "Privacy policy",
+      "effectiveOn": "2026-11-22",
+      "summary": "What the experience records, what stays public and how your choices are kept separate.",
+      "sections": [
+        {
+          "id": "account-data",
+          "title": "Account and access information",
+          "paragraphs": [
+            "The installation stores your account handle, display name, contact information you provide, protected password information, access status and the records needed to keep your account working. Email and phone verification are separate from creating an account.",
+            "Your display name can appear with public content. Do not put a private address, phone number or other sensitive information in a display name or a public message. Private account information is not intended to be disclosed through a public display-name label."
+          ]
+        },
+        {
+          "id": "business-records",
+          "title": "Actions and their history",
+          "paragraphs": [
+            "Orders, bids, service requests, wallet credit activity, public contributions and moderation requests can create records when you use the corresponding controls. A wallet top-up receipt stores its amount, fictional source identity, time, reference and result. The original top-up source details stay with the receipt when a display name changes.",
+            "Registration stores the Terms and Privacy versions you explicitly accept and their acceptance time. Viewing policies does not create this record. Historic accounts without a versioned registration record are not treated as if they accepted the latest policies."
+          ]
+        },
+        {
+          "id": "fictional-sources",
+          "title": "Fictional payment sources",
+          "paragraphs": [
+            "Treasurarity Bank, United Pantry Bank, Delivas Bank, QuantumGem, OneCard, VelvetR and Limy are fictional sources in this experience. Source cards show your current display name and fictional ending digits. They do not give access to an outside account.",
+            "Fuzcake top-up controls do not request a real card number, security code, PIN, banking password or one-time banking code. Do not send those details in a support message or public post."
+          ]
+        },
+        {
+          "id": "activity",
+          "title": "Activity choices are separate",
+          "paragraphs": [
+            "Reading these pages, signing in or accepting the Terms and Privacy policy does not turn on activity recording. Where activity controls are provided, the platform must explain the purpose and obtain the separate choices required for recording.",
+            "Search history, product-view history, viewing time and notification preferences are different controls. Turning on a feature in a setup configuration does not supply a person\u2019s consent or import their browser history."
+          ]
+        },
+        {
+          "id": "media",
+          "title": "Media and external providers",
+          "paragraphs": [
+            "Only share a file through a control that explains where it will be used and who can access it. Message attachments, product images, public GIFs and stickers have different uses; a message-attachment limit does not describe the lifetime of every image on the platform.",
+            "The wallet and brand pages do not ask you to upload identity documents or bank cards. An external GIF, verification, payment or delivery provider must be identified and configured before its controls are offered. An unconfigured provider does not receive your data merely because its name appears in a policy."
+          ]
+        },
+        {
+          "id": "access",
+          "title": "Access, requests and retention",
+          "paragraphs": [
+            "Use your account controls, where offered, to view or change your information and preferences. Contact the installation\u2019s operator through its provided support channel for a request that the controls cannot handle. Do not submit somebody else\u2019s private information as a public request.",
+            "Transaction, acceptance and moderation records can be needed to explain past actions and unresolved issues. Closing an account or withdrawing a preference does not mean every historical record or copy already received by another participant has disappeared. A live deployment must state its own controller, contact details, retention rules and rights process in its published policy."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "buying-selling",
+      "version": "2026.11.22-v1",
+      "title": "Buying and selling",
+      "effectiveOn": "2026-11-22",
+      "summary": "Understand the item, the seller and the conditions before committing to a purchase.",
+      "sections": [
+        {
+          "id": "listings",
+          "title": "Read the listing",
+          "paragraphs": [
+            "Check the item name, variant, condition, price and currency, seller and delivery arrangement. Product comments are conversation; a purchase review is a separate assessment connected to a qualifying purchase.",
+            "In stock, Low stock and Out of stock are availability labels, not a promise of an exact publicly displayed quantity. The final purchase must still meet the available stock and order conditions when it is submitted. Ask the seller about details that are missing or unclear."
+          ]
+        },
+        {
+          "id": "seller-duty",
+          "title": "Seller responsibilities",
+          "paragraphs": [
+            "Sellers should describe the item accurately, use media they are entitled to publish, maintain their store information and offer only the delivery services they support. Do not imply that a fictional source image proves physical custody, authenticity or official grading.",
+            "A seller must work within the customer\u2019s accepted order conditions. Changing a listing or store setting later does not rewrite an order\u2019s recorded delivery agreement. Explain a proposed change and obtain the required buyer response through the supported process."
+          ]
+        },
+        {
+          "id": "review-order",
+          "title": "Review an order before confirming",
+          "paragraphs": [
+            "Review the items, quantities, prices, currency, contact details, address, seller delivery choices and payment instructions shown for your order. An amount that is not known should be explained as unknown; a separate carrier charge is not free merely because the checkout shipping line is zero.",
+            "Confirming an order creates a record. An interrupted response can leave the result uncertain. Use the order-status or recovery controls before submitting another order for the same intention."
+          ]
+        },
+        {
+          "id": "receipt",
+          "title": "After delivery",
+          "paragraphs": [
+            "Confirm receipt only when the relevant delivery has actually arrived or when an explicitly labelled simulation asks you to record that simulated event. A recorded shipment state is not a bank payment or independent carrier confirmation.",
+            "Use the review window shown for the purchase. Fuzcake starts with a fourteen-day product-review window from buyer receipt, subject to the configuration and deadline recorded for that receipt. A confirmed purchase review cannot be edited as though it were a draft. Separate purchases can have separate qualifying reviews."
+          ]
+        },
+        {
+          "id": "questions",
+          "title": "Problems and disagreements",
+          "paragraphs": [
+            "If an item or order looks wrong, contact the seller or use the supported report, cancellation or complaint controls. Keep private evidence in the appropriate private channel. A request being received is not the same as an approved cancellation, completed refund or confirmed finding."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shipping",
+      "version": "2026.11.22-v1",
+      "title": "Shipping",
+      "effectiveOn": "2026-11-22",
+      "summary": "Seller-supported carriers, charges on delivery and changes that need the buyer\u2019s agreement.",
+      "sections": [
+        {
+          "id": "choices",
+          "title": "The buyer\u2019s delivery choice",
+          "paragraphs": [
+            "A seller publishes the delivery options supported by the store. The buyer chooses an option before confirming an order. The accepted choice is kept with the order; a seller cannot silently replace it by changing current store settings.",
+            "Fuzcake uses fuzcake Delivery, SweetLemon Delivery and UltraFazt Delivery as fictional delivery brands. Their namecards do not establish a relationship with a real carrier or create a tracking page at another company."
+          ]
+        },
+        {
+          "id": "charges",
+          "title": "Delivery charges",
+          "paragraphs": [
+            "Where the accepted arrangement says the recipient pays, the buyer pays the carrier\u2019s actual delivery charge on receipt. This charge is separate from the item payment and is not automatically taken from fuzcake Wallet.",
+            "The seller should provide the carrier-confirmed charge once it is available and before dispatch. If an amount has not been confirmed, ask for it; do not assume that a missing amount or a zero platform shipping line means free real-world delivery."
+          ]
+        },
+        {
+          "id": "tracking",
+          "title": "Tracking and dispatch records",
+          "paragraphs": [
+            "Use the tracking information associated with the accepted carrier. A fictional carrier without a tracking website should not link to a real company\u2019s page. Recording a reference or marking a preparation step is not independent evidence that a parcel has been collected or delivered.",
+            "fuzcake Delivery is the platform-managed choice in the Fuzcake design. Tracking and charges for its supported dispatch process belong to its operator. A name in the delivery list alone does not book a shipment or make an unavailable dispatch workspace operational."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Proposed changes",
+          "paragraphs": [
+            "If the chosen carrier cannot be used, explain the reason and request the buyer\u2019s agreement through a supported change process. Do not treat a message being sent, a new store option or an operator note as the buyer\u2019s agreement.",
+            "Report an address, charge or delivery problem in a private order channel. Do not publish an address or phone number in a community comment as a way to resolve a shipment."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "returns-cancellations",
+      "version": "2026.11.22-v1",
+      "title": "Returns and cancellations",
+      "effectiveOn": "2026-11-22",
+      "summary": "A request, a decision and the movement of money are different steps.",
+      "sections": [
+        {
+          "id": "request",
+          "title": "Before submitting a request",
+          "paragraphs": [
+            "Read the item and order conditions and explain what you want to cancel or return. Identify the affected items and reason. A return, partial cancellation, delivery problem and disagreement about item condition may need different information.",
+            "Use the available order controls or contact the seller and platform operator privately. Do not send an item to a fictional prepared address or an address that has not been confirmed for your specific return."
+          ]
+        },
+        {
+          "id": "status",
+          "title": "What the status means",
+          "paragraphs": [
+            "A submitted request means it has been recorded. Waiting for a response is not approval. Approval is not proof that a native order has been cancelled, a parcel has been returned or money has reached an account.",
+            "Keep the request reference and check the recorded outcome if a response is interrupted. Do not submit another financial action only because the page timed out."
+          ]
+        },
+        {
+          "id": "money",
+          "title": "Amounts and refunds",
+          "paragraphs": [
+            "An agreed refund must identify the affected items, currency and treatment of any fees. Carrier charges paid outside checkout are not automatically included in an item refund. A complaint or cancellation request does not itself add money to a wallet.",
+            "Fuzcake credit is simulated and cannot be converted into a bank refund or cash withdrawal. A real-money deployment must use its configured payment and refund process and explain its actual deadlines before customers rely on them."
+          ]
+        },
+        {
+          "id": "disputes",
+          "title": "Unresolved issues",
+          "paragraphs": [
+            "Preserve relevant order information and use the supported complaint process when the parties disagree. An operator\u2019s recorded decision should be distinguished from confirmation that a bank, payment provider or carrier has completed the requested action.",
+            "No cancellation or refund deadline is created merely by the product-review window. Read the specific deadline and conditions shown for the order or service; ask the operator if they are not provided."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "auctions",
+      "version": "2026.11.22-v1",
+      "title": "Auction policy",
+      "effectiveOn": "2026-11-22",
+      "summary": "Bids, the winning obligation, payment choices and Second Chance Offers need clear confirmation.",
+      "sections": [
+        {
+          "id": "before-bid",
+          "title": "Before placing a bid",
+          "paragraphs": [
+            "Read the item and seller information, start and end times, currency, minimum next bid, bid increment, fees and payment conditions. Remaining time on your screen is a guide; the platform checks whether bidding is open when it receives the bid.",
+            "A highest price is not a count of distinct participants. Public bid history identifies participants by display name. Do not put private contact details into a bid label or use another account to manipulate a price."
+          ]
+        },
+        {
+          "id": "payment-options",
+          "title": "Payment and guarantees",
+          "paragraphs": [
+            "An auction must explain its payment choice before participation. The supported design includes payment after winning with a participation guarantee, a guarantee adjusted for each accepted bid, and a limit reserved before participation. A displayed explanation is not evidence that an unimplemented guarantee has been placed.",
+            "Fuzcake Wallet credit is simulated. Topping it up does not by itself register an auction guarantee, pay a winning obligation or transfer money to a seller. Follow the separate, clearly described confirmation offered for the auction. A payment simulation is not a bank or native-order settlement."
+          ]
+        },
+        {
+          "id": "winning",
+          "title": "When bidding ends",
+          "paragraphs": [
+            "Check the recorded result and the next action shown for the winning participant. Do not infer that an auction is paid, fulfilled or completed just because its bidding clock has ended.",
+            "Any payment deadline, participation guarantee or consequence must be stated for that auction before it is accepted. A general policy example does not silently impose a new amount or deadline on an existing session."
+          ]
+        },
+        {
+          "id": "second-chance",
+          "title": "Second Chance Offers",
+          "paragraphs": [
+            "A Second Chance Offer is a separate proposal to an eligible participant after the original winning path cannot complete under its rules. It must identify the item, offered price and currency, deadline and the confirmation needed from the recipient.",
+            "Receiving or opening an offer does not accept it, create a payment or authorize a new charge. Follow the offer\u2019s own response controls. Do not assume a private offer is part of the public bid history."
+          ]
+        },
+        {
+          "id": "records",
+          "title": "Disagreements and records",
+          "paragraphs": [
+            "Use the auction\u2019s available reporting or contact controls for a concern. Bid, outcome, payment and dispatch records are separate evidence. An operator update should identify the recorded step without claiming that an outside provider verified it."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "grading",
+      "version": "2026.11.22-v1",
+      "title": "Grading services",
+      "effectiveOn": "2026-11-22",
+      "summary": "Understand the organization, package, custody journey and owner choices before sending an item.",
+      "sections": [
+        {
+          "id": "packages",
+          "title": "Compare the package",
+          "paragraphs": [
+            "Read the named grading organization, eligible items, price and currency, estimated turnaround, packaging requirements, included work and exclusions. Fuzcake\u2019s prepared packages are illustrative service data, not official quotes or a claim of partnership with a grading company.",
+            "An estimate is not a guaranteed completion time or a final confirmed invoice. Ask the operator about shipping, insurance, duties, storage and other excluded charges that may apply to the service offered."
+          ]
+        },
+        {
+          "id": "intake",
+          "title": "Arrange intake before sending",
+          "paragraphs": [
+            "Contact the service operator and obtain the correct intake instructions before dispatching physical items. Do not mail valuables to a fictional address from the prepared dataset. Creating a request does not confirm physical custody or insurance.",
+            "Check the item details and any declaration or custody agreement you are asked to approve. The owner\u2019s confirmation remains a separate action; an operator\u2019s ability to update a timeline does not manufacture that confirmation."
+          ]
+        },
+        {
+          "id": "journey",
+          "title": "Follow the recorded journey",
+          "paragraphs": [
+            "The timeline records the steps reported by the operator or connected process. A local status does not by itself prove an international flight, customs event, official receipt by a grading organization or a completed grading result.",
+            "Check any certificate reference and the level of verification actually shown. A reference entered by an operator must not be mistaken for an official certificate lookup or independent authentication."
+          ]
+        },
+        {
+          "id": "after-grading",
+          "title": "Choose what happens afterwards",
+          "paragraphs": [
+            "When the service requests your choice, review the result and decide among the offered return, sale or storage arrangements. Opening a result does not automatically authorize a sale or a new charge.",
+            "Storage extensions, listing requests and return shipping have their own conditions and confirmations. If those controls are not available, arrange the next step with the operator instead of assuming it will occur automatically."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "community-guidelines",
+      "version": "2026.11.22-v1",
+      "title": "Community guidelines",
+      "effectiveOn": "2026-11-22",
+      "summary": "Respectful public discussion, clear buying requests and private handling of sensitive concerns.",
+      "sections": [
+        {
+          "id": "participation",
+          "title": "Who can participate",
+          "paragraphs": [
+            "Visitors can read public content made available by the platform. Signing in is required for posting or commenting. Role labels explain whether an author is a Customer, Seller or Admin; a label alone is not a verified endorsement of a claim.",
+            "Use a display name that is suitable for public conversation. Do not publish another person\u2019s address, contact information, account credentials or private evidence."
+          ]
+        },
+        {
+          "id": "content",
+          "title": "Keep contributions useful",
+          "paragraphs": [
+            "Describe what you are looking for or offering accurately. Do not post fraud, threats, harassment, discriminatory abuse, spam, deceptive links or content you have no right to share.",
+            "Keep replies relevant and avoid impersonating another member, seller, carrier or official grading organization. Product comments, purchase reviews and buying-request discussions have different purposes; do not present a comment as proof of a qualifying purchase."
+          ]
+        },
+        {
+          "id": "edits",
+          "title": "Edits, notes and closed requests",
+          "paragraphs": [
+            "Use supported edit controls to correct your own content. An edit history can remain visible so readers understand what changed. A later edit does not mean earlier participants agreed to new commercial conditions.",
+            "Closing a buying request is final under its closing controls. Closing is not the same as deleting its public history or every comment. Preserve context when responding to an older or edited message."
+          ]
+        },
+        {
+          "id": "media",
+          "title": "Media and messages",
+          "paragraphs": [
+            "Use only the media choices offered for that type of contribution. Where GIF or sticker controls are unavailable, do not post raw provider credentials or attempt to bypass the control with a file or tracking link.",
+            "Keep private order, identity or payment concerns in an appropriate private channel. A message quoting somebody does not give permission to expose their private information publicly."
+          ]
+        },
+        {
+          "id": "reports",
+          "title": "Reports and moderation",
+          "paragraphs": [
+            "Report suspicious content through the supported reporting process and include relevant facts. A report is an allegation to be reviewed, not a public finding of guilt. Do not organize harassment as a substitute for reporting.",
+            "The platform can use its available moderation controls to limit content or accounts. A restored comment does not automatically reopen a closed buying request or reverse an unrelated order or payment decision."
+          ]
+        }
+      ]
+    }
+  ]
+}

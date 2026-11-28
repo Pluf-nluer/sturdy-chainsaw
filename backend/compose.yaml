@@ -1,0 +1,257 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Local development integration stack. Invoked by scripts/devctl.{sh,ps1}.
+x-cxtra: &cxtra
+  image: ${COMPOSE_PROJECT_NAME:-cxtra}-backend:local
+  build:
+    context: ..
+    dockerfile: backend/Dockerfile
+    args:
+      PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.12-slim-bookworm}
+  env_file:
+    - ../.env
+  environment: &cxtra-env
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Run devctl init}
+    DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+    DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,api,testserver}
+    DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
+    SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+    DATABASE_URL: postgresql://${POSTGRES_USER:-cxtra}:${POSTGRES_PASSWORD:?Run devctl init}@db:18473/cxtra
+    CELERY_BROKER_URL: redis://cache:18474/2
+    SALEOR_API_URL: http://saleor:18472/graphql/
+    SALEOR_APP_TOKEN: ${SALEOR_APP_TOKEN:-}
+  volumes:
+    - ./config/modules:/app/config/modules:ro
+    - cxtra-media:/app/media
+  depends_on:
+    db: {condition: service_healthy}
+    cache: {condition: service_healthy}
+  restart: unless-stopped
+  init: true
+x-saleor: &saleor
+  image: ${SALEOR_IMAGE:-ghcr.io/saleor/saleor:3.23.44}
+  environment: &saleor-env
+    DJANGO_SETTINGS_MODULE: fuzzy_saleor.settings
+    SECRET_KEY: ${SALEOR_SECRET_KEY:?Run devctl init}
+    DATABASE_URL: postgresql://${POSTGRES_USER:-cxtra}:${POSTGRES_PASSWORD:?Run devctl init}@db:18473/saleor
+    CACHE_URL: redis://cache:18474/0
+    CELERY_BROKER_URL: redis://cache:18474/1
+    EMAIL_URL: smtp://mailpit:18475
+    DEFAULT_FROM_EMAIL: noreply@cxtra.local
+    DEBUG: "True"
+    ALLOWED_HOSTS: localhost,127.0.0.1,saleor
+    ALLOWED_CLIENT_HOSTS: localhost,127.0.0.1
+    PLAYGROUND_ENABLED: "True"
+    # Saleor validates a present PUBLIC_URL, including an empty string.
+    # Container loopback fallback; dashboard command persists the host-facing origin.
+    PUBLIC_URL: ${SALEOR_PUBLIC_URL:-http://localhost:18472}
+    MEDIA_URL: ${SALEOR_MEDIA_URL:-/media/}
+    DEFAULT_CHANNEL_SLUG: ${SALEOR_CHANNEL:-cxtra-demo-vnd}
+    DEFAULT_COUNTRY: VN
+    DEFAULT_CURRENCY: VND
+    HTTP_IP_FILTER_ENABLED: "True"
+    ENABLE_DEBUG_TOOLBAR: "False"
+  volumes:
+    - saleor-media:/app/media
+    - ../integrations/saleor/fuzzy_saleor:/app/fuzzy_saleor:ro
+  depends_on:
+    db: {condition: service_healthy}
+    cache: {condition: service_healthy}
+  restart: unless-stopped
+  init: true
+services:
+  frontend-builtin:
+    profiles: [frontend-builtin]
+    volumes:
+      - saleor-media:/srv/saleor-media:ro
+    image: ${COMPOSE_PROJECT_NAME:-cxtra}-frontend-builtin:local
+    build:
+      context: ${FUZCAKE_FRONTEND_DIRECTORY:-../frontend-builtin-v1}
+      dockerfile: Dockerfile
+      args:
+        NODE_IMAGE: ${NODE_IMAGE:-node:24-alpine}
+        FRONTEND_WEB_IMAGE: ${FRONTEND_WEB_IMAGE:-nginx:stable-alpine}
+    ports:
+      - target: 8080
+        published: "${BUILTIN_FRONTEND_HOST_PORT:-0}"
+        host_ip: 127.0.0.1
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/__health']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  dashboard:
+    profiles: [dashboard]
+    image: ${SALEOR_DASHBOARD_IMAGE:-ghcr.io/saleor/saleor-dashboard:3.23.35}
+    environment:
+      API_URL: /graphql/
+      APP_MOUNT_URI: /dashboard/
+      LOCALE_CODE: ${SALEOR_DASHBOARD_LOCALE:-EN}
+    volumes:
+      - ../scripts/dashboard.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - target: 80
+        published: "${SALEOR_DASHBOARD_HOST_PORT:-0}"
+        host_ip: 127.0.0.1
+    depends_on:
+      saleor: {condition: service_healthy}
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null http://127.0.0.1/dashboard/ || exit 1']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cxtra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run devctl init}
+      POSTGRES_DB: cxtra
+      PGPORT: "18473"
+    command: [postgres, -p, "18473"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ../scripts/init-db.sql:/docker-entrypoint-initdb.d/10-saleor.sql:ro
+      - ../scripts:/ops:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d cxtra']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  cache:
+    image: ${CACHE_IMAGE:-valkey/valkey:8.1-alpine}
+    command: [valkey-server, --port, '18474', --appendonly, 'yes']
+    volumes: [cache-data:/data]
+    healthcheck:
+      test: [CMD, valkey-cli, -p, '18474', ping]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  mailpit:
+    image: ${MAILPIT_IMAGE:-axllent/mailpit:v1.32.0}
+    environment:
+      MP_SMTP_BIND_ADDR: 0.0.0.0:18475
+      MP_UI_BIND_ADDR: 0.0.0.0:18476
+    ports:
+      - target: 18476
+        published: "${MAIL_HOST_PORT:-0}"
+        host_ip: 127.0.0.1
+    restart: unless-stopped
+  db-check:
+    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    environment:
+      PGHOST: db
+      PGPORT: "18473"
+      PGUSER: ${POSTGRES_USER:-cxtra}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Run devctl init}
+      PGCONNECT_TIMEOUT: ${DB_CONNECT_TIMEOUT:-5}
+    volumes:
+      - ../scripts:/ops:ro
+    command: [sh, /ops/check-db.sh]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: 'no'
+  migrate:
+    <<: *cxtra
+    command: [python, manage.py, migrate, --noinput]
+    depends_on:
+      db-check: {condition: service_completed_successfully}
+      cache: {condition: service_healthy}
+    restart: 'no'
+  saleor-migrate:
+    <<: *saleor
+    command: [python, manage.py, migrate, --noinput]
+    depends_on:
+      db-check: {condition: service_completed_successfully}
+      cache: {condition: service_healthy}
+    restart: 'no'
+  activity-init:
+    <<: *cxtra
+    command: [python, manage.py, activity_storage, init]
+    environment:
+      <<: *cxtra-env
+      ACTIVITY_SQLITE_PATH: /var/lib/cxtra-activity/activity.sqlite3
+    volumes:
+      - ./config/modules:/app/config/modules:ro
+      - cxtra-activity:/var/lib/cxtra-activity
+    depends_on: {}
+    restart: 'no'
+  api:
+    <<: *cxtra
+    environment:
+      <<: *cxtra-env
+      ACTIVITY_SQLITE_PATH: /var/lib/cxtra-activity/activity.sqlite3
+    volumes:
+      - ./config/modules:/app/config/modules:ro
+      - cxtra-media:/app/media
+      - cxtra-activity:/var/lib/cxtra-activity
+    ports:
+      - target: 18471
+        published: "${API_HOST_PORT:-0}"
+        host_ip: 127.0.0.1
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_healthy}
+      migrate: {condition: service_completed_successfully}
+      activity-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:18471/health/ready/", timeout=4)']
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 12
+  worker:
+    <<: *cxtra
+    environment:
+      <<: *cxtra-env
+      ACTIVITY_SQLITE_PATH: /var/lib/cxtra-activity/activity.sqlite3
+    volumes:
+      - ./config/modules:/app/config/modules:ro
+      - cxtra-media:/app/media
+      - cxtra-activity:/var/lib/cxtra-activity
+    command: [celery, -A, 'config.celery:app', worker, --loglevel=INFO, --concurrency=2, -Q, cxtra]
+    depends_on:
+      api: {condition: service_healthy}
+      activity-init: {condition: service_completed_successfully}
+  beat:
+    <<: *cxtra
+    command: [celery, -A, 'config.celery:app', beat, --loglevel=INFO, --schedule=/tmp/cxtra-celerybeat]
+    depends_on:
+      api: {condition: service_healthy}
+  saleor:
+    <<: *saleor
+    command: [uvicorn, 'saleor.asgi:application', --host, 0.0.0.0, --port, '18472']
+    ports:
+      - target: 18472
+        published: "${SALEOR_HOST_PORT:-0}"
+        host_ip: 127.0.0.1
+    depends_on:
+      saleor-migrate: {condition: service_completed_successfully}
+      cache: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; r=urllib.request.Request("http://127.0.0.1:18472/graphql/",data=b"{\"query\":\"{ __typename }\"}",headers={"Content-Type":"application/json"}); urllib.request.urlopen(r,timeout=5)']
+      interval: 15s
+      timeout: 6s
+      start_period: 30s
+      retries: 20
+  saleor-worker:
+    <<: *saleor
+    command: [celery, --app=saleor.celeryconf:app, worker, --loglevel=INFO, --concurrency=2]
+    depends_on:
+      saleor: {condition: service_healthy}
+      mailpit: {condition: service_started}
+  saleor-beat:
+    <<: *saleor
+    command: [celery, --app=saleor.celeryconf:app, beat, --loglevel=INFO, --schedule=/tmp/saleor-celerybeat]
+    depends_on:
+      saleor: {condition: service_healthy}
+volumes:
+  postgres-data:
+  cache-data:
+  cxtra-media:
+  saleor-media:
+  cxtra-activity:

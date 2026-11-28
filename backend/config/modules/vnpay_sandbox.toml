@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[vnpay_sandbox]
+enabled = "POLICY_VNPAY_SANDBOX_ENABLED"
+gateway_url = "POLICY_VNPAY_SANDBOX_GATEWAY_URL"
+return_url = "POLICY_VNPAY_SANDBOX_RETURN_URL"
+expiry_minutes = "POLICY_VNPAY_SANDBOX_EXPIRY_MINUTES"
+max_attempts = "POLICY_VNPAY_SANDBOX_MAX_ATTEMPTS"
+max_amount = "POLICY_VNPAY_SANDBOX_MAX_AMOUNT"
+max_callback_bytes = "POLICY_VNPAY_SANDBOX_MAX_CALLBACK_BYTES"

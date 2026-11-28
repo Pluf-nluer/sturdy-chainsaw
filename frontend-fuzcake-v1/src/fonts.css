@@ -1,0 +1,86 @@
+/* Official, unmodified font assets; license manifests live in fuzcake-data/assets. */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("../../fuzcake-data/assets/fonts/bodonimoda/font.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../../fuzcake-data/assets/fonts/cormorantgaramond/font.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../../fuzcake-data/assets/fonts/fraunces/font.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Unbounded";
+  src: url("../../fuzcake-data/assets/fonts/unbounded/font.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Oxanium";
+  src: url("../../fuzcake-data/assets/fonts/oxanium/font.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chivo";
+  src: url("../../fuzcake-data/assets/fonts/chivo/font.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Prata";
+  src: url("../../fuzcake-data/assets/fonts/prata/font.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Syne";
+  src: url("../../fuzcake-data/assets/fonts/syne/font.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../../fuzcake-data/assets/fonts/bricolagegrotesque/font.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo Black";
+  src: url("../../fuzcake-data/assets/fonts/archivoblack/font.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Material Symbols Rounded";
+  src: url("../../fuzcake-data/assets/icons/material-symbols/material-symbols-rounded.ttf")
+    format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}

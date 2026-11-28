@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[stores]
+name_max_length = "POLICY_STORES_NAME_MAX_LENGTH"
+text_max_length = "POLICY_STORES_TEXT_MAX_LENGTH"
+logo_uploads_enabled = "POLICY_STORES_LOGO_UPLOADS_ENABLED"
+logo_input_max_bytes = "POLICY_STORES_LOGO_INPUT_MAX_BYTES"
+logo_max_pixels = "POLICY_STORES_LOGO_MAX_PIXELS"
+logo_max_side = "POLICY_STORES_LOGO_MAX_SIDE"
+logo_max_bytes = "POLICY_STORES_LOGO_MAX_BYTES"
+logo_alt_max_length = "POLICY_STORES_LOGO_ALT_MAX_LENGTH"
+status_updates_enabled = "POLICY_STORES_STATUS_UPDATES_ENABLED"
+status_retention_days = "POLICY_STORES_STATUS_RETENTION_DAYS"
+status_updates_per_window = "POLICY_STORES_STATUS_UPDATES_PER_WINDOW"
+status_window_seconds = "POLICY_STORES_STATUS_WINDOW_SECONDS"
+onboarding_retention_days = "POLICY_STORES_ONBOARDING_RETENTION_DAYS"
+onboarding_reviews_per_window = "POLICY_STORES_ONBOARDING_REVIEWS_PER_WINDOW"
+onboarding_window_seconds = "POLICY_STORES_ONBOARDING_WINDOW_SECONDS"
