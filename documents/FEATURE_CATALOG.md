@@ -119,7 +119,7 @@ private inbox, follow, preference và tin shop. Không đổi số ID trong danh
 - Bài tìm mua cần xác định đầy đủ thao tác tạo bài, phản hồi và quyền xem, ngoài chức năng xem phản hồi.
 - CRUD sản phẩm phải giới hạn theo shop và đối chiếu Saleor catalog/variant/stock.
 - Payment, cancellation, refund và dispute cần state machine cùng điều kiện nghiệp vụ rõ ràng.
-- Mỗi tính năng phải xác định actor, ownership, lỗi, tính idempotent và bằng chứng kiểm thử.
+- Mỗi operation có actor, quyền dữ liệu, lỗi và cơ chế gửi lại theo hợp đồng module.
 - Bảng này mô tả phạm vi chức năng và module chịu trách nhiệm; không dùng số lượng ID làm mức sẵn sàng vận hành.
 
 ---

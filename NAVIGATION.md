@@ -16,8 +16,7 @@
 | Tài khoản và dữ liệu mẫu | [SAMPLE_DATA](documents/SAMPLE_DATA.md) |
 | Cấu hình, secret và nâng cấp | [CONFIGURATION](documents/CONFIGURATION.md) |
 | Database, backup và destroy | [DATABASE_GUIDE](documents/DATABASE_GUIDE.md) |
-| Lỗi khởi tạo đã xác định | [STARTUP_RECOVERY](STARTUP_RECOVERY.md) |
-| Kiểm thử và giới hạn xác minh | [TESTING](TESTING.md) |
+| Chẩn đoán và khôi phục dịch vụ | [STARTUP_RECOVERY](STARTUP_RECOVERY.md) |
 
 ## Nền tảng và chức năng
 

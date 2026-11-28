@@ -157,8 +157,7 @@ không xóa/sửa report grading hoặc nội dung gốc. Không log certificate
 
 REPORT_CONSENT_REQUIRED yêu cầu shareCertificateDetails=true. Các lỗi chung AUTH_REQUIRED/FORBIDDEN,
 NOT_FOUND, VALIDATION_INVALID, FEATURE_DISABLED, RATE_LIMITED, CONFLICT, REPORT_EXPIRED và provider
-vẫn theo registry. Không trả kết quả thành công giả khi không đọc được public source. Test SQLite/native
-mocks xác minh quyền/data/retention/rollback, không xác minh fraud thật hoặc PostgreSQL row-lock races.
+vẫn theo registry. Không trả kết quả thành công giả khi không đọc được public source. Hồ sơ report và quyết định review không tự xác nhận fraud, chứng nhận hoặc nguồn chứng cứ ngoài nền tảng.
 
 ## Nội dung tìm mua
 

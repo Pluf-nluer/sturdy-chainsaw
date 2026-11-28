@@ -98,7 +98,6 @@ hồ sơ hay bằng chứng qua preview API.
 Lỗi riêng: AUCTION_WITHDRAWAL_STATE (state/window/bid không cho phép), AUCTION_WITHDRAWAL_LIMIT
 (quota), AUCTION_WITHDRAWAL_POLICY (thiếu xác nhận kiểm điều lệ). Lỗi chung AUTH_REQUIRED/FORBIDDEN,
 NOT_FOUND, CONFLICT, VALIDATION_INVALID, FEATURE_DISABLED, AUCTION_PLAN_ACK_REQUIRED và
-AUCTION_SIMULATION_EXPIRED giữ nguyên ý nghĩa. SQLite/mocked native tests chưa xác nhận PostgreSQL
-lock races hoặc một quy trình rút giá/hoàn tiền thật.
+AUCTION_SIMULATION_EXPIRED giữ nguyên ý nghĩa. Rút giá trong simulator không tự thay đổi nghĩa vụ hoặc hoàn tiền của một giao dịch native.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

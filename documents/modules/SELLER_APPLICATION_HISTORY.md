@@ -134,7 +134,6 @@ Submit khóa actor rồi application. Review xác định applicant, khóa hai U
 application, recheck quyền/active và state. Thứ tự này tránh đảo khóa khi hai tài khoản có quyền review
 hồ sơ của nhau. State/declaration/counters, audit, ngân sách và grant SELLER/Store commit chung.
 Store có sẵn của cùng owner không bị đổi tên/profile/flags; approval không làm mất pause/suspension.
-SQLite/mock không chứng minh row locking trên PostgreSQL.
 
 Canonical nonce unique theo actor, dùng chung submit/review. HMAC bind operation, target/payload,
 expected revision và decision/reason, không lưu thêm declaration trong audit. Retry đúng payload còn

@@ -2,7 +2,7 @@
 
 # fuzzy-pancake
 
-fuzzy-pancake là mã nguồn marketplace có thể tái sử dụng cho nhiều lĩnh vực. Tên hiển thị của từng triển khai do người vận hành đặt bằng `PLATFORM_NAME`. fuzcake là bản dựng sẵn cho lĩnh vực sưu tầm, gồm cấu hình, dữ liệu mẫu và frontend theo phiên bản, dùng chung backend. `bootstrap` khởi động backend mà không seed dữ liệu của bản dựng sẵn. Dữ liệu mẫu dùng thẻ sưu tầm để trải nghiệm mua bán, gian hàng, đấu giá, grading và lưu kho; các phần đã hoàn thành và phần còn thiếu được nêu tại [FUZCAKE](documents/FUZCAKE.md).
+fuzzy-pancake là mã nguồn marketplace có thể tái sử dụng cho nhiều lĩnh vực. Tên hiển thị của từng triển khai do người vận hành đặt bằng `PLATFORM_NAME`. fuzcake là bản dựng sẵn cho lĩnh vực sưu tầm, gồm cấu hình, dữ liệu mẫu và frontend theo phiên bản, dùng chung backend. `bootstrap` khởi động backend mà không seed dữ liệu của bản dựng sẵn. Dữ liệu mẫu dùng thẻ sưu tầm để trải nghiệm mua bán, gian hàng, đấu giá, grading và lưu kho; cấu hình, nguồn dữ liệu và giới hạn từng workflow được mô tả tại [FUZCAKE](documents/FUZCAKE.md).
 
 Tài liệu này giới thiệu mục đích và cách tiếp cận của dự án.
 [QUICK_START](QUICK_START.md) hướng dẫn chạy môi trường; [NAVIGATION](NAVIGATION.md) là bản đồ tài liệu.
@@ -39,7 +39,7 @@ cần trạng thái, bằng chứng và lịch sử xử lý rõ ràng.
 - ⚖️ [Giấy phép](LICENSE_GUIDE.md)
 
 Giới thiệu và hướng dẫn mô tả mục đích/quy ước của dự án, không chứng nhận tính năng đã được triển khai.
-Kết quả triển khai và kiểm thử được ghi trong các thư mục cập nhật và báo cáo.
+Đọc [BACKEND_DISTRIBUTION](documents/BACKEND_DISTRIBUTION.md) để chọn phạm vi backend và nguồn xác nhận của từng phương thức; hợp đồng module quy định input, quyền, trạng thái và giới hạn vận hành.
 
 ---
 

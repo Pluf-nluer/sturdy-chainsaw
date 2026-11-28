@@ -36,7 +36,7 @@ Chỉ có `.env` cho runtime và `.env.fuzcake` cho job setup có credential. In
 | admin [saleor] | Tạo superuser tương tác của fuzzy-pancake hoặc native Saleor |
 | access | Cấu hình truy cập/API/CSRF có hiệu lực, không in secret |
 | db-check | Credential TCP của cả hai PostgreSQL database |
-| saleor-check [--channels] [--auction-stock] | Read-only integration identity/version/permission/channel |
+| saleor-check [--channels] | Read-only integration identity/version/permission/channel; kiểm auction stock dùng command backend trong [STARTUP_RECOVERY](STARTUP_RECOVERY.md) |
 | notifications-process [--observe] | Process outbox/auction clock, tùy chọn quan sát nguồn native |
 | activity-prune | Dọn activity quá retention |
 | backup | PostgreSQL dump và SQLite activity backup API vào backups/ |

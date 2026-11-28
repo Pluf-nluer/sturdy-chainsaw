@@ -120,12 +120,10 @@ hoặc cam kết SLA xử lý thực tế.
 
 Counts/metadata được tổng hợp bằng ORM, không load blob địa chỉ, report payload, staff note hoặc proof
 chỉ để trả overview. Một source disabled không được truy vấn chỉ để xác định có record hay không.
-Query không bật tracking activity hoặc tự tạo hồ sơ còn thiếu. Không thêm env, model hoặc migration;
-sử dụng source policy/retention và cleanup command hiện có.
+Query không bật tracking activity hoặc tự tạo hồ sơ nguồn. Policy, retention và cleanup tuân theo module sở hữu từng nguồn dữ liệu.
 
 Lỗi AUTH_REQUIRED cho session/account không active, FEATURE_DISABLED khi root grading submissions
 tắt, NOT_FOUND cho hồ sơ ngoài ownership hoặc source binding không phù hợp, VALIDATION_INVALID cho
-submissionId. Lỗi hạ tầng vẫn là lỗi, không đổi thành NOT_STARTED. Kiểm thử SQLite/mock không thay
-kiểm chứng PostgreSQL hoặc vận hành Saleor/carrier thực tế.
+submissionId. Lỗi hạ tầng vẫn là lỗi, không đổi thành NOT_STARTED. Progress chỉ tổng hợp nguồn đã có, không tạo xác nhận giao nhận hoặc thay quyết định của operator.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

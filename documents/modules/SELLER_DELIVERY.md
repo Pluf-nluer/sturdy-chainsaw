@@ -35,11 +35,7 @@ Fuzcake content setup tạo ba lựa chọn hư cấu cho từng shop Seller/Adm
 
 Trước khi gắn warehouse vào shipping zone, phải có quan hệ warehouse–channel và zone–channel đã được lưu. Bootstrap thực hiện lần lượt: tìm/tạo warehouse reserved bằng slug chính xác; đọc channel và bổ sung warehouse nếu thiếu; tìm/tạo zone có channel; bổ sung channel cho zone có sẵn nếu thiếu; gắn warehouse qua shippingZoneUpdate riêng; cuối cùng tạo/kiểm giá method trong channel. Không gửi addWarehouses cùng lần shippingZoneCreate. Quy tắc cùng channel cũng được nêu trong [changelog chính thức Saleor Dashboard](https://github.com/saleor/saleor-dashboard/blob/main/CHANGELOG.md).
 
-Nếu lần chạy cũ dừng với shippingZoneCreate INVALID tại addWarehouses, giữ nguyên database/volume/credential và chạy lại bootstrap sau khi cập nhật source. Warehouse/channel/category đã tạo được dùng lại; zone/method thiếu được bổ sung. Nếu mất phản hồi sau một mutation thành công, lần bootstrap sau đọc trạng thái trước khi tiếp tục; không tự retry mù trong cùng request. Setup đã hoàn tất không ghi lại các liên kết hoặc giá. Nhiều reserved zone/method trùng tên bị từ chối để operator đối soát; không chọn ngẫu nhiên. Giá reserved khác 0 vẫn bị giữ nguyên và báo cần đối soát.
-
-## Kiểm thử
-
-Domain tests kiểm quyền shop, option revision/cart/address invalidation, snapshot bất biến và carrier allowlist. Hợp đồng native shipping được validate với SDL Saleor 3.23.44; SQLite/mocks không thay thế kiểm Docker/PostgreSQL và vận đơn thật.
+Khi shippingZoneCreate báo INVALID tại addWarehouses, giữ database/volume/credential và đối chiếu quan hệ channel/warehouse/zone trước khi tiếp tục setup. Warehouse/channel/category đã tạo được dùng lại; zone/method thiếu được bổ sung. Nếu mất phản hồi sau một mutation thành công, lần bootstrap sau đọc trạng thái trước khi tiếp tục; không tự retry mù trong cùng request. Setup đã hoàn tất không ghi lại các liên kết hoặc giá. Nhiều reserved zone/method trùng tên bị từ chối để operator đối soát; không chọn ngẫu nhiên. Giá reserved khác 0 vẫn bị giữ nguyên và báo cần đối soát.
 
 ## Điều phối fuzcake Delivery
 

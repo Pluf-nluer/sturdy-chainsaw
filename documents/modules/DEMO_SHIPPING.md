@@ -122,7 +122,7 @@ Policy ánh xạ trong `backend/config/modules/demo_shipping.toml`; biến dư�
 
 DEMO_SHIPMENT_STATE: bước chuyển không hợp lệ/terminal/order đã canceled. DEMO_SHIPMENT_LIMIT: quá shipment/event quota. CONFLICT: UUID hoặc revision; VALIDATION_INVALID: text/time/input; AUTH_REQUIRED/AUTH_FORBIDDEN/FEATURE_DISABLED/NOT_FOUND theo registry chung. Lỗi lưu event rollback cả revision/shipment; không báo thành công giả.
 
-Các khóa là transaction local, không phải Saleor/carrier CAS. Kiểm thử SQLite không chứng minh row-lock concurrency PostgreSQL. Demo không cần credential hãng vận chuyển.
+Các khóa là transaction local, không phải Saleor/carrier CAS. Demo không cần credential hãng vận chuyển.
 
 ## Seller-bound parcels
 

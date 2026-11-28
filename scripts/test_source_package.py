@@ -145,6 +145,19 @@ class SourcePackageTests(unittest.TestCase):
             package_source.build(self.root,output,release=True)
         self.assertEqual(output.read_bytes(),b'previous artifact')
 
+    def test_testing_instructions_are_development_only_and_cannot_be_a_product_dependency(self):
+        self.write('TESTING.md','# Contributor instructions\n\nContributorTestingOnlyMarker\n')
+        self.write('STARTUP_RECOVERY.md','# Operational recovery\n\nKeep data and diagnose the failing service.\n')
+        self.assertIn('TESTING.md',package_source.collect(self.root))
+        selected=package_source.collect(self.root,release=True)
+        self.assertNotIn('TESTING.md',selected)
+        self.assertIn('STARTUP_RECOVERY.md',selected)
+        self.write('documents/CONFIGURATION.md','[Required test history](../TESTING.md)\n')
+        output=Path(self.temp.name)/'release.zip';output.write_bytes(b'previous artifact')
+        with self.assertRaisesRegex(ValueError,'excluded document'):
+            package_source.build(self.root,output,release=True)
+        self.assertEqual(output.read_bytes(),b'previous artifact')
+
     def test_release_rejects_links_to_excluded_runtime_files(self):
         self.write('documents/CONFIGURATION.md','[Private config](../.env)\n')
         with self.assertRaisesRegex(ValueError,'missing from the distribution'):

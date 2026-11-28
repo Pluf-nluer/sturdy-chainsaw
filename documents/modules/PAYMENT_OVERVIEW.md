@@ -106,7 +106,7 @@ attentionReasons phản ánh chất lượng nguồn: NATIVE_SNAPSHOT_STALE, NAT
 | MAX_SNAPSHOT_AGE_SECONDS | 300 | 1..86400 |
 | MAX_SANDBOX_ATTEMPTS | 100 | 1..100, retained records mỗi order |
 
-Không có frontend mới, admin reconciliation queue, settlement/payout, balance calculator hoặc provider webhooks mới. Refresh dùng SALEOR_ORDERS_APP_TOKEN hiện hữu; không đưa credentials ra client. Kiểm thử dùng pinned Saleor SDL/stateful adapter và SQLite, chưa kiểm chứng live Saleor/PostgreSQL hoặc VNPAY thực.
+Overview chỉ đọc và tổng hợp các nguồn được phép, không là settlement/payout, balance calculator hoặc provider webhook. Refresh dùng SALEOR_ORDERS_APP_TOKEN phía server; không đưa credential ra client. Việc xác nhận hoặc chuyển tiền phải theo hợp đồng của từng nguồn.
 
 [COD_NATIVE_POSTING](COD_NATIVE_POSTING.md) bổ sung codCash.postingState/postingConfirmedAt/postingMatchesObservation. Owner refresh lấy native transaction proof cho intent đã có, có thể cập nhật trạng thái đối chiếu/audit local, nhưng không gửi payment. Chỉ bỏ cờ CASH_AND_NATIVE_PAYMENT_OBSERVED khi cash revision và đúng nativeUpdatedAt/observedAt của snapshot hiện tại đã được xác thực. UNKNOWN/SUBMITTING có COD_NATIVE_POSTING_UNRESOLVED; CONFIRMED nhưng snapshot mới chưa khớp proof có COD_NATIVE_POSTING_REQUIRES_RECHECK. Hai cờ này bật refreshRecommended; historical CONFIRMED không khẳng định native chưa bị thay đổi/refund sau đó.
 

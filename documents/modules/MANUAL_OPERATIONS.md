@@ -33,7 +33,7 @@ Các luồng phụ thuộc dịch vụ bên ngoài giữ nguồn thử riêng:
 | VNPAY sandbox và lịch sử IPN thử | Ngân hàng/PSP bên ngoài; admin không thay chữ ký, xác nhận tiền hoặc settlement |
 | OTP trong inbox giả lập | Cần nhà cung cấp SMS để xác minh việc nhận SMS thật; không phải tác vụ kiểm duyệt admin |
 | Local auction simulator: bảo đảm, bid, leader, close/release, rút giá | Toàn bộ dữ liệu đầu vào là giá và bảo đảm giả, không có PSP hold, native stock reservation hoặc real order; quyết định admin trên bid giả không biến nó thành nghĩa vụ tiền thật |
-| Seed, fixture và API demo tương thích | Dữ liệu kiểm thử tường minh; đã có API MANUAL cho nghiệp vụ admin tương ứng |
+| Seed, fixture và API demo tương thích | Dữ liệu mô phỏng có nguồn riêng; nghiệp vụ admin thực tế dùng API MANUAL tương ứng |
 
 Không có cách dùng permission admin để bỏ gate local/DEBUG của simulator, tạo real funds hoặc đặt
 certificateVerified=true. Simulator từ chối lấy publication MANUAL làm nguồn; môi trường thử cần plan/
@@ -153,16 +153,14 @@ Ghi nhận thao tác đã thực hiện; không dùng các API MANUAL để đi�
 myShipmentRecords/myGradingReturns; admin dùng adminShipmentRecords/adminGradingReturns với quyền
 riêng. API demo cũ tiếp tục có tên/cờ demo để client không vô tình đổi nguồn dữ liệu.
 
-## Lỗi, đồng thời và kiểm chứng
+## Lỗi và tính toàn vẹn dữ liệu
 
 WORKFLOW_MODE yêu cầu chọn API đúng nguồn đã lưu; OPERATION_ACK_REQUIRED yêu cầu
 operationsConfirmed=true. CONFLICT áp dụng nonce/payload/evidence/revision. Lỗi domain về state, quota,
 visibility, chronology, unresolved issues và auth giữ registry của module tương ứng; tên mã lỗi legacy có
 chữ DEMO_SHIPMENT vẫn dùng cho state/quota chung để giữ tương thích, không quyết định isDemo dữ liệu.
 
-Khóa, unique constraints và audit dùng chung nghiệp vụ đã có, không mô phỏng transaction xuyên Saleor.
-Các kiểm thử dùng database SQLite/native mocks và rehearsal migration với dữ liệu demo cũ; chúng không
-xác nhận một kiện hàng đã giao thật, tiền đã chuyển, chứng nhận thật hoặc row-lock races PostgreSQL.
+Khóa, unique constraints và audit áp dụng trong transaction local, không là transaction xuyên Saleor. Chỉ ghi trạng thái MANUAL khi operator có căn cứ đúng hành động; dữ liệu demo không xác nhận giao hàng, chuyển tiền hoặc chứng nhận thật.
 
 Tài liệu liên quan: [AUCTION_PLANS](AUCTION_PLANS.md), [AUCTION_PREVIEWS](AUCTION_PREVIEWS.md),
 [SELLER_ORDERS](SELLER_ORDERS.md), [DEMO_SHIPPING](DEMO_SHIPPING.md),

@@ -100,7 +100,7 @@ Shop mở lại chỉ loại bỏ cờ pause khỏi predicate; các điều ki�
 Đọc giỏ re-evaluate local state mỗi lần, không dùng cache cho trạng thái này. Không thêm policy gate
 để client tắt điều kiện. Không thay .env hoặc trạng thái shop khi triển khai phần kiểm tra.
 
-## Bảo mật và kiểm chứng
+## Bảo mật và nguồn dữ liệu
 
 Session và server-bound CartLink vẫn giới hạn dữ liệu về đúng chủ giỏ. Mutation re-read active account
 dưới khóa user trước khi ghi; một request mang User object active cũ không vượt kiểm tra account đã
@@ -109,9 +109,7 @@ kể cả thao tác giảm/xóa trong lúc chưa rõ kết quả đặt đơn.
 
 Assessment dùng một query join ownership/store/owner cho các product ID trong snapshot, không query
 từng dòng, không privileged token/native request bổ sung. Không sao chép customer PII hoặc moderation
-reason vào warning. Bộ kiểm thử kiểm tra các trạng thái local, alias variant, sửa giỏ an toàn, native
-stock errors, field null, batch query, stale identity và chặn intent. SQLite/mock không thay kiểm
-chứng PostgreSQL locking hoặc môi trường Saleor thật.
+reason vào warning. Native Saleor tiếp tục quyết định stock, giá và quyền mua của sản phẩm chưa có binding local; assessment local không giữ hoặc tự xóa sản phẩm khỏi giỏ.
 
 ## Thay đổi trạng thái shop
 

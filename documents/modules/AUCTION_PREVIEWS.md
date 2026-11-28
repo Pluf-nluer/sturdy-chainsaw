@@ -219,10 +219,7 @@ mutation FollowPreview($preview: UUID!, $nonce: UUID!) {
 | RATE_LIMITED/VALIDATION_INVALID | New-follow window hoặc input không hợp lệ |
 | UPSTREAM_NETWORK/PROVIDER_UNAVAILABLE | Không xác minh được anonymous native visibility |
 
-F048/F050 mới có discovery/detail bản xem trước; F049 có follow/unfollow riêng tư cho preview; F064 mới
-gỡ preview, không tạm dừng/gỡ live auction đang có bid. Live bidding/guarantees/closure/SCO vẫn là
-nghiệp vụ chưa được thực thi ở module này. Kiểm thử ở [TESTING](../../TESTING.md) dùng native mocks;
-không xác minh live Saleor, PSP, Docker hoặc concurrency PostgreSQL.
+Preview cung cấp discovery/detail, follow/unfollow riêng tư và thao tác gỡ bản xem trước. Các thao tác này không tạm dừng phiên đang có bid hoặc tạo bảo đảm, closure hay SCO. Phiên credit có workflow riêng tại [MARKETPLACE_AUCTIONS](MARKETPLACE_AUCTIONS.md).
 
 ## Local simulation linked by preview
 

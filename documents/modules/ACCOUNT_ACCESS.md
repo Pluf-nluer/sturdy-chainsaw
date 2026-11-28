@@ -98,10 +98,8 @@ Mailpit của stack là hộp thư development. Để thử luồng, mở web UI
 
 SMTP và database không có transaction chung: mail có thể được nhận trong khi DB chưa commit, hoặc response bị mất. Nếu mã nhận được không dùng được, chủ động xin mã mới sau thời gian chờ. Không vô hiệu mã cũ bằng một lần gửi mới đã rollback do lỗi SMTP. Không coi phản hồi chung của recovery là bằng chứng đã gửi hoặc đã xác minh chủ sở hữu.
 
-## Phạm vi và kiểm thử
+## Tích hợp client
 
-Các trang mới nằm trong `frontend-fuzcake-v1`; việc bổ sung chúng chưa thay launcher hoặc hoàn thành marketplace. Hướng chạy/proxy tại [LEGAL_POLICIES](LEGAL_POLICIES.md#nâng-cấp-client-và-chạy-giao-diện). Không cần migration model cho các thay đổi này. Hai mutation mới là bổ sung; đăng ký có email bắt buộc khi policy yêu cầu xác minh là ràng buộc được sửa để tránh tạo account không có đường hoàn tất.
-
-Chạy các bài `apps.accounts.tests.test_account_access`, `test_identity`, `test_smtp_configuration`; PostgreSQL concurrency tại `test_access_concurrency`. Browser test `test_access_browser` cần `RUN_FUZCAKE_ACCESS_BROWSER=1`, Chromium/Node, cùng Mailpit riêng ở loopback SMTP 18541 và HTTP 18540. Nên dùng PostgreSQL test database cho browser nhiều HTTP thread; SQLite in-memory dùng chung connection có thể phát sinh lỗi driver khi đọc song song. Runner dùng test database, Django/Vite cổng 5179 và không được chạy với hộp thư deployment. Đường lưu ảnh có thể đổi bằng ACCESS_UI_SCREENSHOTS. SMTP provider thật, xác minh điện thoại thật và social sign-in phải được kiểm riêng, không suy từ các bài này.
+Các route trong frontend-fuzcake-v1 dùng cấu hình proxy/origin theo [LEGAL_POLICIES](LEGAL_POLICIES.md#nâng-cấp-client-và-chạy-giao-diện). Chọn frontend theo launcher đã cấu hình; không suy phiên bản giao diện từ một mutation có trong backend. Nếu policy yêu cầu xác minh email trước đăng nhập, đăng ký phải có email để người dùng có đường hoàn tất.
 
 [Navigation](../../NAVIGATION.md)

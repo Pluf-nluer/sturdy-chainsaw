@@ -2,7 +2,7 @@
 
 # Documentation index
 
-133 product documents are listed below. FUZZY_PANCAKE_DOCUMENTATION.md consolidates their current contracts and guides. Generated entry points live inside the fuzzy-pancake source root.
+132 product documents are listed below. FUZZY_PANCAKE_DOCUMENTATION.md consolidates their current contracts and guides. Generated entry points live inside the fuzzy-pancake source root.
 
 ## Module contracts
 
@@ -109,7 +109,6 @@
 - [QUICK_START.md](<QUICK_START.md>)
 - [SCRIPTS.md](<SCRIPTS.md>)
 - [STARTUP_RECOVERY.md](<STARTUP_RECOVERY.md>)
-- [TESTING.md](<TESTING.md>)
 - [VERSIONING.md](<VERSIONING.md>)
 - [documents/API_GUIDE.md](<documents/API_GUIDE.md>)
 - [documents/ARCHITECTURE.md](<documents/ARCHITECTURE.md>)

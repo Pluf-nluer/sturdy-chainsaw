@@ -196,8 +196,7 @@ mutation UnblockAuthor($id: ID!, $revision: Int!) {
 | VALIDATION_INVALID | ID/UUID/revision/null sai hoặc chặn chính mình |
 
 Mutation lỗi không lưu preference/rate một phần. Phân quyền seller reply, giới hạn đăng comment,
-kiểm duyệt và báo cáo vẫn áp dụng độc lập. Private chat/block chat không được suy ra là đã triển khai;
-F091 chỉ có phần chặn/báo cáo bình luận sản phẩm. Kiểm thử ở [TESTING](../../TESTING.md).
+kiểm duyệt và báo cáo vẫn áp dụng độc lập. Chặn ở module này áp dụng cho bình luận sản phẩm; quyền và thao tác chặn chat riêng theo [DIRECT_MESSAGES](DIRECT_MESSAGES.md).
 
 ## Báo cáo tác giả
 

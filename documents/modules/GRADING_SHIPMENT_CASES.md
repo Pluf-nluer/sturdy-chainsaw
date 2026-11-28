@@ -137,6 +137,6 @@ RATE_LIMITED dùng budget chung. CONFLICT/GRADING_CASE_EXPIRED giữ retry contr
 cho leg/ID/kind/details; AUTH_REQUIRED/AUTH_FORBIDDEN và lỗi GraphQL giữ envelope hiện có. Không có
 warning thành công riêng; nếu mất response, đọc lại hoặc retry đúng payload/reference.
 
-Kiểm thử SQLite/mock không thay kiểm chứng row locking/concurrency PostgreSQL hoặc tracking thật.
+
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

@@ -251,9 +251,6 @@ mutation ReviewPlan($id: ID!, $nonce: UUID!, $revision: Int!) {
 | VALIDATION_INVALID | Input/decimal/currency/time/terms/UUID/ID không hợp lệ |
 | UPSTREAM_NETWORK/PROVIDER_UNAVAILABLE | Native read thất bại hoặc không đúng contract |
 
-Các chức năng khởi tạo/vận hành auction vẫn chưa xuyên suốt: F055 có configuration proposal, F056 có
-sửa trước khóa, F057 mới hủy proposal, F063 mới admin registry proposal, F065 mới duyệt cấu hình.
-Plan.publiclyListed vẫn false vì không có live auction; preview công khai riêng không mở bidding. Không dùng các API này thay cho live discovery/bidding/guarantees/closure/disputes. Bằng chứng kiểm thử
-ở [TESTING](../../TESTING.md); không xác nhận live Saleor, PSP sandbox hoặc Docker/PostgreSQL races.
+AuctionPlan lưu đề nghị cấu hình, sửa trước khóa, hủy và quyết định review. Plan.publiclyListed=false; việc duyệt đề nghị không mở bidding hoặc giữ tiền/hàng. Vận hành phiên credit dùng [MARKETPLACE_AUCTIONS](MARKETPLACE_AUCTIONS.md), với consent, inventory và nghĩa vụ riêng.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

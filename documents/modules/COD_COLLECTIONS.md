@@ -40,7 +40,7 @@ Amount là chuỗi decimal chính xác, dương, tối đa 14 chữ số nguyên
 
 collectedAt phải có timezone, không tương lai, không trước thời điểm tạo local order và không quá lookback_days. Đây là thời điểm admin xác nhận tiền thực sự được thu, không phải createdAt của bút toán hoặc thời điểm customer bấm nhận hàng. Bằng chứng tham chiếu và operationsConfirmed=true bắt buộc; admin không được dùng customer receipt làm khẳng định đã trả tiền.
 
-Server kiểm tra quyền và nonce trước native read; query chỉ đọc được xác thực theo checkout/channel/order ID. Sau đó transaction khóa actor → order → collection, đọc lại quyền/policy/receipt/cancellation/revision và quote, cache native snapshot rồi lưu record + event cùng transaction. Lỗi audit rollback cả bút toán và cache. Không có distributed CAS với Saleor: writer/payment automation khác vẫn có thể thay đổi sau preflight; kiểm thử local không thay thế kiểm tra quy trình thực tế.
+Server kiểm tra quyền và nonce trước native read; query chỉ đọc được xác thực theo checkout/channel/order ID. Sau đó transaction khóa actor → order → collection, đọc lại quyền/policy/receipt/cancellation/revision và quote, cache native snapshot rồi lưu record + event cùng transaction. Lỗi audit rollback cả bút toán và cache. Không có distributed CAS với Saleor: writer/payment automation khác vẫn có thể thay đổi sau preflight. Khi có writer hoặc automation ngoài backend, phải đối chiếu lại quan sát trước quyết định ghi tiền.
 
 ## API
 
@@ -86,7 +86,7 @@ VOIDED có nghĩa “bút toán trước bị nhập sai”, **không có nghĩa
 
 Mỗi lần ghi/sửa tăng revision một đơn vị. Luôn dành slot event cuối cho VOID: với max_events=20, lần RECORD cuối chỉ tới revision 19, vẫn có thể VOID revision 20; không cho ghi tiếp. Cap lifetime không reset khi VOIDED hoặc đổi actor. Cancellation eligibility có MANUAL_COD_COLLECTION_RECORDED nếu record RECORDED, độc lập việc tắt COD API; correction không làm mất customer receipt hold hay đảo native state.
 
-COD_COLLECTION_STATE: order/ledger chưa đủ điều kiện hoặc transition sai. COD_COLLECTION_LIMIT: hết slot audit. CONFLICT: revision/UUID/quote/amount không khớp. Các lỗi auth/input/gate/provider theo registry chung. Chưa kiểm chứng Saleor/PostgreSQL thật; module không thực hiện chuyển tiền, native payment settlement, cash reconciliation với carrier hoặc seller payout.
+COD_COLLECTION_STATE: order/ledger chưa đủ điều kiện hoặc transition sai. COD_COLLECTION_LIMIT: hết slot audit. CONFLICT: revision/UUID/quote/amount không khớp. Các lỗi auth/input/gate/provider theo registry chung. Module không thực hiện chuyển tiền, native payment settlement, cash reconciliation với carrier hoặc seller payout.
 
 [PAYMENT_OVERVIEW](PAYMENT_OVERVIEW.md) cung cấp owner view gộp ba nguồn về mặt hiển thị: native snapshot, cash ledger và sandbox. Không cộng tiền, không suy balance hoặc tự sửa record khi có cờ đối chiếu.
 

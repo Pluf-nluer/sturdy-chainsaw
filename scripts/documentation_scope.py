@@ -10,7 +10,7 @@ def is_project_rules_path(path: Path, root: Path) -> bool:
             path.resolve().is_relative_to(rules.resolve()))
 
 
-INTERNAL_ROOT_DOCUMENTS = {'AGENTS.md', 'DOCUMENTATION_GUIDE.md'}
+INTERNAL_ROOT_DOCUMENTS = {'AGENTS.md', 'DOCUMENTATION_GUIDE.md', 'TESTING.md'}
 INTERNAL_DOCUMENT_GROUPS = {'updates', 'reports', 'releases', 'checklists'}
 
 

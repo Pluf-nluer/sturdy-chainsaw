@@ -208,7 +208,7 @@ Replay dùng currency gốc và tìm hồ sơ trước khi kiểm tra gói/phiê
 
 Hủy/xét duyệt cần revision hiện tại. Sau mất response, đọc lại trạng thái và history; không tự thay revision để ghi đè quyết định mới. Hủy lại CANCELLED với revision mới nhất là no-op, nhưng replay revision cũ vẫn CONFLICT. Review không sửa/ghi lại quyết định terminal; đọc history để xác nhận kết quả.
 
-Write khóa actor, submission rồi package khi cần; thao tác tạo mới khóa package khi lấy snapshot. Quota và event cùng transaction với hồ sơ; lỗi ghi audit rollback thay đổi. Review/cancel tuần tự hóa trên row hồ sơ ở PostgreSQL, unique constraints bảo vệ retry/event revision. Kiểm thử SQLite không chứng minh locking PostgreSQL hoặc exactly-once trên mạng.
+Write khóa actor, submission rồi package khi cần; thao tác tạo mới khóa package khi lấy snapshot. Quota và event cùng transaction với hồ sơ; lỗi ghi audit rollback thay đổi. Review/cancel tuần tự hóa trên row hồ sơ ở PostgreSQL, unique constraints bảo vệ retry/event revision.
 
 Quota giới hạn số hồ sơ mới theo owner/window, không giới hạn query HTTP. Replay không tiêu quota; lỗi không commit quota. maxOpenSubmissions đếm SUBMITTED/IN_REVIEW/READY_TO_SEND và các trạng thái RECEIPT_REVIEW/RECEIPT_DISPUTED/RECEIPT_CONFIRMED/BATCHED/SENT_TO_GRADER/AT_GRADER. Các hồ sơ đó vẫn đang chờ hoàn tất vòng đời grading; không tự xóa hồ sơ để giải phóng hạn mức. Quản lý vòng đời sau gửi thuộc luồng tiếp nhận kho, không được giả lập bằng đổi trạng thái trực tiếp trong database.
 

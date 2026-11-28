@@ -4,7 +4,7 @@
 
 Module `apps.commerce.orders` nối [CHECKOUT_PREPARATION](CHECKOUT_PREPARATION.md) với tạo đơn thực trong Saleor và lịch sử đơn của người mua. Luồng này ghi nhận ý định COD (thanh toán khi nhận hàng), tạo đơn **chưa thanh toán, chờ nhân viên xác nhận**; không gọi payment mutation, đánh dấu đã thu tiền, xác nhận giao hàng, tự fulfillment hoặc hoàn tiền. Thu/đối soát tiền COD và seller fulfilment là nghiệp vụ riêng.
 
-Backend dùng `orderCreateFromCheckout` bằng app server riêng, không `checkoutComplete`, không tạo order bằng ORM Saleor và không dùng quyền catalog để ghi đơn. [Tài liệu Saleor](https://docs.saleor.io/api-reference/orders/mutations/order-create-from-checkout) mô tả operation app này; [API walkthrough](https://docs.saleor.io/quickstart/api) minh họa tạo order bỏ qua bước payment. Tài liệu online có thể khác patch; các operation/variables của module được kiểm thử với [SDL Saleor 3.23.44 được pin](../../backend/apps/catalog/tests/fixtures/saleor-3.23.44.graphql).
+Backend dùng `orderCreateFromCheckout` bằng app server riêng, không `checkoutComplete`, không tạo order bằng ORM Saleor và không dùng quyền catalog để ghi đơn. [Tài liệu Saleor](https://docs.saleor.io/api-reference/orders/mutations/order-create-from-checkout) mô tả operation app này; [API walkthrough](https://docs.saleor.io/quickstart/api) minh họa tạo order bỏ qua bước payment. Tài liệu online có thể khác patch; operation/variables của module theo [SDL Saleor 3.23.44 được pin](../../backend/apps/catalog/tests/fixtures/saleor-3.23.44.graphql).
 
 ## Điều kiện và ranh giới
 
@@ -218,7 +218,7 @@ mutation Refresh($id: ID!) {
 
 ## Durable intent, khóa giỏ và trường hợp chưa rõ kết quả
 
-Intent được commit trong outer durable transaction **trước** khi gửi lệnh native. Caller không được bọc place trong ATOMIC_REQUESTS/ATOMIC_MUTATIONS hoặc transaction ngoài; Django sẽ từ chối durable nesting trước native call. Các kiểm thử có TransactionTestCase xác nhận native write chạy khi connection không nằm trong atomic block.
+Intent được commit trong outer durable transaction **trước** khi gửi lệnh native. Caller không được bọc place trong ATOMIC_REQUESTS/ATOMIC_MUTATIONS hoặc transaction ngoài; Django sẽ từ chối durable nesting trước native call.
 
 Không có HTTP retry cho native create. Gửi lại place với cùng owner/reference/payload chỉ đọc intent, kể cả đã UNKNOWN/REJECTED/CREATED; không gọi mutation lần nữa. Digest gồm updatedAt, expectedTotal chuẩn hóa, currency và termsVersion; khác payload cùng UUID trả CONFLICT. Code dùng một active intent/checkout và khóa account để ngăn client dùng UUID mới gửi lại checkout đang chưa rõ kết quả.
 
@@ -240,7 +240,7 @@ OrderPlacement thuộc database nghiệp vụ fuzzy-pancake, chứa checkout/nat
 
 Backup phải giữ cả database của ứng dụng và Saleor nhất quán; restore/migrate một bên riêng có thể làm mất liên kết. Không tự xóa lịch sử khi native order hết hạn/đã xóa; refresh sẽ báo lỗi nếu không đọc được native. Module chưa có workflow retention/xóa order/intent tự động; cần chính sách vận hành phối hợp với Saleor và backup. Account FK PROTECT giữ liên kết người mua. Không lưu dữ liệu thẻ thanh toán, payment source, raw confirmation data hoặc app token vào intent.
 
-Hoàn tất trên môi trường thực cần kiểm tra quyền app, native country/tax/shipping hooks, stock đồng thời, notification/automation, COD manual confirmation và recovery mất response. Kiểm thử SQLite/stateful adapter/SDL không thay thế chạy Saleor/PostgreSQL/Docker/Windows thật. Chưa có payment online production hoặc native COD settlement; [COD_COLLECTIONS](COD_COLLECTIONS.md) cung cấp sổ admin ghi nhận thu tiền mặt riêng. Seller preparation, customer cancellation, cash collection và receive confirmation là các workflow riêng, không được suy ra từ việc order đã tạo.
+Người vận hành phải cấu hình quyền app, native country/tax/shipping hooks, stock, notification/automation và phương thức thanh toán phù hợp với deployment. Tạo order không tự thu tiền hoặc ghi native COD settlement; [COD_COLLECTIONS](COD_COLLECTIONS.md) cung cấp sổ admin ghi nhận thu tiền mặt riêng. Seller preparation, customer cancellation, cash collection và receive confirmation là các workflow riêng, không được suy ra từ việc order đã tạo.
 
 ## Lỗi
 

@@ -270,7 +270,7 @@ Response lỗi có stored=false cho ghi và issue gồm code, severity=ERROR, me
 
 ## Giới hạn và nguồn tham chiếu
 
-Code và kiểm thử nằm trong apps/activity. Timer/focus/idle và retry client là hướng dẫn tích hợp, không có tracker hoặc SDK frontend tự chạy. Event từ client có thể thiếu/không trung thực; không dùng làm chứng cứ tính phí. Các ràng buộc same-host, privacy, backup và quyền truy cập file cần giữ khi deploy; xem TESTING cho loại kiểm thử được sử dụng. Không suy ra đã kiểm chứng deployment thực chỉ từ việc có endpoint.
+Client phải triển khai timer/focus/idle và retry khi tích hợp; API không có tracker hoặc SDK frontend tự chạy. Event từ client có thể thiếu hoặc không trung thực, không dùng làm chứng cứ tính phí. Giữ same-host, consent, namespace, backup và quyền truy cập file khi triển khai.
 
 Nguồn nền tảng: [Django 5.2 multiple databases](https://docs.djangoproject.com/en/5.2/topics/db/multi-db/), [SQLite WAL](https://www.sqlite.org/wal.html). Django router/migration không tự cung cấp ForeignKey xuyên database; giới hạn single-writer/file của SQLite là ràng buộc để giữ triển khai ban đầu ở một host, không phải yêu cầu xây hệ thống phân tán.
 

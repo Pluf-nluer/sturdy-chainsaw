@@ -29,6 +29,6 @@ Builtin data importer dùng channel/currency đã chuẩn bị theo cấu hình,
 
 Builtin setup bật Dashboard trên loopback và đồng bộ URL host thực tế; frontend-builtin cũng bật Dashboard cho stack có sẵn. /graphql/ của Dashboard proxy tới Saleor, không nhầm với fuzzy-pancake GraphQL. Không tự publish staff UI qua tunnel. URL/cổng/process và readiness ở [SERVICE_URLS](SERVICE_URLS.md).
 
-Dùng saleor-check để đọc app/version/permissions; thêm --channels để kiểm channel. Source hợp đồng GraphQL native được pin trong fixtures và kiểm bằng SDL; mock/SDL không chứng minh mọi validation business trên server. [TESTING](../TESTING.md) ghi rõ live Docker/PowerShell nào đã hoặc chưa chạy.
+Dùng saleor-check để đọc app/version/permissions; thêm --channels để kiểm channel. Nếu quyền, pin hoặc channel không phù hợp, xử lý cấu hình trước thao tác ghi. Kết quả kiểm cấu hình không xác nhận một đơn, khoản tiền hoặc vận đơn đã hoàn tất.
 
 [Điều hướng tài liệu](../NAVIGATION.md)

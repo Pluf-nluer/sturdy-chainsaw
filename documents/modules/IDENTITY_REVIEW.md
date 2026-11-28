@@ -57,8 +57,7 @@ chặn trùng hồ sơ PENDING/NEEDS_INFO trong database. Hồ sơ REJECTED/WITH
 trong quota. Không có thao tác thu hồi APPROVED; APPROVED chỉ là quyết định lịch sử có thời hạn truy cập.
 
 Khóa các User liên quan theo thứ tự PK, rồi khóa hồ sơ; kiểm lại actor/permission và revision
-trong transaction. Snapshot, trạng thái và event commit chung. Không hứa kiểm thử locking PostgreSQL
-chỉ từ kiểm thử logic SQLite.
+trong transaction. Snapshot, trạng thái và event commit chung.
 
 ## Input và output
 
@@ -198,7 +197,6 @@ query MyIdentity($id: UUID!) {
 | CONFLICT | Stale revision hoặc nonce khác actor/payload/action |
 
 Mutation lỗi không ghi trạng thái/event một phần. Query lỗi dùng GraphQL error extensions.code.
-Hướng dẫn kiểm thử ở [TESTING](../../TESTING.md); các kiểm thử local không xác nhận nhà cung cấp định danh,
-kênh chứng cứ bên ngoài, Docker hoặc cạnh tranh khóa trên PostgreSQL.
+Quyết định review không thay xác nhận của nhà cung cấp định danh hoặc kênh chứng cứ bên ngoài.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

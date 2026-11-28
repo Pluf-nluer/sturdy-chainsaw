@@ -200,8 +200,7 @@ chiếm owner quota retained; RELEASED tombstone vẫn ngăn nhập lại cùng 
 
 STORAGE_STATE chặn source/stage/case không hợp lệ; STORAGE_LIMIT cho card/holding/day/case/event cap;
 STORAGE_EXPIRED cho private history hết hạn. AUTH_REQUIRED/FORBIDDEN, NOT_FOUND, FEATURE_DISABLED,
-OPERATION_ACK_REQUIRED, VALIDATION_INVALID và CONFLICT giữ registry chung. SQLite/native mocks
-không xác minh một bàn giao vật lý, thu tiền, hoặc row-lock races trên PostgreSQL. Xem [TESTING](../../TESTING.md).
+OPERATION_ACK_REQUIRED, VALIDATION_INVALID và CONFLICT giữ registry chung. Trạng thái custody/fee chỉ phản ánh nguồn và xác nhận được lưu; không tự chứng minh bàn giao vật lý hoặc thu tiền.
 
 ## Sử dụng trong builtin setup
 

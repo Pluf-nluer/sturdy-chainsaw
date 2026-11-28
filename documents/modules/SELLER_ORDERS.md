@@ -159,7 +159,7 @@ Hold giữ hiệu lực dù governance write gate bị tắt. [ORDER_GOVERNANCE]
 
 ## Truy vấn proof và hộp đơn hàng trên builtin frontend
 
-Luồng kiểm tra phần hàng seller/cancellation/governance dùng PROOF_READ có variant {id product {id}}. Core READ của buyer intentionally không chứa các field proof này. Thiếu variant do đọc sai selection không được nhầm với một native variant thực sự đã bị xóa. Provider fixture đã được sửa để bỏ field variant khỏi core CREATE/READ/FIND, thay vì trả field không được truy vấn; regression tests kiểm tra seller refresh dùng đúng proof document.
+Luồng kiểm tra phần hàng seller/cancellation/governance dùng PROOF_READ có variant {id product {id}}. Core READ của buyer intentionally không chứa các field proof này. Thiếu variant do đọc sai selection không được nhầm với một native variant thực sự đã bị xóa.
 
 mySellerOrderSummary trả total, new, preparing, ready, handedOver, reviewRequired cho đúng scoped seller. new gồm Work NEW hoặc chưa có Work; preparing gồm ACCEPTED/PACKING. Counts dùng dữ liệu local đã liên kết và không phụ thuộc trang/từ khóa. mySellerOrders nhận thêm status PREPARING để lọc nhóm ACCEPTED/PACKING; các transition vẫn chỉ nhận stage thật. search tối đa 120 ký tự, trim khoảng trắng, tìm số order (có thể có #), nội dung line proof/cache của chính seller. Không tìm trong contact, toàn bộ shared order hoặc phần hàng store khác.
 

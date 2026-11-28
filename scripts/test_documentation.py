@@ -310,6 +310,26 @@ class HistoryTests(unittest.TestCase):
         public.write_text(f'{NAV}\n\n# Configuration\n\n[Required](<updates/{self.source.name}>)\n\n{NAV}\n')
         self.assertTrue(any('excluded document dependency' in error for error in self.errors()))
 
+    def test_contributor_testing_guide_and_alias_stay_out_of_product_distribution(self):
+        guide=self.root/'TESTING.md'
+        guide.write_text('[Navigation](NAVIGATION.md)\n\n# Contributor tests\n\nContributorTestingOnlyMarker\n\n[Navigation](NAVIGATION.md)\n')
+        alias=self.root/'documents/TEST_REFERENCE.md'
+        try:alias.symlink_to(guide)
+        except (OSError,NotImplementedError):self.skipTest('Symlink creation unavailable')
+        destination=Path(self.directory.name)/'development';archive=Path(self.directory.name)/'development.zip'
+        with patch.object(build_documentation,'ROOT',self.root):build_documentation.build(destination,archive)
+        with zipfile.ZipFile(archive) as zipped:self.assertIn('fuzzy-pancake/TESTING.md',zipped.namelist())
+        self.assertNotIn('ContributorTestingOnlyMarker',(self.root/'FUZZY_PANCAKE_DOCUMENTATION.md').read_text())
+        self.assertNotIn('TESTING.md',(self.root/'DOCUMENTATION_INDEX.md').read_text())
+        destination=Path(self.directory.name)/'product';archive=Path(self.directory.name)/'product.zip'
+        with patch.object(build_documentation,'ROOT',self.root):build_documentation.build(destination,archive,release=True)
+        with zipfile.ZipFile(archive) as zipped:
+            self.assertNotIn('fuzzy-pancake/TESTING.md',zipped.namelist())
+            self.assertNotIn('fuzzy-pancake/documents/TEST_REFERENCE.md',zipped.namelist())
+        nav=self.root/'NAVIGATION.md';nav.write_text(nav.read_text().replace('# Navigation','# Navigation\n\n[Tests](TESTING.md)'))
+        with patch.object(build_documentation,'ROOT',self.root),self.assertRaisesRegex(ValueError,'excluded document'):
+            build_documentation.build(Path(self.directory.name)/'invalid',Path(self.directory.name)/'invalid.zip',release=True)
+
 
 if __name__ == '__main__':
     unittest.main()

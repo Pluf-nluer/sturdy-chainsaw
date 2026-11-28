@@ -16,6 +16,7 @@ frontend
 .local
 AGENTS.md
 DOCUMENTATION_GUIDE.md
+TESTING.md
 documents/PROJECT_PRINCIPLES.md
 documents/updates
 documents/reports

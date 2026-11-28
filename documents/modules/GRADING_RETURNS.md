@@ -224,7 +224,7 @@ mutation DemoDispatch($id: ID!, $nonce: UUID!, $revision: Int!, $observed: DateT
 
 Owner dùng `myDemoGradingReturn(id)` để đọc hành trình và sau DELIVERED gọi
 `confirmMyDemoGradingReturn(id, clientReference, expectedRevision, demoAccepted: true)`.
-Đây là kết thúc demo, không phải biên bản nhận thẻ thật. Kiểm thử ở [TESTING](../../TESTING.md).
+Đây là kết thúc demo, không phải biên bản nhận thẻ thật.
 
 ## Hỗ trợ theo chặng trả owner
 

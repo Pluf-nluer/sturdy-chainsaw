@@ -251,10 +251,7 @@ recordDemoAuctionGuarantee(status:"RELEASED", amount:"0") sau CLOSED/CANCELLED �
 | VALIDATION_INVALID | UUID/revision/status/amount/scale sai |
 | UPSTREAM_NETWORK/PROVIDER_UNAVAILABLE | Không xác minh được public source |
 
-F051/F067 có local simulated bidding/own history, F052–F054 và F042 có phần đăng ký/giới hạn/lịch sử/
-release demo, F059 mới đóng simulator và xem demo leader. Không coi đó là live auction, PSP-confirmed
-hold, kết quả người thắng hoặc nghĩa vụ thanh toán đã thực hiện. Bằng chứng ở [TESTING](../../TESTING.md);
-không xác nhận live Saleor, PSP, Docker hoặc PostgreSQL concurrency từ các test SQLite/native mocks.
+Simulator lưu đăng ký, bảo đảm giả lập, bid, leader, lịch sử và close/release trong chế độ demo. Kết quả simulator không xác nhận giữ tiền PSP, giữ hàng native, người thắng hoặc nghĩa vụ thanh toán của một phiên credit. Vận hành phiên credit dùng [MARKETPLACE_AUCTIONS](MARKETPLACE_AUCTIONS.md).
 
 ## Rút giá mô phỏng riêng tư
 

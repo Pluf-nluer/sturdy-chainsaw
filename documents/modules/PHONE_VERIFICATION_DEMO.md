@@ -62,7 +62,7 @@ Có giới hạn tổng retained challenges/user; cleanup cần chạy nếu ch�
 
 `python manage.py prune_demo_phone_challenges` xử lý một batch challenge quá retention_days, dùng transaction riêng mỗi owner/challenge theo user-first lock order. Expired associated proof được xóa trước; challenge còn được unexpired proof tham chiếu giữ lại đến khi proof hết hạn. User, real phone flag và các budget auth khác không bị xóa. Không có scheduler tự đăng ký; operator chạy command theo lịch local/demo hoặc lặp đến khi hết batch.
 
-Query kiểm challenge không còn proof dùng outer join; Django select_for_update(of=('self',)) giới hạn khóa PostgreSQL vào bảng challenge. Khóa User trước đó vẫn đồng bộ với request/confirm và việc tạo proof, không cố khóa phía nullable của join hoặc bỏ điều kiện giữ proof còn hạn. SQLite không xác minh cùng hành vi khóa hàng.
+Cleanup giữ proof còn hiệu lực và reference challenge tương ứng. Request, confirm và cleanup tuần tự hóa theo user để không xóa bằng chứng đang được sử dụng.
 
 Code TTL/proof TTL luôn được kiểm tra khi đọc/confirm, không phụ thuộc cleanup. Retention là ngưỡng đủ điều kiện dọn dữ liệu vật lý, không lời hứa xóa ngay khi qua ngưỡng. Nếu TTL hoặc retention policy được đổi, unexpired proof cũ vẫn giữ reference đến expiry đã lưu. Sau purge, nonce cũ không còn bảo đảm idempotency: client không được tự replay key cũ để resend.
 
@@ -128,6 +128,6 @@ Các biến phải có trong env, không rỗng/null. publicConfig.phoneDemo xu�
 
 PHONE_DEMO_ACK_REQUIRED cần chấp nhận demo. PHONE_CONTACT_REQUIRED cần registered phone hợp lệ. PHONE_DEMO_COOLDOWN yêu cầu chờ resend. PHONE_DEMO_LIMIT là retained cap; RATE_LIMITED là request window budget. TOKEN_INVALID cho sai/hết hạn/khóa/superseded/invalid code, không tiết lộ thông tin tài khoản khác. Các lỗi auth/input/feature/not-found theo registry chung.
 
-Kiểm thử dùng simulated inbox và key local, không chứng minh khả năng gửi SMS, sở hữu SIM hoặc production security/concurrency. Cần kiểm chứng PostgreSQL/Docker riêng; real phone verification/login recovery integration với SMS provider chưa được triển khai.
+Module chỉ gửi mã vào inbox giả lập, không gửi SMS hoặc xác nhận người dùng sở hữu SIM. Không dùng proof demo làm bằng chứng xác minh điện thoại hoặc khôi phục đăng nhập qua nhà cung cấp SMS.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

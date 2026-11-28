@@ -33,11 +33,9 @@ python scripts/export_contracts.py
 python scripts/export_contracts.py --check
 ```
 
-Lệnh export cần chạy bằng interpreter backend và environment hợp lệ như hướng dẫn TESTING chính. Nó cập
+Lệnh export cần chạy bằng interpreter backend và environment hợp lệ theo [SCRIPTS](../../SCRIPTS.md). Nó cập
 nhật contract/operation; không tự tạo màn hình cho API mới. Các file `api/marketplace/` được viết tay và giữ
-nguyên. Khi sửa field selection riêng, chạy `npm test`: validate document cart/checkout với SDL và kiểm tên
-mọi operation storefront. `npm run test:ui` kiểm hành vi trang/chặn submit/rejection bằng mock; `npm run build`
-kiểm bundle. Các test này không thay thế chạy end-to-end với Saleor/PostgreSQL/Docker thật.
+nguyên. Khi đổi selection riêng, giữ đủ field mà consumer sử dụng, gồm amount/currency cho Money và các trường scope/revision. Dùng scripts trong package.json để kiểm contract và build client trước áp dụng.
 
 ## Ranh giới dữ liệu
 

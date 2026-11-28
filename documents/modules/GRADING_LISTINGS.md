@@ -184,7 +184,6 @@ GRADING_LISTING_STATE cho source/Store/stage/duplicate card; GRADING_LISTING_LIM
 GRADING_LISTING_EXPIRED cho private history hết hạn. CATALOG_CURRENCY_MISMATCH chặn sai/unsupported
 channel currency hoặc downstream sync khác expectedCurrency. Các lỗi AUTH/NOT_FOUND/CONFLICT/
 VALIDATION_INVALID/FEATURE_DISABLED/OPERATION_ACK_REQUIRED và provider giữ registry chung.
-SQLite/native mocks không xác nhận live publication, stock/custody, chứng nhận hoặc PostgreSQL races.
-Xem [TESTING](../../TESTING.md).
+Quyết định listing không tự xác nhận custody, chứng nhận hoặc publication; đọc trạng thái native theo binding và hợp đồng đồng bộ sản phẩm.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

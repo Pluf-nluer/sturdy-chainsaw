@@ -14,7 +14,7 @@ Ví cho xem tổng credit, phần đang giữ, số dư khả dụng, khoản m�
 
 Frontend `frontend-fuzcake-v1` có thư viện tám chính sách, đọc đúng phiên bản lịch sử, đăng ký Customer và đăng nhập/xem điều khoản đã đồng ý. Có thêm `/verify-email`, `/forgot-password`, `/reset-password` và `/account/security` cho xác minh email/khôi phục/đổi mật khẩu bằng email và session thật; xem [ACCOUNT_ACCESS](modules/ACCOUNT_ACCESS.md). Không dùng OTP mô phỏng để xác minh liên hệ thật. Hai lựa chọn Terms/Privacy không được chọn sẵn; văn bản thay đổi thì phải đọc và chọn lại. Chạy setup sau persona gọi `seed_fuzcake_policies --yes`, giữ bộ đã tùy biến khi chạy lại, không tạo consent cho persona. Bootstrap cần operator công bố nội dung riêng trước khi nhận đăng ký mới. Hợp đồng và migration tại [LEGAL_POLICIES](modules/LEGAL_POLICIES.md).
 
-Đây là các module trên cây giao diện mới, chưa hoàn thành trang mua hàng hoặc workspace và chưa đổi launcher (`marketplaceReady=false`). Các phần dưới dùng tên `frontend-builtin-vN` để mô tả launcher còn đang hoạt động; việc chuyển toàn bộ launcher sang `frontend-fuzcake-vN` vẫn được theo dõi trong checklist.
+Package frontend-fuzcake-v1 khai báo marketplaceReady=false. Launcher chọn một frontend-builtin-vN theo cấu hình bên dưới; không tự chuyển sang frontend-fuzcake-vN hoặc dùng một module riêng làm giao diện marketplace thay thế.
 
 ## Fuzcake account và bộ sưu tập công khai mới
 

@@ -23,14 +23,14 @@ Request ghi dùng session và CSRF chuẩn của Django; không đặt csrf_exem
 
 Gửi lại cùng clientReference và cùng nội dung tạo trả lại kết quả cũ; thay nội dung trả 409. Nội dung tạo ban đầu được đối chiếu với phiên bản 1, kể cả khi sau đó tác giả đã sửa. Chỉ thành công ở server mới làm UI xóa reference đang chờ. Giới hạn mỗi giờ mặc định 20 bài mới và 60 bình luận mới mỗi tài khoản; retry đúng reference không dùng thêm quota. Vượt giới hạn trả 429 cùng lời báo dễ hiểu.
 
-Dữ liệu hidden hoặc tác giả inactive không được trả công khai; lịch sử không được dùng để đọc lại nội dung đã ẩn. UI có form tạo/sửa/đóng bài, lọc trong menu, phân trang, phản hồi và đọc lịch sử. Chưa có phần ghi chú bổ sung, GIF/sticker, báo cáo/moderation cho cây nội dung mới, liên kết nhắn tin từ avatar hoặc trình bày đầy đủ cây phản hồi hai cấp. Chưa có API duyệt toàn bộ lịch sử quá 100 phiên bản.
+Dữ liệu hidden hoặc tác giả inactive không được trả công khai; lịch sử không được dùng để đọc nội dung đã ẩn. API nhận body văn bản và parentId theo bảng thuộc tính; không nhận upload hoặc GIF/sticker qua những operation này. Mỗi lần đọc history trả tối đa 100 phiên bản, không phải toàn bộ lịch sử không giới hạn.
 
 ## Đánh giá một sản phẩm trong một lần mua
 
 API review HTTP hiện có và GraphQL dùng chung [PRODUCT_REVIEWS](PRODUCT_REVIEWS.md). Hợp đồng này mô tả đầy đủ điều kiện receipt/hạn đánh giá, từng lần mua, bất biến sau gửi, seller phản hồi, Admin ẩn/hiện, báo cáo vi phạm, thống kê, phân quyền riêng, cấu hình và nâng cấp. GET `/api/purchases/ORDER/review-eligibility/` và GET/POST `/api/product-reviews/` giữ đường dẫn tương thích; không có PATCH sửa đánh giá. GIF/sticker và upload vào review không được mở từ các API này.
 
-## Kiểm chứng và vận hành
+## Cấu hình và vận hành
 
-Model và migration nằm trong apps.fuzcake; các API community/review dùng được ngoài chế độ fuzcake khi cổng tính năng tương ứng bật. Tên app không làm review thành dữ liệu thử nghiệm. Chỉ seed persona/credit có cổng FUZCAKE_ENABLED. Chạy migration trước khi mở API; giữ backup cả database và media theo loại dữ liệu. [FUZCAKE](../FUZCAKE.md) phân biệt phần đã có với các yêu cầu media, ví, fixtures và vận chuyển còn thiếu.
+Model và migration nằm trong apps.fuzcake; các API community/review dùng được ngoài chế độ fuzcake khi cổng tính năng tương ứng bật. Tên app không làm review thành dữ liệu thử nghiệm. Chỉ seed persona/credit có cổng FUZCAKE_ENABLED. Chạy migration trước khi mở API; giữ backup cả database và media theo loại dữ liệu. [FUZCAKE](../FUZCAKE.md) mô tả profile, dữ liệu mẫu và ranh giới giữa dữ liệu hư cấu với giao dịch người dùng.
 
 [Điều hướng tài liệu](../../NAVIGATION.md)

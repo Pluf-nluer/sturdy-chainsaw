@@ -168,8 +168,6 @@ thành URL public chỉ để giảm tải database.
 | IDENTITY_EXPIRED | Hồ sơ hết expiresAt, kể cả retry |
 | CONFLICT | Nonce/action/payload hoặc revision không khớp |
 
-HTTP không công khai mã nghiệp vụ cho các lỗi auth/resource; chỉ 404 không ảnh. Kiểm thử ở
-[TESTING](../../TESTING.md). Test ảnh dùng pixel giả lập, không giấy tờ cá nhân thật; không xác nhận
-chất lượng định danh, nhà cung cấp eKYC, Docker hoặc cạnh tranh khóa PostgreSQL.
+HTTP không công khai mã nghiệp vụ cho các lỗi auth/resource; chỉ trả 404 không ảnh. File chứng cứ và quyết định nội bộ không tự xác nhận chất lượng định danh hoặc kết quả của nhà cung cấp eKYC.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

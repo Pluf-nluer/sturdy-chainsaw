@@ -128,7 +128,6 @@ lệ được xem. Không lưu bản sao nội dung/PII/report evidence vào aud
 Actor được khóa trước nguồn; private source theo post → store → proposal, tương thích thao tác gửi/rút
 đề nghị và intake report. Report scope được kiểm tra khi xử lý; local visibility, moderation revision,
 nonce, audit và admin budget commit cùng transaction. Audit thất bại không để lại source bị ẩn nửa chừng.
-Không coi kiểm thử SQLite là bằng chứng row locking trên PostgreSQL.
 
 Unique(actor, clientReference) dùng chung cho hai mutation. Digest giữ kind/source-or-report ID,
 expected revision, hidden và reason, không có body. Retry đúng payload còn trong thời hạn audit trả

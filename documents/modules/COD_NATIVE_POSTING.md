@@ -93,6 +93,6 @@ Ngay từ khi có intent, không cho VOID cash record qua API sửa entry cục 
 
 SDK không gửi refund, yêu cầu thu tiền qua PSP, seller payout hoặc bank settlement; nó ghi lại tiền mặt **đã thu** được hai admin kiểm tra. Sandbox không tham gia điều kiện paid proof. Tiền chính thức trong Saleor không có nghĩa một ngân hàng đã quyết toán hoặc seller đã nhận tiền.
 
-Native API không có expected-version/CAS hoặc khóa mọi writer bên ngoài. Amount ghi được cố định theo cash giúp giữ đúng số thực thu, nhưng race với giá, transaction khác hoặc refund vẫn có thể dẫn tới UNKNOWN/review; không cam kết exactly-once cho toàn instance. Kiểm thử dùng pinned SDL Saleor 3.23.44/stateful adapter và SQLite, chưa kiểm chứng instance Saleor/PostgreSQL thật. Hợp đồng tham khảo: [transactionCreate](https://docs.saleor.io/api-reference/payments/mutations/transaction-create), [TransactionItem](https://docs.saleor.io/api-reference/payments/objects/transaction-item).
+Native API không có expected-version/CAS hoặc khóa mọi writer bên ngoài. Amount ghi được cố định theo cash giúp giữ đúng số thực thu, nhưng race với giá, transaction khác hoặc refund vẫn có thể dẫn tới UNKNOWN/review; không cam kết exactly-once cho toàn instance. Hợp đồng tham khảo: [transactionCreate](https://docs.saleor.io/api-reference/payments/mutations/transaction-create), [TransactionItem](https://docs.saleor.io/api-reference/payments/objects/transaction-item).
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

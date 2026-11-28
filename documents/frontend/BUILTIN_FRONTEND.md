@@ -12,7 +12,7 @@ giao diện khác có thể sử dụng cùng API với quyền, session và CSR
 | Trung tâm thông báo, follow và tin shop | [Notification center](../modules/NOTIFICATIONS.md) |
 | Màn hình và quyền | [Màn hình marketplace](WORKBENCH.md) |
 | Luồng sử dụng với dữ liệu active | [Luồng sử dụng](USAGE_FLOWS.md) |
-| Cấu trúc API, schema, kiểm thử | [Tổ chức API](API_ORGANIZATION.md) |
+| Cấu trúc API, schema và đồng bộ client | [Tổ chức API](API_ORGANIZATION.md) |
 | Material Symbols, motion, browser controls | [Hệ thống giao diện](DESIGN_SYSTEM.md) |
 | Dependency và thông báo giấy phép | [Dependencies](DEPENDENCIES.md) |
 | Di chuyển cấu hình hiện có | [Migration](MIGRATION.md) |

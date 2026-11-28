@@ -92,7 +92,7 @@ Sau khi backend của profile đã được operator chuẩn bị, chạy `FUZCA
 
 Migration `fuzcake.0007_wallet_topups` là thay đổi local database, không gọi Saleor/provider hay tạo credit. Sao lưu theo quy trình deployment trước khi nâng schema. Nếu cần tắt nạp, dùng công tắc; không chạy reverse migration sau khi đã có biên nhận vì có thể mất thông tin đối chiếu. Việc hạ schema sau dữ liệu phát sinh cần kế hoạch chuyển/giữ dữ liệu riêng.
 
-Kiểm thử thông thường: `manage.py test apps.fuzcake.test_wallet`. Kiểm row lock cần PostgreSQL; SQLite bỏ qua bài đồng thời. Kiểm browser tùy chọn: `RUN_FUZCAKE_WALLET_BROWSER=1 manage.py test apps.fuzcake.test_wallet_browser`; bài này tự dùng database test, Django LiveServer và Vite cổng 5177, tạo tài khoản thử trong database test và dừng process riêng sau kiểm tra. Không trỏ script browser vào deployment đang sử dụng.
+
 
 ## Mua hàng bằng credit fuzcake
 

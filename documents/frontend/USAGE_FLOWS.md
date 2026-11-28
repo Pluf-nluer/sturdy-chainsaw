@@ -82,8 +82,7 @@ Dùng profile customer/seller/admin riêng để kiểm tra scope; admin không 
 ## Kiểm tra toàn luồng
 
 Mở customer/seller/admin bằng các browser profile khác nhau. Cùng profile chia sẻ cookie, kể cả cổng khác nhau.
-Các màn hình giao tiếp API thật trên stack đích. UI/component tests dùng mock để kiểm trạng thái không chứng
-minh native fulfillment, tiền ngân hàng, carrier hoặc giao dịch đồng thời trên PostgreSQL.
+Các màn hình giao tiếp API của deployment đã cấu hình. Chỉ coi thao tác hoàn tất khi backend trả kết quả đã được xác nhận; phân biệt local receipt, native order, credit, tiền ngân hàng và sự kiện carrier theo hợp đồng nguồn.
 
 
 Admin: Administration mở Orders, dùng search/customer/shop và filter trạng thái để tìm request. Manage request xem giá/liên hệ/địa chỉ cùng từng shop; Refresh / reconcile chỉ đọc trạng thái đơn cũ. Reference chưa rõ vẫn được giữ nguyên. Cancellation queue có Review request, quyết định và message theo revision; duyệt không đồng nghĩa đã hủy hoặc hoàn tiền. Xem [ADMIN_ORDERS](../modules/ADMIN_ORDERS.md).

@@ -123,7 +123,6 @@ Dispatch khóa actor → outbound → submissions theo PK rồi tạo ledger/eve
 grading results; nguồn có result demo/manual đã tồn tại không được tạo return dispatch. One-to-one
 outbound binding và actor/clientReference unique ngăn tạo trùng dưới cạnh tranh. Progress khóa actor
 → return row; state/revision/deadline/event commit chung, audit lỗi rollback toàn bộ action.
-SQLite/mock không chứng minh row locking/concurrency trên PostgreSQL.
 
 Dispatch nonce bind đầy đủ payload/proof/date; progress nonce bind actor, expected revision và nội dung
 event. Retry đúng payload còn hạn trả current batch/changed=false, không áp lại status cũ hoặc tạo

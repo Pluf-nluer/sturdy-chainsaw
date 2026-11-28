@@ -4,7 +4,7 @@
 
 `apps.commerce.sandbox_payments` tạo URL thanh toán **chỉ sandbox** và ghi nhận kết quả thử nghiệm IPN vào bảng riêng. Mọi kết quả trả `isDemo=true`, `provider=VNPAY_SANDBOX`. Đây là luồng thử trên một order local đã liên kết, **không thanh toán đơn Saleor/COD thật**, không ghi native transaction, fulfillment, receipt, thu COD hoặc activity. Cờ online_payments của tính năng thật không được tự bật bởi demo.
 
-Hợp đồng dựa trên [VNPAY PAY 2.1.0 chính thức](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html) và [hướng dẫn checksum](https://sandbox.vnpayment.vn/apis/docs/chuyen-doi-thuat-toan/changeTypeHash.html): sorted parameters, form encoding và HMAC-SHA512; URL quay về và server IPN có vai trò riêng. Kiểm thử local không thay thế giao dịch qua sandbox merchant thật.
+Hợp đồng theo [VNPAY PAY 2.1.0](https://sandbox.vnpayment.vn/apis/docs/thanh-toan-pay/pay.html) và [quy tắc checksum](https://sandbox.vnpayment.vn/apis/docs/chuyen-doi-thuat-toan/changeTypeHash.html): sorted parameters, form encoding và HMAC-SHA512. URL quay về và server IPN có vai trò riêng; kết quả sandbox không xác nhận tiền thật đã được chuyển.
 
 ## Thiết lập
 
@@ -101,7 +101,7 @@ Policy tại `backend/config/modules/vnpay_sandbox.toml`; biến policy bắt bu
 
 SANDBOX_ACK_REQUIRED: thiếu chấp nhận demo. SANDBOX_PAYMENT_UNSUPPORTED: quote/currency/state không phù hợp. SANDBOX_PAYMENT_LIMIT: hết quota. INTEGRATION_NOT_CONFIGURED: thiếu key/TmnCode hoặc gateway sai. CONFLICT/NOT_FOUND/FEATURE_DISABLED/AUTH_REQUIRED theo registry chung. Không đổi lỗi thành paid=true hoặc tạo thành công giả.
 
-Chưa có settlement production, bank reconciliation, refund hoặc payment hooks Saleor. Kiểm thử dùng key giả và callback ký local; cần kiểm thử merchant sandbox/HTTPS/IPN thực, PostgreSQL concurrency và Docker trước dùng trong buổi demo kết nối ngoài.
+Module sandbox lưu attempt và xác thực callback, không thực hiện settlement production, bank reconciliation, refund hoặc payment hooks Saleor. Đối chiếu gateway, credential và callback theo cấu hình trước kết nối merchant sandbox; sandbox SUCCEEDED không là bằng chứng chuyển tiền thật.
 
 [COD_COLLECTIONS](COD_COLLECTIONS.md) là sổ admin ghi nhận tiền mặt thực tế riêng. Sandbox SUCCEEDED không tạo bút toán thu tiền mặt hoặc xác minh collection; hai nguồn không được tự hợp nhất thành native paid.
 

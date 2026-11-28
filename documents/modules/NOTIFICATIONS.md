@@ -176,14 +176,6 @@ Trong UI: chuông header → Notification center; chọn category, Unread only v
 Mark unread. Mark all/category dùng snapshot bound của feed. Badge và inbox polling 15 giây khi tab hiển thị,
 refresh khi focus/visibility trở lại và sau mutation; giữ nội dung trong lúc tải. Không full-page reload.
 
-## Kiểm chứng
-
-Các kiểm thử chính ở `apps.notifications`, `apps.auctions.test_marketplace` và `tests/workbench.test.jsx`.
-Bao gồm owner isolation, category counts/filter, cursor, snapshot bulk-read, prefs, atomic rollback,
-checkpoint/replay, subscription thời điểm, seller news, favorite + follow không nhân đôi, lỗi provider,
-auction clock/SCO và không lộ note/slice khác. Build/contract tests không thay thế kiểm chứng worker/beat,
-Saleor/PostgreSQL hoặc bố cục desktop/mobile trên Docker thật.
-
 ## Đề nghị đổi đơn vị vận chuyển
 
 [CARRIER_CHANGES](CARRIER_CHANGES.md) ghi sự kiện cùng transaction với đề nghị/quyết định. Người mua nhận đề nghị mới hoặc việc người bán rút; người bán còn sở hữu shop nhận kết quả người mua trả lời. Không phát cho follower/shop khác hoặc gửi lại cho người vừa thao tác. Nội dung chỉ hướng dẫn mở đơn xem điều kiện, không sao chép lý do hoặc dữ liệu riêng. Tùy chọn ORDERS và worker giao inbox tiếp tục được áp dụng; nonce gửi lại không tạo thông báo thứ hai.
