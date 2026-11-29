@@ -41,7 +41,7 @@ lại phí theo ngày đã dùng. Kho hết hạn vẫn giữ thẻ, không tự
 | Actor | Quyền |
 |---|---|
 | Active owner | Offer, own holdings/history, đồng ý lưu kho, xin/hủy gia hạn, yêu cầu rút và xác nhận nhận lại |
-| Active ADMIN + warehouse.view_storage | Đọc danh sách/chi tiết/audit riêng; không truy cập hồ sơ của chính mình qua staff API |
+| Active ADMIN + warehouse.view_storage | Đọc danh sách/chi tiết/audit riêng; self scope chỉ theo ngoại lệ fuzcake/grant ở mục GradeSubmit |
 | Active ADMIN + warehouse.manage_storage | RECEIVE/REJECT_INTAKE/READY_FOR_RELEASE/HAND_OVER và duyệt/từ chối extension của người khác |
 
 Role/staff/quyền grading hoặc shipment không thay hai permission kho. Migration không tự cấp quyền.
@@ -205,5 +205,9 @@ OPERATION_ACK_REQUIRED, VALIDATION_INVALID và CONFLICT giữ registry chung. Tr
 ## Sử dụng trong builtin setup
 
 Bootstrap đã xác nhận bật toàn bộ dependency grading/manual storage và tạo gói grading mẫu. Người dùng tạo grading submission, hoàn tất nhận/kết quả qua operator thực tế, chọn HOLD rồi request storage từ submission RESULT_CONFIRMED. Storage là safekeeping sau grading, theo dõi điều khoản/intake/custody/release; UI có mô tả và link đến Grading. Không tự tạo physical custody.
+
+## GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](GRADESUBMIT.md) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

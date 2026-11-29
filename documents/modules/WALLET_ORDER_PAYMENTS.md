@@ -90,7 +90,7 @@ Các writer khóa actor/participants theo ID trước order/payment và wallet t
 
 Task apps.core.tasks.settle_fuzcake_wallet_orders chạy trong queue cxtra theo lịch 60 giây. Một lượt quét tối đa batch_size; cursor có mốc cuối của lượt để đơn mới đến liên tục không khiến các khoản cũ bị bỏ qua. Khoản chưa giao hoặc cần xem xét không chặn việc quét các khoản sau. Không có thông báo thành công khi một khoản còn bị chặn.
 
-Có thể gọi một batch bằng management command settle_fuzcake_wallet_orders trong backend đã cấu hình, ví dụ `python manage.py settle_fuzcake_wallet_orders` từ thư mục backend. Command trả số scanned/released/blocked, không in tài khoản, balance hoặc nội dung riêng. Không chạy lệnh này trên deployment để thử một thay đổi source; kiểm bằng database thử riêng theo TESTING.
+Có thể gọi một batch bằng management command settle_fuzcake_wallet_orders trong backend đã cấu hình, ví dụ `python manage.py settle_fuzcake_wallet_orders` từ thư mục backend. Command trả số scanned/released/blocked, không in tài khoản, balance hoặc nội dung riêng. Không chạy lệnh này trên deployment để thử một thay đổi source; dùng database thử riêng.
 
 AUTO_RELEASE_ENABLED=false tắt quét tự động. ENABLED=false chặn checkout wallet mới, nhưng không bỏ khoản giữ hoặc chặn owner/Admin hoàn tất khoản cũ đủ điều kiện; read/replay vẫn dùng được khi profile fuzcake còn bật. FUZCAKE_ENABLED=false tắt dịch vụ credit fuzcake và chặn persona theo quy tắc danh tính; dữ liệu được giữ để đối soát khi bật lại, không đổi thành bank funds hoặc xóa số dư.
 
@@ -131,5 +131,7 @@ placeMyWalletOrder nhận auctionOfferId tùy chọn. Bỏ qua dùng giỏ thư�
 Trong durable intent, phần bảo đảm đấu giá chuyển sang khoản giữ của đơn. Nếu chưa rõ kết quả native, phần dư hạn mức tiếp tục được bảo toàn. Khi từ chối đã biết, khôi phục đúng bảo đảm cũ. Khi đã chứng minh order và seller slice, giải tỏa phần dư, giữ tổng tiền đơn. Kết quả không được suy từ timeout hoặc paid flag chung.
 
 Projection payment có platformFee và sellerAmount mô tả số tiền đã thỏa thuận, đều là Money có currency. platformFeeCollected chỉ true khi ledger đã ghi thu phí tại quyết toán. Đơn thường có platformFee=0. Hoàn toàn bộ đơn đấu giá đã hủy không thu phí chưa quyết toán. Tranh chấp từ offer còn chặn giải ngân sau khi order được tìm lại. Xem [đấu giá và SCO](MARKETPLACE_AUCTIONS.md) về policy, bằng chứng, consent và đối chiếu native stock.
+
+[WALLET_STATEMENT](WALLET_STATEMENT.md) cung cấp lịch sử credit và các khoản giữ theo ví, gồm liên kết order/auction/offer/SCO và đối soát local chỉ đọc; quyền xem sổ tiền không cấp quyền quản lý shop hoặc thực hiện quyết định thanh toán.
 
 [Navigation](../../NAVIGATION.md)

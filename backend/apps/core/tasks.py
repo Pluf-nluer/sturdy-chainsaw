@@ -76,3 +76,10 @@ def maintain_product_media():
     from apps.stores.closure import process
     from apps.catalog.product_assets import prune
     return dict(closures=process(), files=prune())
+
+
+@shared_task
+def prune_gradesubmit_events():
+    """Redact one bounded GradeSubmit detail batch without changing any source workflow."""
+    from apps.grading.journey import prune_events
+    return prune_events()

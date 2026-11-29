@@ -9,8 +9,11 @@ tự động hoặc xác minh chứng chỉ. Không thay thế kết quả gradi
 ## Phạm vi và nguồn
 
 Một outbound GradingBatch được gắn tối đa một return parcel cho **toàn bộ manifest**. Nguồn phải
-DELIVERED, mọi member active, mọi submission AT_GRADER, chưa có GradingResult bất kỳ mode, tổng
-card references khớp cardCount và không chứa hồ sơ của admin đang thao tác. Source count/submission
+DELIVERED, mọi member active, tổng card references khớp cardCount. Nhánh nhận kết quả sau hồi hương cần mọi submission
+AT_GRADER và chưa có GradingResult bất kỳ mode. Nhánh gửi về sau khi nhập kết quả cần mọi member có
+latest MANUAL result đã owner CONFIRM, không sai lệch và có GradeSubmitJourney; lựa chọn RETURN_DOMESTIC,
+HOLD hoặc LIST_FOR_SALE có thể khác nhau. Không nhận manifest trộn hồ sơ thiếu xác nhận/DEMO. Self scope
+chỉ có ngoại lệ fuzcake được cấp quyền theo [GradeSubmit](GRADESUBMIT.md). Source count/submission
 caps lấy grading_batches policy. Không chia lẻ, gộp nhiều outbound batch hoặc nhập manifest từ client.
 
 Server đóng băng member/submission/owner IDs và physical card references; không copy tên thẻ,
@@ -39,7 +42,7 @@ Những nguồn cũ chưa có ledger tiếp tục workflow grading result trư�
 
 Write và admin read cần session active, role ADMIN và grading.manage_grading_return_batches,
 độc lập manage_grading_batches/record_grading_results. Admin không xử lý lô chứa submission của chính
-mình. Không tự cấp quyền cho staff có sẵn. Dispatch/progress mới cần manual_operations.enabled và
+mình ngoài ngoại lệ fuzcake/Persona/grant ở GradeSubmit. Không tự cấp quyền cho staff có sẵn. Dispatch/progress mới cần manual_operations.enabled và
 grading_return_batches.enabled; retained history/read và replay đã hoàn tất vẫn được đọc khi intake tắt.
 
 Owner chỉ đọc các parcel có hồ sơ của mình. Detail members chỉ chứa submission_id/card_references
@@ -173,5 +176,9 @@ CONFLICT và lỗi parse/type GraphQL giữ envelope hiện có. Lỗi mạng c�
 ## Báo chậm/thất lạc theo parcel
 
 Owner dùng [GRADING_SHIPMENT_CASES](GRADING_SHIPMENT_CASES.md) với RETURN_TO_PLATFORM để chia sẻ minimum context của own submission/parcel cho support. Case không đổi parcel status hoặc copy shared manifest/evidence; owner đồng ý case retention riêng có thể dài hơn private parcel deadline.
+
+## Kết quả trước hồi hương và timeline
+
+Nhánh dispatch sau kết quả đã xác nhận vẫn chuyển toàn manifest, không đổi owner choice. dispatchedAt không trước report.receivedAt và decision.createdAt của bất kỳ member. Quan sát GradeSubmit 16B–19 chỉ áp dụng các owner chọn RETURN_DOMESTIC; HOLD/LIST giữ timeline riêng. Ngược lại, nếu kiện đã được tạo trước report thì report mới vẫn phải chờ RECEIVED như hợp đồng nguồn. Không tự tạo chuyến vận chuyển từ một lựa chọn owner. [GRADESUBMIT](GRADESUBMIT.md) quy định scope, ngày giờ, preview và quyền self-processing có giới hạn.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

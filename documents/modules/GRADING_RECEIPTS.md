@@ -23,7 +23,7 @@ POLICY_GRADING_RECEIPTS_ENABLED=true
 
 Sau khi sửa env, chạy up để service nhận cấu hình. Chỉ bật khi nhân viên có thể thực hiện tiếp nhận thực và hướng dẫn người gửi xem/xác nhận qua API; không seed biên bản hoặc ảnh thật giả lập.
 
-Nhân viên kho cần account đang hoạt động, role ADMIN và permission **`grading.receive_grading_cards`**. Quyền reviewer hồ sơ hoặc quản lý gói không thay thế quyền này. Nhân viên không được tự ghi nhận hồ sơ của chính mình. Operator cấp qua group hoặc Django shell, không qua public API:
+Nhân viên kho cần account đang hoạt động, role ADMIN và permission **`grading.receive_grading_cards`**. Quyền reviewer hồ sơ hoặc quản lý gói không thay thế quyền này. Ngoài ngoại lệ Persona/grant ở mục GradeSubmit, nhân viên không được tự ghi nhận hồ sơ của chính mình. Operator cấp qua group hoặc Django shell, không qua public API:
 
 ```powershell
 docker compose --project-directory backend --env-file .env -f backend/compose.yaml exec api python manage.py shell
@@ -240,7 +240,7 @@ Sau mất response, retry cùng UUID/payload hoặc đọc lại bản mới nh�
 
 | Code | Xử lý |
 |---|---|
-| AUTH_REQUIRED / AUTH_FORBIDDEN | Đăng nhập đúng owner/nhân viên có quyền kho; cấm self-receipt |
+| AUTH_REQUIRED / AUTH_FORBIDDEN | Đăng nhập đúng owner/nhân viên có quyền kho; cấm self-receipt ngoài phạm vi fuzcake được cấp quyền |
 | FEATURE_DISABLED | Bật cổng receipts/submissions theo cấu hình vận hành |
 | NOT_FOUND | Hồ sơ/ảnh ngoài quyền hoặc không tồn tại; không dò ID của người khác |
 | VALIDATION_INVALID | Sửa ngày, role/reference ảnh, mapping thẻ, resolution hoặc input theo bảng |
@@ -252,5 +252,9 @@ Sau mất response, retry cùng UUID/payload hoặc đọc lại bản mới nh�
 | INTERNAL_ERROR | Đối chiếu kết quả bằng UUID/history trước retry; không trả thành công giả |
 
 Mutation trả ok/changed/receipt hoặc image/errors; query dùng top-level errors với extensions.code. HTTP 200 không đủ kết luận thành công. Lỗi mạng có thể xảy ra sau commit và không thể bảo đảm trả JSON tới client. Xem [ERRORS](../ERRORS.md).
+
+## GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](GRADESUBMIT.md) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

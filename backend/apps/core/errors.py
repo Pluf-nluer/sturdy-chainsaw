@@ -139,6 +139,10 @@ class ErrorCode(str, Enum):
     GRADING_PACKAGE_CHANGED = 'GRADING_PACKAGE_CHANGED'
     GRADING_PACKAGE_INELIGIBLE = 'GRADING_PACKAGE_INELIGIBLE'
     GRADING_SUBMISSION_LIMIT = 'GRADING_SUBMISSION_LIMIT'
+    GRADING_JOURNEY_STATE = 'GRADING_JOURNEY_STATE'
+    GRADING_JOURNEY_SOURCE = 'GRADING_JOURNEY_SOURCE'
+    GRADING_JOURNEY_LIMIT = 'GRADING_JOURNEY_LIMIT'
+    GRADING_JOURNEY_REVIEW_REQUIRED = 'GRADING_JOURNEY_REVIEW_REQUIRED'
     GRADING_SUBMISSION_STATE = 'GRADING_SUBMISSION_STATE'
     GRADING_CURRENCY_MISMATCH = 'GRADING_CURRENCY_MISMATCH'
     BUYING_REQUEST_LIMIT = 'BUYING_REQUEST_LIMIT'
@@ -176,6 +180,10 @@ class WarningCode(str, Enum):
 
 
 MESSAGES = {
+    ErrorCode.GRADING_JOURNEY_STATE: 'The milestone is not available from the current card progress.',
+    ErrorCode.GRADING_JOURNEY_SOURCE: 'The recorded source does not prove this grading milestone.',
+    ErrorCode.GRADING_JOURNEY_LIMIT: 'This grading journey has reached its operational limit.',
+    ErrorCode.GRADING_JOURNEY_REVIEW_REQUIRED: 'Resolve the outstanding inspection or support case before completing this journey.',
     ErrorCode.DIRECT_CONTACT_UNAVAILABLE: "This contact is currently unavailable for new messages.",
     ErrorCode.DIRECT_LIMIT: "Your message storage or conversation limit has been reached. Remove unused uploads or contact support.",
     ErrorCode.DIRECT_MEDIA_UNAVAILABLE: "This attachment is unavailable, expired or not ready to send.",

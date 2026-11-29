@@ -8,7 +8,7 @@ Luồng cũ vẫn trả OPERATOR_DEMO/isDemo=true. Dữ liệu demo không tự 
 
 ## Quyền và điều kiện
 
-Bật POLICY_GRADING_RESULTS_ENABLED qua env; ghi chính thức cần thêm POLICY_GRADING_RESULTS_MANUAL_ENABLED=true và migration grading 0008. Luồng chính thức không phụ thuộc local/DEBUG, có thể vận hành trong production khi các cổng và quyền cho phép. Admin phải active, role ADMIN và có permission riêng `grading.record_grading_results`; ghi chính thức cần thêm `grading.record_manual_grading_results`. Quyền guide, receipt, batch hoặc review submission không thay thế các quyền này; migration không tự cấp quyền cho tài khoản đang có. Không tự cấp quyền hoặc cho admin ghi/xem staff result của hồ sơ chính mình. Customer active chỉ đọc/quyết định trên submission của mình, không truyền owner ID.
+Bật POLICY_GRADING_RESULTS_ENABLED qua env; ghi chính thức cần thêm POLICY_GRADING_RESULTS_MANUAL_ENABLED=true và migration grading 0008. Luồng chính thức không phụ thuộc local/DEBUG, có thể vận hành trong production khi các cổng và quyền cho phép. Admin phải active, role ADMIN và có permission riêng `grading.record_grading_results`; ghi chính thức cần thêm `grading.record_manual_grading_results`. Quyền guide, receipt, batch hoặc review submission không thay thế các quyền này; migration không tự cấp quyền cho tài khoản đang có. Không tự cấp quyền; ghi/xem staff result của hồ sơ chính mình chỉ có ngoại lệ fuzcake có grant tường minh ở mục GradeSubmit. Customer active chỉ đọc/quyết định trên submission của mình, không truyền owner ID.
 
 Cổng results độc lập với guide/submissions/receipts/batches/cases; dữ liệu lịch sử vẫn đọc được khi các cổng kia tắt. Muốn tạo dữ liệu đầu vào, dùng luồng đăng ký → physical receipt → owner confirm → outbound batch hiện có. Result chỉ được ghi cho active BatchMember có batch DELIVERED và submission AT_GRADER/RESULT_REVIEW/RESULT_DISPUTED. Batch DELIVERED vẫn chỉ là parcel đến grader; **không tự tạo result**. Admin chủ động ghi nhận thông tin trả về ở bước này.
 
@@ -184,5 +184,9 @@ Owner có thể dùng [CONTEXT_REPORTS](CONTEXT_REPORTS.md) để chia sẻ đú
 ## Ràng buộc khi có international return ledger
 
 [GRADING_RETURN_BATCHES](GRADING_RETURN_BATCHES.md) là luồng parcel độc lập. Khi outbound đã gắn actual return parcel, report mới phải MANUAL, parcel đã RECEIVED và receivedAt không trước parcel receipt; DEMO bị chặn. Receipt không tự tạo report hoặc xác nhận đủ thẻ, và nguồn cũ không có ledger vẫn giữ luồng nhập kết quả cũ.
+
+## GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](GRADESUBMIT.md) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

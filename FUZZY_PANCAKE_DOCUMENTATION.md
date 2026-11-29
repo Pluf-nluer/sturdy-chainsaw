@@ -2,7 +2,7 @@
 
 # fuzzy-pancake platform documentation
 
-This reference contains 132 platform documents, including all module contracts. Each chapter identifies its source path. All frontend guides are included from documents/frontend/. Examples are reference material, not instructions to execute operations.
+This reference contains 134 platform documents, including all module contracts. Each chapter identifies its source path. All frontend guides are included from documents/frontend/. Examples are reference material, not instructions to execute operations.
 
 ## Contents
 
@@ -84,60 +84,62 @@ This reference contains 132 platform documents, including all module contracts. 
 - [documents/modules/FUZCAKE_CATALOG_IMPORT.md](#document-076)
 - [documents/modules/FUZCAKE_DELIVERY.md](#document-077)
 - [documents/modules/FUZCAKE_WALLET.md](#document-078)
-- [documents/modules/GRADING_BATCHES.md](#document-079)
-- [documents/modules/GRADING_CASES.md](#document-080)
-- [documents/modules/GRADING_LISTINGS.md](#document-081)
-- [documents/modules/GRADING_PROGRESS.md](#document-082)
-- [documents/modules/GRADING_RECEIPTS.md](#document-083)
-- [documents/modules/GRADING_RESULTS.md](#document-084)
-- [documents/modules/GRADING_RETURNS.md](#document-085)
-- [documents/modules/GRADING_RETURN_BATCHES.md](#document-086)
-- [documents/modules/GRADING_SERVICE_GUIDE.md](#document-087)
-- [documents/modules/GRADING_SHIPMENT_CASES.md](#document-088)
-- [documents/modules/GRADING_SUBMISSIONS.md](#document-089)
-- [documents/modules/HELD_TRANSFERS.md](#document-090)
-- [documents/modules/IDENTITY_EVIDENCE.md](#document-091)
-- [documents/modules/IDENTITY_REVIEW.md](#document-092)
-- [documents/modules/LEGAL_POLICIES.md](#document-093)
-- [documents/modules/MANUAL_OPERATIONS.md](#document-094)
-- [documents/modules/MARKETPLACE_AUCTIONS.md](#document-095)
-- [documents/modules/NOTIFICATIONS.md](#document-096)
-- [documents/modules/ORDER_CANCELLATIONS.md](#document-097)
-- [documents/modules/ORDER_DELIVERY.md](#document-098)
-- [documents/modules/ORDER_GOVERNANCE.md](#document-099)
-- [documents/modules/ORDER_PLACEMENT.md](#document-100)
-- [documents/modules/ORDER_REPORTING.md](#document-101)
-- [documents/modules/PAYMENT_OVERVIEW.md](#document-102)
-- [documents/modules/PHONE_VERIFICATION_DEMO.md](#document-103)
-- [documents/modules/PLATFORM_ACCOUNT_IDENTITY.md](#document-104)
-- [documents/modules/PRODUCT_COMMENTS.md](#document-105)
-- [documents/modules/PRODUCT_HIGHLIGHTS.md](#document-106)
-- [documents/modules/PRODUCT_MANAGEMENT.md](#document-107)
-- [documents/modules/PRODUCT_MEDIA.md](#document-108)
-- [documents/modules/PRODUCT_REVIEWS.md](#document-109)
-- [documents/modules/PUBLIC_COMMUNITY_AND_REVIEWS.md](#document-110)
-- [documents/modules/SELLER_APPLICATION_HISTORY.md](#document-111)
-- [documents/modules/SELLER_DELIVERY.md](#document-112)
-- [documents/modules/SELLER_ONBOARDING.md](#document-113)
-- [documents/modules/SELLER_ORDERS.md](#document-114)
-- [documents/modules/SELLER_REVIEWS.md](#document-115)
-- [documents/modules/SHOPPING_CART.md](#document-116)
-- [documents/modules/STORES.md](#document-117)
-- [documents/modules/STORE_LOGOS.md](#document-118)
-- [documents/modules/STORE_STATUS.md](#document-119)
-- [documents/modules/VIOLATION_REPORTS.md](#document-120)
-- [documents/modules/VNPAY_SANDBOX.md](#document-121)
-- [documents/modules/WALLET_ORDER_PAYMENTS.md](#document-122)
-- [documents/modules/WAREHOUSE.md](#document-123)
-- [documents/references/SOURCE_REQUIREMENTS.md](#document-124)
-- [frontend-fuzcake-v1/BRAND_LIBRARY.md](#document-125)
-- [fuzcake-data/ACCOUNT_TYPES.md](#document-126)
-- [fuzcake-data/ATTRIBUTION.md](#document-127)
-- [fuzcake-data/BRANDS.md](#document-128)
-- [fuzcake-data/DESCRIPTION.md](#document-129)
-- [fuzcake-data/DESIGN_GUIDE.md](#document-130)
-- [fuzcake-data/NAMECARDS.md](#document-131)
-- [fuzcake-data/PROVENANCE.md](#document-132)
+- [documents/modules/GRADESUBMIT.md](#document-079)
+- [documents/modules/GRADING_BATCHES.md](#document-080)
+- [documents/modules/GRADING_CASES.md](#document-081)
+- [documents/modules/GRADING_LISTINGS.md](#document-082)
+- [documents/modules/GRADING_PROGRESS.md](#document-083)
+- [documents/modules/GRADING_RECEIPTS.md](#document-084)
+- [documents/modules/GRADING_RESULTS.md](#document-085)
+- [documents/modules/GRADING_RETURNS.md](#document-086)
+- [documents/modules/GRADING_RETURN_BATCHES.md](#document-087)
+- [documents/modules/GRADING_SERVICE_GUIDE.md](#document-088)
+- [documents/modules/GRADING_SHIPMENT_CASES.md](#document-089)
+- [documents/modules/GRADING_SUBMISSIONS.md](#document-090)
+- [documents/modules/HELD_TRANSFERS.md](#document-091)
+- [documents/modules/IDENTITY_EVIDENCE.md](#document-092)
+- [documents/modules/IDENTITY_REVIEW.md](#document-093)
+- [documents/modules/LEGAL_POLICIES.md](#document-094)
+- [documents/modules/MANUAL_OPERATIONS.md](#document-095)
+- [documents/modules/MARKETPLACE_AUCTIONS.md](#document-096)
+- [documents/modules/NOTIFICATIONS.md](#document-097)
+- [documents/modules/ORDER_CANCELLATIONS.md](#document-098)
+- [documents/modules/ORDER_DELIVERY.md](#document-099)
+- [documents/modules/ORDER_GOVERNANCE.md](#document-100)
+- [documents/modules/ORDER_PLACEMENT.md](#document-101)
+- [documents/modules/ORDER_REPORTING.md](#document-102)
+- [documents/modules/PAYMENT_OVERVIEW.md](#document-103)
+- [documents/modules/PHONE_VERIFICATION_DEMO.md](#document-104)
+- [documents/modules/PLATFORM_ACCOUNT_IDENTITY.md](#document-105)
+- [documents/modules/PRODUCT_COMMENTS.md](#document-106)
+- [documents/modules/PRODUCT_HIGHLIGHTS.md](#document-107)
+- [documents/modules/PRODUCT_MANAGEMENT.md](#document-108)
+- [documents/modules/PRODUCT_MEDIA.md](#document-109)
+- [documents/modules/PRODUCT_REVIEWS.md](#document-110)
+- [documents/modules/PUBLIC_COMMUNITY_AND_REVIEWS.md](#document-111)
+- [documents/modules/SELLER_APPLICATION_HISTORY.md](#document-112)
+- [documents/modules/SELLER_DELIVERY.md](#document-113)
+- [documents/modules/SELLER_ONBOARDING.md](#document-114)
+- [documents/modules/SELLER_ORDERS.md](#document-115)
+- [documents/modules/SELLER_REVIEWS.md](#document-116)
+- [documents/modules/SHOPPING_CART.md](#document-117)
+- [documents/modules/STORES.md](#document-118)
+- [documents/modules/STORE_LOGOS.md](#document-119)
+- [documents/modules/STORE_STATUS.md](#document-120)
+- [documents/modules/VIOLATION_REPORTS.md](#document-121)
+- [documents/modules/VNPAY_SANDBOX.md](#document-122)
+- [documents/modules/WALLET_ORDER_PAYMENTS.md](#document-123)
+- [documents/modules/WALLET_STATEMENT.md](#document-124)
+- [documents/modules/WAREHOUSE.md](#document-125)
+- [documents/references/SOURCE_REQUIREMENTS.md](#document-126)
+- [frontend-fuzcake-v1/BRAND_LIBRARY.md](#document-127)
+- [fuzcake-data/ACCOUNT_TYPES.md](#document-128)
+- [fuzcake-data/ATTRIBUTION.md](#document-129)
+- [fuzcake-data/BRANDS.md](#document-130)
+- [fuzcake-data/DESCRIPTION.md](#document-131)
+- [fuzcake-data/DESIGN_GUIDE.md](#document-132)
+- [fuzcake-data/NAMECARDS.md](#document-133)
+- [fuzcake-data/PROVENANCE.md](#document-134)
 
 
 ## document-001
@@ -233,7 +235,7 @@ Xem [FUZCAKE](#document-022) trước khi tạo dữ liệu: catalog có importe
 
 Customer duyệt sản phẩm, favorite/follow, giỏ/checkout, yêu cầu mua, đấu giá, đơn hàng và thông báo riêng. Seller quản lý shop, sản phẩm, phương án giao hàng, auction và phần đơn hàng của mình. Admin nền tảng thực hiện workflow được cấp quyền. Staff Saleor quản trị native Saleor trên Dashboard và có credential riêng. Không dùng tài khoản fuzzy-pancake để đăng nhập Saleor hoặc ngược lại.
 
-Dữ liệu mẫu là tài khoản/listing thông thường; thao tác chịu chính sách và API thật. Phiên đấu giá credit dùng khoản giữ và order native theo [MARKETPLACE_AUCTIONS](#document-095). Phiên showcase/simulator giữ nguồn mô phỏng riêng; credit fuzcake không là tiền ngân hàng. Phí carrier do recipient/seller thanh toán trực tiếp ngoài tổng checkout theo điều kiện shop. Grading/storage không tự xác nhận kết quả hoặc custody. Hợp đồng chi tiết có trong [MODULE_REFERENCE](#document-030) và [WORKBENCH](#document-048).
+Dữ liệu mẫu là tài khoản/listing thông thường; thao tác chịu chính sách và API thật. Phiên đấu giá credit dùng khoản giữ và order native theo [MARKETPLACE_AUCTIONS](#document-096). Phiên showcase/simulator giữ nguồn mô phỏng riêng; credit fuzcake không là tiền ngân hàng. Phí carrier do recipient/seller thanh toán trực tiếp ngoài tổng checkout theo điều kiện shop. Grading/storage không tự xác nhận kết quả hoặc custody. Hợp đồng chi tiết có trong [MODULE_REFERENCE](#document-030) và [WORKBENCH](#document-048).
 
 #### Nâng cấp và xử lý lỗi
 
@@ -297,7 +299,7 @@ Xem [NOTICE](#document-006) để biết ranh giới attribution.
 
 #### Bộ dữ liệu Fuzcake Universe
 
-[Fuzcake Universe](#document-129) có giấy phép riêng CC BY 4.0 (`fuzcake-data/LICENSE`) cho dữ liệu, tên/mô tả hư cấu và tài liệu nhận diện gốc do rango-udi có quyền cấp phép. Có thể dùng lại, sửa và phân phối, kể cả thương mại, khi giữ ghi công, liên kết giấy phép và nêu thay đổi. Xem [ATTRIBUTION](#document-127) và [PROVENANCE](#document-132).
+[Fuzcake Universe](#document-131) có giấy phép riêng CC BY 4.0 (`fuzcake-data/LICENSE`) cho dữ liệu, tên/mô tả hư cấu và tài liệu nhận diện gốc do rango-udi có quyền cấp phép. Có thể dùng lại, sửa và phân phối, kể cả thương mại, khi giữ ghi công, liên kết giấy phép và nêu thay đổi. Xem [ATTRIBUTION](#document-129) và [PROVENANCE](#document-134).
 
 Giấy phép dữ liệu không đổi AGPL của mã nguồn. Thẻ bài/ảnh minh họa, icon, font và nội dung bên thứ ba vẫn có quyền/giấy phép riêng; không chuyển quyền sở hữu chỉ vì được đặt trong profile fuzcake. Brief logo/namecard không đồng nghĩa đã có artwork hoặc font binary được phép phân phối.
 
@@ -342,13 +344,13 @@ Source: `NAVIGATION.md`
 
 [PROJECT_OVERVIEW](#document-007) giải thích phạm vi; [ARCHITECTURE](#document-013) mô tả ranh giới hệ thống. [BUILTIN_FRONTEND](#document-015) giới thiệu giao diện đi kèm; [WORKBENCH](#document-048) mô tả màn hình/thao tác. [API_GUIDE](#document-012), [MODULE_REFERENCE](#document-030) và các reference GraphQL/HTTP chứa hợp đồng kỹ thuật. [SALEOR_INTEGRATION](#document-034) mô tả tích hợp native.
 
-[FUZCAKE](#document-022) mô tả setup mới, frontend có phiên bản và giới hạn dữ liệu hiện có. [Xác minh email và khôi phục tài khoản](#document-050) hướng dẫn mã email, đổi/reset mật khẩu và cấu hình SMTP. [Chính sách và đăng ký](#document-093) hướng dẫn đọc, công bố và lưu đúng văn bản được chấp nhận. [Ví fuzcake](#document-078) mô tả số dư, nạp credit giả lập, biên nhận và phục hồi yêu cầu.
+[FUZCAKE](#document-022) mô tả setup mới, frontend có phiên bản và giới hạn dữ liệu hiện có. [Xác minh email và khôi phục tài khoản](#document-050) hướng dẫn mã email, đổi/reset mật khẩu và cấu hình SMTP. [Chính sách và đăng ký](#document-094) hướng dẫn đọc, công bố và lưu đúng văn bản được chấp nhận. [Ví fuzcake](#document-078) mô tả số dư, nạp credit giả lập, biên nhận và phục hồi yêu cầu.
 
 DOCUMENTATION_INDEX (`DOCUMENTATION_INDEX.md`) liệt kê các hướng dẫn sản phẩm và hợp đồng module. FUZZY_PANCAKE_DOCUMENTATION (`FUZZY_PANCAKE_DOCUMENTATION.md`) là bản gộp để tra cứu; khi thay đổi hành vi, cập nhật chương nguồn tương ứng.
 
 #### Khám phá và danh tính tài khoản
 
-[Bộ sưu tập công khai mới](#document-044) mô tả sản phẩm, tìm kiếm, gian hàng và lịch sử tìm trên thiết bị. [Fuzcake account](#document-104) giải thích danh tính email và ranh giới với quyền/đăng nhập dùng chung.
+[Bộ sưu tập công khai mới](#document-044) mô tả sản phẩm, tìm kiếm, gian hàng và lịch sử tìm trên thiết bị. [Fuzcake account](#document-105) giải thích danh tính email và ranh giới với quyền/đăng nhập dùng chung.
 
 [Giỏ hàng theo tài khoản](#document-046) hướng dẫn chọn biến thể, thêm/sửa/xóa, tổng tiền ước tính và kiểm tra sau khi mất phản hồi.
 
@@ -364,7 +366,7 @@ Tên chuẩn là **fuzcake setup**; lệnh chính là `fuzcake-setup`, `builtin-
 
 #### Dữ liệu tái sử dụng
 
-- [Fuzcake Universe](#document-129): dữ liệu, thương hiệu, giấy phép và ghi công.
+- [Fuzcake Universe](#document-131): dữ liệu, thương hiệu, giấy phép và ghi công.
 
 #### Điều phối fuzcake Delivery
 
@@ -372,11 +374,11 @@ Tên chuẩn là **fuzcake setup**; lệnh chính là `fuzcake-setup`, `builtin-
 
 #### Đánh giá sản phẩm sau mua
 
-[Đánh giá sản phẩm sau mua](#document-109) giải thích quyền đánh giá theo đơn, phản hồi seller, quản trị, báo cáo và thống kê.
+[Đánh giá sản phẩm sau mua](#document-110) giải thích quyền đánh giá theo đơn, phản hồi seller, quản trị, báo cáo và thống kê.
 
 #### Mua hàng bằng credit fuzcake
 
-[Mua hàng bằng credit fuzcake](#document-122) hướng dẫn giữ credit theo đơn, đối soát, nhận hàng, hoàn và giải ngân.
+[Mua hàng bằng credit fuzcake](#document-123) hướng dẫn giữ credit theo đơn, đối soát, nhận hàng, hoàn và giải ngân.
 
 
 #### Nhắn tin riêng
@@ -385,7 +387,15 @@ Tên chuẩn là **fuzcake setup**; lệnh chính là `fuzcake-setup`, `builtin-
 
 #### Media sản phẩm
 
-[Upload, tham chiếu tệp và đóng gian hàng vĩnh viễn](#document-108).
+[Upload, tham chiếu tệp và đóng gian hàng vĩnh viễn](#document-109).
+
+#### Sổ ví credit
+
+[WALLET_STATEMENT](#document-124) — giao dịch, khoản giữ, liên kết đơn/đấu giá/SCO và đối soát local.
+
+#### Hành trình GradeSubmit
+
+[GRADESUBMIT](#document-079) mô tả catalog 22 mốc, scope/preview, lịch sử chỉnh sửa, nhánh kết thúc và thao tác Admin trong profile fuzcake.
 
 
 
@@ -406,7 +416,7 @@ Không giả định chủ dự án sở hữu quyền đối với nội dung c
 
 #### Fuzcake Universe
 
-Copyright (c) 2026 rango-udi — https://github.com/rango-udi . Nội dung gốc trong [fuzcake-data](#document-129) có giấy phép CC BY 4.0 (`fuzcake-data/LICENSE`), tách khỏi giấy phép mã nguồn. Giữ [credit](#document-127) và ghi thay đổi khi tái sử dụng. Phạm vi gồm dữ liệu hư cấu và mô tả nhận diện do chủ dự án có quyền cấp phép; ảnh thẻ, official icon, font hoặc nội dung bên thứ ba không được tái cấp phép bởi notice này. Xem [nguồn và ranh giới quyền](#document-132).
+Copyright (c) 2026 rango-udi — https://github.com/rango-udi . Nội dung gốc trong [fuzcake-data](#document-131) có giấy phép CC BY 4.0 (`fuzcake-data/LICENSE`), tách khỏi giấy phép mã nguồn. Giữ [credit](#document-129) và ghi thay đổi khi tái sử dụng. Phạm vi gồm dữ liệu hư cấu và mô tả nhận diện do chủ dự án có quyền cấp phép; ảnh thẻ, official icon, font hoặc nội dung bên thứ ba không được tái cấp phép bởi notice này. Xem [nguồn và ranh giới quyền](#document-134).
 
 #### Saleor Core
 
@@ -463,7 +473,7 @@ Mã UI riêng giữ copyright (`frontend-builtin/COPYRIGHT`) và AGPL-3.0-only (
 
 `frontend-fuzcake-v1` dùng 10 typeface lưu nguyên byte từ Google Fonts tại revision được ghi trong manifest (`fuzcake-data/assets/fonts/manifest.json`). Mỗi font giữ OFL-1.1 và thông báo bản quyền riêng trong thư mục tương ứng. Subset Material Symbols giữ nguyên byte và Apache-2.0; Lucide giữ ISC, với notice tự đầy đủ trong fuzcake-data/assets/icons và bản sao được phân phối trong frontend.
 
-Các [namecard PNG](#document-131) là bố cục gốc của rango-udi theo giấy phép dữ liệu CC BY 4.0; quyền đối với hình học icon và phần mềm font bên thứ ba vẫn giữ nguyên. Code giao diện/renderer dùng AGPL-3.0-only. Việc gói asset không chuyển quyền sở hữu upstream hoặc chứng nhận kết nối với ngân hàng/carrier.
+Các [namecard PNG](#document-133) là bố cục gốc của rango-udi theo giấy phép dữ liệu CC BY 4.0; quyền đối với hình học icon và phần mềm font bên thứ ba vẫn giữ nguyên. Code giao diện/renderer dùng AGPL-3.0-only. Việc gói asset không chuyển quyền sở hữu upstream hoặc chứng nhận kết nối với ngân hàng/carrier.
 
 #### FFmpeg và xử lý video tin nhắn
 
@@ -487,7 +497,7 @@ Tài liệu này giới thiệu mục đích và cách tiếp cận của dự �
 
 Customer, seller và admin có inbox riêng, danh mục thông báo, filter/sort và read state. Có follow shop,
 product/auction; seller đăng tin công khai. Các nguồn đơn hàng, đấu giá/SCO và favorite phát thông báo qua
-outbox/worker, độc lập với telemetry. [API và vận hành](#document-096).
+outbox/worker, độc lập với telemetry. [API và vận hành](#document-097).
 
 #### Dành cho ai?
 
@@ -662,11 +672,11 @@ Công cụ từ chối liên kết đến file không có trong gói, kể cả 
 
 Setup fuzcake chạy `seed_fuzcake_policies --yes` sau `seed_fuzcake_accounts`, trước catalog/UI; lỗi công bố làm dừng các bước sau. Chạy lại giữ bộ đang hiệu lực, không tạo consent cho tài khoản. Bootstrap không công bố chính sách hư cấu. Deployment thông thường dùng `python manage.py publish_policies --source PATH --scope DEPLOYMENT --actor USERNAME --expected-revision N --yes` sau khi rà nội dung và migration; actor phải có role ADMIN và permission `legal.publish_policies`.
 
-`GET /api/legal/policies/`, `/api/legal/policies/<slug>/` và `/api/legal/policies/<slug>/versions/<version>/` là các route công khai; `/api/legal/acceptance/` chỉ trả biên nhận của session. Chúng không có cổng riêng. Frontend mới có `/policies`, `/register`, `/sign-in` và trang đọc điều khoản đã chấp nhận; chưa chuyển launcher marketplace. [Hợp đồng và cách nâng cấp](#document-093) giải thích định dạng JSON, revision, quyền, lưu phiên bản và argument mới bắt buộc của đăng ký.
+`GET /api/legal/policies/`, `/api/legal/policies/<slug>/` và `/api/legal/policies/<slug>/versions/<version>/` là các route công khai; `/api/legal/acceptance/` chỉ trả biên nhận của session. Chúng không có cổng riêng. Frontend mới có `/policies`, `/register`, `/sign-in` và trang đọc điều khoản đã chấp nhận; chưa chuyển launcher marketplace. [Hợp đồng và cách nâng cấp](#document-094) giải thích định dạng JSON, revision, quyền, lưu phiên bản và argument mới bắt buộc của đăng ký.
 
 #### Mua hàng bằng credit fuzcake
 
-Trong backend đã cấu hình, python manage.py settle_fuzcake_wallet_orders xử lý một batch credit đủ điều kiện, trả số scanned/released/blocked; không có option đổi ví/amount hoặc bỏ qua điều kiện. Lịch Celery dùng cùng service. Chỉ dùng database thử riêng để kiểm lệnh; xem [WALLET_ORDER_PAYMENTS](#document-122).
+Trong backend đã cấu hình, python manage.py settle_fuzcake_wallet_orders xử lý một batch credit đủ điều kiện, trả số scanned/released/blocked; không có option đổi ví/amount hoặc bỏ qua điều kiện. Lịch Celery dùng cùng service. Chỉ dùng database thử riêng để kiểm lệnh; xem [WALLET_ORDER_PAYMENTS](#document-123).
 
 
 #### Dọn file media tin nhắn
@@ -675,12 +685,16 @@ Trong backend đã cấu hình, management command `python manage.py prune_direc
 
 #### Dọn và xác minh media sản phẩm
 
-Trong backend đã cấu hình, python manage.py maintain_product_media tiếp tục intent đóng gian hàng và dọn asset không còn tham chiếu. Task chạy mỗi 300 giây. Sau khôi phục, python manage.py verify_product_media kiểm kích thước và SHA-256 theo metadata mà không dọn tệp. Cấu hình Saleor API/worker cùng module storage theo [PRODUCT_MEDIA](#document-108).
+Trong backend đã cấu hình, python manage.py maintain_product_media tiếp tục intent đóng gian hàng và dọn asset không còn tham chiếu. Task chạy mỗi 300 giây. Sau khôi phục, python manage.py verify_product_media kiểm kích thước và SHA-256 theo metadata mà không dọn tệp. Cấu hình Saleor API/worker cùng module storage theo [PRODUCT_MEDIA](#document-109).
 
 
 #### Start và restart trên runtime đã có
 
 start/restart chỉ tác động container hiện có thuộc project và service được chọn. Khi không chọn service, bao gồm runtime backend và các UI đã được tạo; bỏ migration/init đã hoàn tất. Lệnh không tạo lại container hoặc chạy seed, và service chưa có container cần dùng up. Stop/down vẫn theo phạm vi project. Sau start/restart, dùng status và smoke để xác nhận dịch vụ đã sẵn sàng.
+
+#### Dọn chi tiết GradeSubmit
+
+Từ backend hoặc container API, `python manage.py prune_gradesubmit_events` redact tối đa grading_journey.cleanup_batch_size sự kiện đã hết privateExpiresAt và in số bản đã dọn. Không có argument chọn owner hoặc force; không xóa timeline/source/custody/inspection latch. Lặp lệnh nếu còn backlog. Worker/beat cũng chạy `apps.core.tasks.prune_gradesubmit_events`; reader che dữ liệu hết hạn trước khi job chạy. Xem [GRADESUBMIT](#document-079).
 
 
 
@@ -729,9 +743,9 @@ Init giữ credential đã có; start/restart không nạp env mới hoặc ch�
 
 Staff Saleor là danh tính riêng với tài khoản marketplace. Khi provisioning báo email/credential/trạng thái không khớp, dừng để đối soát. Không promote tài khoản customer, reset password hoặc chiếm app namespace để vượt qua lỗi.
 
-Với lỗi shipping, đối chiếu warehouse/channel/zone/method của đúng channel theo [SELLER_DELIVERY](#document-112). Giữ các binding và giá đã được người vận hành sửa. Resource hoặc giá có dấu hiệu trùng/mâu thuẫn cần được giải quyết trước thao tác ghi tiếp; mất phản hồi không đủ để tạo bản sao.
+Với lỗi shipping, đối chiếu warehouse/channel/zone/method của đúng channel theo [SELLER_DELIVERY](#document-113). Giữ các binding và giá đã được người vận hành sửa. Resource hoặc giá có dấu hiệu trùng/mâu thuẫn cần được giải quyết trước thao tác ghi tiếp; mất phản hồi không đủ để tạo bản sao.
 
-Auction credit cần cấu hình native reservation/channel và app permissions theo [MARKETPLACE_AUCTIONS](#document-095). Kiểm kết nối/cấu hình trước khi công bố phiên bằng lệnh chỉ đọc sau; lệnh không giữ hàng:
+Auction credit cần cấu hình native reservation/channel và app permissions theo [MARKETPLACE_AUCTIONS](#document-096). Kiểm kết nối/cấu hình trước khi công bố phiên bằng lệnh chỉ đọc sau; lệnh không giữ hàng:
 
 ```bash
 docker compose --env-file .env -f backend/compose.yaml exec -T api python manage.py check_saleor --auction-stock
@@ -741,17 +755,17 @@ docker compose --env-file .env -f backend/compose.yaml exec -T api python manage
 
 Nếu chưa đặt được đơn, đọc missing fields, phương thức đang bật, điều khoản và lựa chọn vận chuyển trong response. Bootstrap không tự tạo ví credit fuzcake. Không sửa client để bỏ qua gate hoặc biến trạng thái thiếu dữ liệu thành đã thanh toán.
 
-Nếu request tạo đơn mất phản hồi, giữ clientReference và dùng đối soát theo [ORDER_PLACEMENT](#document-100). UNKNOWN/SUBMITTING tiếp tục giữ binding và nghĩa vụ; không xóa cart/record hoặc đổi nonce để gửi create lần hai. Chỉ bỏ reference khi server xác nhận ORDER_REQUEST_NOT_SUBMITTED. Native checkout không còn đọc được vẫn phải dùng đường đối soát của intent.
+Nếu request tạo đơn mất phản hồi, giữ clientReference và dùng đối soát theo [ORDER_PLACEMENT](#document-101). UNKNOWN/SUBMITTING tiếp tục giữ binding và nghĩa vụ; không xóa cart/record hoặc đổi nonce để gửi create lần hai. Chỉ bỏ reference khi server xác nhận ORDER_REQUEST_NOT_SUBMITTED. Native checkout không còn đọc được vẫn phải dùng đường đối soát của intent.
 
-Giá và tiền tệ lấy từ snapshot đã được chứng minh. Không lấy giá catalog mới để thay tổng đơn hoặc cộng các nguồn COD, credit và sandbox như các khoản thu độc lập. [PAYMENT_OVERVIEW](#document-102) phân biệt availability và nguồn xác nhận; [WALLET_ORDER_PAYMENTS](#document-122) quy định khoản giữ, giải ngân và hoàn đủ.
+Giá và tiền tệ lấy từ snapshot đã được chứng minh. Không lấy giá catalog mới để thay tổng đơn hoặc cộng các nguồn COD, credit và sandbox như các khoản thu độc lập. [PAYMENT_OVERVIEW](#document-103) phân biệt availability và nguồn xác nhận; [WALLET_ORDER_PAYMENTS](#document-123) quy định khoản giữ, giải ngân và hoàn đủ.
 
 #### Seller/Admin bị từ chối thao tác
 
 Với NOT_FOUND hoặc AUTH_FORBIDDEN, kiểm đúng tài khoản, quyền chuyên biệt và phần đơn thuộc shop lịch sử. Role ADMIN hoặc URL Dashboard không tự cấp quyền đọc dữ liệu khách hàng. Với CONFLICT, tải lại revision và quyết định mới từ dữ liệu đang có; không ghi đè yêu cầu chưa biết kết quả.
 
-Khi seller slice/mapping không khớp, dừng bước ghi và đối chiếu native order với binding theo [SELLER_ORDERS](#document-114). Không suy chủ hàng từ SKU, sửa entitlement hoặc tạo lại order để bỏ qua khác biệt. Mã vận đơn và handoverReference dùng đúng kiểu/giới hạn của API; không nhập mã thông thường vào field UUID.
+Khi seller slice/mapping không khớp, dừng bước ghi và đối chiếu native order với binding theo [SELLER_ORDERS](#document-115). Không suy chủ hàng từ SKU, sửa entitlement hoặc tạo lại order để bỏ qua khác biệt. Mã vận đơn và handoverReference dùng đúng kiểu/giới hạn của API; không nhập mã thông thường vào field UUID.
 
-Danh sách quản trị cần dùng page size trong policy và cursor của đúng bộ lọc. Việc duyệt cancellation không tự hủy native hoặc hoàn tiền; xử lý theo [ORDER_CANCELLATIONS](#document-097) và [ORDER_GOVERNANCE](#document-099).
+Danh sách quản trị cần dùng page size trong policy và cursor của đúng bộ lọc. Việc duyệt cancellation không tự hủy native hoặc hoàn tiền; xử lý theo [ORDER_CANCELLATIONS](#document-098) và [ORDER_GOVERNANCE](#document-100).
 
 #### Xác nhận sau phục hồi
 
@@ -829,17 +843,17 @@ API_URL là URL đã lấy từ devctl; không hardcode port cấp phát. Cookie
 | Tài khoản / session / email / password | [ACCOUNTS](#document-049) |
 | Chuẩn bị checkout | [CHECKOUT_PREPARATION](#document-067) |
 | Sổ địa chỉ | [ADDRESS_BOOK](#document-054) |
-| Hồ sơ người bán | [SELLER_ONBOARDING](#document-113) |
-| Bình luận và seller reply | [PRODUCT_COMMENTS](#document-105) |
-| Ảnh đại diện gian hàng | [STORE_LOGOS](#document-118) |
-| Báo cáo sản phẩm, bình luận, gian hàng | [VIOLATION_REPORTS](#document-120) |
+| Hồ sơ người bán | [SELLER_ONBOARDING](#document-114) |
+| Bình luận và seller reply | [PRODUCT_COMMENTS](#document-106) |
+| Ảnh đại diện gian hàng | [STORE_LOGOS](#document-119) |
+| Báo cáo sản phẩm, bình luận, gian hàng | [VIOLATION_REPORTS](#document-121) |
 | Quản trị tài khoản | [ACCOUNT_ADMINISTRATION](#document-051) |
-| Sản phẩm nổi bật | [PRODUCT_HIGHLIGHTS](#document-106) |
-| Quản lý sản phẩm seller/admin | [PRODUCT_MANAGEMENT](#document-107) |
-| Gian hàng và tìm kiếm shop | [STORES](#document-117) |
+| Sản phẩm nổi bật | [PRODUCT_HIGHLIGHTS](#document-107) |
+| Quản lý sản phẩm seller/admin | [PRODUCT_MANAGEMENT](#document-108) |
+| Gian hàng và tìm kiếm shop | [STORES](#document-118) |
 | Preset sản phẩm | [PRODUCT_PRESETS](#document-033) |
 | Saleor staff/token/Dashboard | [SALEOR_INTEGRATION](#document-034) |
-| Giỏ hàng | [SHOPPING_CART](#document-116) |
+| Giỏ hàng | [SHOPPING_CART](#document-117) |
 | Danh sách yêu thích | [FAVORITES](#document-074) |
 | Test HTTPS bằng ngrok | [NGROK_GUIDE](#document-031) |
 | Dữ liệu mẫu | [SAMPLE_DATA](#document-035) |
@@ -860,8 +874,8 @@ Schema introspection là contract tên field/kiểu. Có thể xuất SDL bằng
 [MODULE_REFERENCE](#document-030) tập trung mọi module; bộ GraphQL reference ghi toàn bộ argument,
 req/opt/default/type và selection ví dụ. [HTTP_API_REFERENCE](#document-026) liệt kê endpoint ngoài
 GraphQL. Schema Python và SDL ứng dụng (`documents/graphql/schema.graphql`) là nguồn contract, khác SDL Saleor pin.
-Các thao tác đơn hàng có counterparty consent và private complaint theo [ORDER_GOVERNANCE](#document-099);
-chuyển khoản giữ/điều kiện giải ngân theo [HELD_TRANSFERS](#document-090).
+Các thao tác đơn hàng có counterparty consent và private complaint theo [ORDER_GOVERNANCE](#document-100);
+chuyển khoản giữ/điều kiện giải ngân theo [HELD_TRANSFERS](#document-091).
 
 
 
@@ -928,7 +942,7 @@ Domain transaction ghi NotificationEvent; worker fanout có checkpoint thành No
 kiểm preference và quan hệ owner/follow/bid/permission. Thông báo không cấp quyền mở record nguồn.
 Danh mục ORDERS/SELLER_NEWS/AUCTIONS/PRODUCTS/ACCOUNT được expose qua API; delivery không dùng activity collector.
 Native order/product thay đổi được quan sát bằng các lượt polling giới hạn, không giả webhook hoặc realtime.
-Chi tiết: [Notifications](#document-096).
+Chi tiết: [Notifications](#document-097).
 
 #### Quy tắc phải giữ khi triển khai nghiệp vụ
 
@@ -1002,15 +1016,15 @@ Local setup dùng upstream ORM trong image pin, không fork Saleor. Dashboard l�
 
 #### Product discussion lifecycle
 
-`apps.conversations` giữ aggregate ProductComment: root, seller reply một tầng, moderation state và clientReference chống trùng. Quyết định F096 nằm cùng aggregate để status/revision/history có transaction chung; reporting/block/chat có namespace riêng và không được suy ra là đã có từ comment API. Ownership dựa trên ManagedProduct/Store, visibility kiểm tra bằng public Saleor transport, không app token. Owner redaction và admin hide/delete không phụ thuộc upstream để xử lý nội dung khi Saleor gián đoạn. Không dùng comment để thu thập activity hoặc tính verified-purchase rating. [PRODUCT_COMMENTS](#document-105) mô tả quyền và vòng đời.
+`apps.conversations` giữ aggregate ProductComment: root, seller reply một tầng, moderation state và clientReference chống trùng. Quyết định F096 nằm cùng aggregate để status/revision/history có transaction chung; reporting/block/chat có namespace riêng và không được suy ra là đã có từ comment API. Ownership dựa trên ManagedProduct/Store, visibility kiểm tra bằng public Saleor transport, không app token. Owner redaction và admin hide/delete không phụ thuộc upstream để xử lý nội dung khi Saleor gián đoạn. Không dùng comment để thu thập activity hoặc tính verified-purchase rating. [PRODUCT_COMMENTS](#document-106) mô tả quyền và vòng đời.
 
 #### Private case review
 
-`apps.moderation` sở hữu ViolationReport và ReportDecision trong cùng transaction. Target là public resource reference; subject local được server xác định tại tiếp nhận, không phải user ID từ caller. Case content chỉ reporter và reviewer có permission được đọc; projection reporter không chứa identity người khác. CONFIRMED là kết luận hồ sơ, không cấp hoặc thực thi quyền khóa/ẩn đối tượng. Account/store/comment/product enforcement vẫn đi qua module chuyên trách. Retention xóa cả case và history theo tuổi từ createdAt, không phải activity tracking. Xem [VIOLATION_REPORTS](#document-120).
+`apps.moderation` sở hữu ViolationReport và ReportDecision trong cùng transaction. Target là public resource reference; subject local được server xác định tại tiếp nhận, không phải user ID từ caller. Case content chỉ reporter và reviewer có permission được đọc; projection reporter không chứa identity người khác. CONFIRMED là kết luận hồ sơ, không cấp hoặc thực thi quyền khóa/ẩn đối tượng. Account/store/comment/product enforcement vẫn đi qua module chuyên trách. Retention xóa cả case và history theo tuổi từ createdAt, không phải activity tracking. Xem [VIOLATION_REPORTS](#document-121).
 
 #### Store logo transaction and delivery
 
-Store branding dùng một JPEG nhỏ đã chuẩn hóa trong StoreLogo, tách khỏi truy vấn metadata Store và khỏi media sản phẩm native Saleor. Blob/alt/digest/revision cập nhật cùng database transaction; HTTP GET đọc blob và visibility/revision trong cùng SQL snapshot để không trộn ảnh mới với URL cũ. Không có filesystem write hoặc orphan cleanup lane; database backup chứa logo. Đây là dữ liệu branding có quota byte cố định, không phải kho attachment tổng quát. Endpoint kiểm tra quyền cả khi caller biết URL, không public-cache ảnh bỏ qua suspension. Xem [STORE_LOGOS](#document-118).
+Store branding dùng một JPEG nhỏ đã chuẩn hóa trong StoreLogo, tách khỏi truy vấn metadata Store và khỏi media sản phẩm native Saleor. Blob/alt/digest/revision cập nhật cùng database transaction; HTTP GET đọc blob và visibility/revision trong cùng SQL snapshot để không trộn ảnh mới với URL cũ. Không có filesystem write hoặc orphan cleanup lane; database backup chứa logo. Đây là dữ liệu branding có quota byte cố định, không phải kho attachment tổng quát. Endpoint kiểm tra quyền cả khi caller biết URL, không public-cache ảnh bỏ qua suspension. Xem [STORE_LOGOS](#document-119).
 
 #### Activity API isolation contract
 
@@ -1028,72 +1042,72 @@ Commerce dùng native Checkout API không Authorization header để đọc/cậ
 
 #### Grading service information
 
-`apps.grading.ServicePackage` và `PackageRevision` lưu thông tin gói grading do operator quản lý trong database của ứng dụng. Public chỉ đọc gói published/đang hiệu lực; compare lấy một SQL snapshot với cùng quantity/currency, không FX, không quote/booking. Permission riêng và revision bảo vệ full replacement; audit snapshot commit chung. Timeline là thông tin dự kiến của dịch vụ, không phải trạng thái submission. Xem [GRADING_SERVICE_GUIDE](#document-087).
+`apps.grading.ServicePackage` và `PackageRevision` lưu thông tin gói grading do operator quản lý trong database của ứng dụng. Public chỉ đọc gói published/đang hiệu lực; compare lấy một SQL snapshot với cùng quantity/currency, không FX, không quote/booking. Permission riêng và revision bảo vệ full replacement; audit snapshot commit chung. Timeline là thông tin dự kiến của dịch vụ, không phải trạng thái submission. Xem [GRADING_SERVICE_GUIDE](#document-088).
 
 
 #### Grading intake registration
 
-`Submission` giữ cards/package/policy snapshots riêng tư cùng fee estimate; `SubmissionEvent` giữ lịch sử trạng thái tối thiểu trong transaction chung. Owner lấy từ session; reviewer cần permission riêng. READY_TO_SEND là cho phép gửi, không phải physical receipt. Snapshot không tự đổi theo guide/env; thay điều kiện chặn duyệt gửi và cần người dùng xác nhận lại trên hồ sơ mới. Không gọi Saleor/payment/activity và không tự suy ra custody hay grading result. Xem [GRADING_SUBMISSIONS](#document-089).
+`Submission` giữ cards/package/policy snapshots riêng tư cùng fee estimate; `SubmissionEvent` giữ lịch sử trạng thái tối thiểu trong transaction chung. Owner lấy từ session; reviewer cần permission riêng. READY_TO_SEND là cho phép gửi, không phải physical receipt. Snapshot không tự đổi theo guide/env; thay điều kiện chặn duyệt gửi và cần người dùng xác nhận lại trên hồ sơ mới. Không gọi Saleor/payment/activity và không tự suy ra custody hay grading result. Xem [GRADING_SUBMISSIONS](#document-090).
 
 
 #### Versioned physical receipts
 
-IntakeImage/IntakeImageContent tách metadata khỏi blob JPEG private; upload không đưa ảnh vào static media. IntakeReceipt là phiên bản bất biến của thông tin kho/đối chiếu/mapping ảnh và giải quyết sai lệch. SubmissionEvent FK liên kết đúng biên bản đã ghi/xác nhận/phản đối. Quyền receive_grading_cards tách review hồ sơ; owner chỉ xác nhận bản mới nhất đã giải quyết, có thẻ. RECEIPT_CONFIRMED chưa phải grading/batch/shipment quốc tế. Xem [GRADING_RECEIPTS](#document-083).
+IntakeImage/IntakeImageContent tách metadata khỏi blob JPEG private; upload không đưa ảnh vào static media. IntakeReceipt là phiên bản bất biến của thông tin kho/đối chiếu/mapping ảnh và giải quyết sai lệch. SubmissionEvent FK liên kết đúng biên bản đã ghi/xác nhận/phản đối. Quyền receive_grading_cards tách review hồ sơ; owner chỉ xác nhận bản mới nhất đã giải quyết, có thẻ. RECEIPT_CONFIRMED chưa phải grading/batch/shipment quốc tế. Xem [GRADING_RECEIPTS](#document-084).
 
 
 #### Outbound grading allocation
 
-GradingBatch/BatchMember giữ toàn bộ thẻ của các receipt đã được owner xác nhận, cùng dịch vụ/revision/currency. Conditional unique constraint trên active allocation ngăn hồ sơ thuộc hai lô. Hủy DRAFT giữ history và giải phóng allocation; dispatch kiểm tra lại membership và liên kết chứng từ riêng tư. BatchEvent tách publicMessage khỏi internalNote; SubmissionEvent liên kết batch/receipt trong cùng transaction. Owner chỉ đọc manifest slice của mình; shipment source là OPERATOR, không giả carrier integration. BatchProof/Content tách blob và chỉ chia sẻ ảnh đã được operator duyệt ownerVisible. Xem [GRADING_BATCHES](#document-079).
+GradingBatch/BatchMember giữ toàn bộ thẻ của các receipt đã được owner xác nhận, cùng dịch vụ/revision/currency. Conditional unique constraint trên active allocation ngăn hồ sơ thuộc hai lô. Hủy DRAFT giữ history và giải phóng allocation; dispatch kiểm tra lại membership và liên kết chứng từ riêng tư. BatchEvent tách publicMessage khỏi internalNote; SubmissionEvent liên kết batch/receipt trong cùng transaction. Owner chỉ đọc manifest slice của mình; shipment source là OPERATOR, không giả carrier integration. BatchProof/Content tách blob và chỉ chia sẻ ảnh đã được operator duyệt ownerVisible. Xem [GRADING_BATCHES](#document-080).
 
 
 #### Private grading inquiries
 
-GradingCase/GradingCaseEvent lưu yêu cầu chậm/thất lạc riêng với cổng và permission riêng. Owner/session giới hạn submission; context chỉ snapshot shipment facts của owner, không copy shared manifest hay staff notes. Review không thay custody/shipment/grade/payment; internalNote không có trong schema owner. Conditional unique active case, revision, quota và transactional event bảo vệ cập nhật; active investigation không tự expire, closed retention chỉ xóa case/timeline. Xem [GRADING_CASES](#document-080).
+GradingCase/GradingCaseEvent lưu yêu cầu chậm/thất lạc riêng với cổng và permission riêng. Owner/session giới hạn submission; context chỉ snapshot shipment facts của owner, không copy shared manifest hay staff notes. Review không thay custody/shipment/grade/payment; internalNote không có trong schema owner. Conditional unique active case, revision, quota và transactional event bảo vệ cập nhật; active investigation không tự expire, closed retention chỉ xóa case/timeline. Xem [GRADING_CASES](#document-081).
 
 
 #### Durable customer order intent
 
-OrderPlacement commit trước native orderCreateFromCheckout, dùng app order riêng có HANDLE_CHECKOUTS/MANAGE_ORDERS/MANAGE_CHANNELS; không thay quyền/token provisioning catalog. Owner từ session và checkout từ CartLink. PENDING/UNKNOWN chặn cart/checkout writes; reconcile chỉ query checkout UUID/channel server-bound và không retry create. Native order phải khớp checkout/channel trước khi công bố PII; local IDs/snapshot tách capability. Snapshot/history có observedAt và explicit refresh, không giả payment collection hoặc native CAS. Giá/status/paid bất thường giữ order tồn tại và attention flag. Xem [ORDER_PLACEMENT](#document-100).
+OrderPlacement commit trước native orderCreateFromCheckout, dùng app order riêng có HANDLE_CHECKOUTS/MANAGE_ORDERS/MANAGE_CHANNELS; không thay quyền/token provisioning catalog. Owner từ session và checkout từ CartLink. PENDING/UNKNOWN chặn cart/checkout writes; reconcile chỉ query checkout UUID/channel server-bound và không retry create. Native order phải khớp checkout/channel trước khi công bố PII; local IDs/snapshot tách capability. Snapshot/history có observedAt và explicit refresh, không giả payment collection hoặc native CAS. Giá/status/paid bất thường giữ order tồn tại và attention flag. Xem [ORDER_PLACEMENT](#document-101).
 
 #### Customer shipment observations
 
-OrderDeliverySnapshot cache fulfillment native sau owner-bound read; order snapshot được cập nhật cùng transaction. Native IDs chỉ ở server, shipment reference là HMAC. OrderReceiptConfirmation là lời xác nhận local bất biến của customer, với revision/digest/snapshot riêng. FULFILLED không suy ra carrier delivered hoặc paid. Fresh query và local revision guard không phải native CAS. Xem [ORDER_DELIVERY](#document-098).
+OrderDeliverySnapshot cache fulfillment native sau owner-bound read; order snapshot được cập nhật cùng transaction. Native IDs chỉ ở server, shipment reference là HMAC. OrderReceiptConfirmation là lời xác nhận local bất biến của customer, với revision/digest/snapshot riêng. FULFILLED không suy ra carrier delivered hoặc paid. Fresh query và local revision guard không phải native CAS. Xem [ORDER_DELIVERY](#document-099).
 
 #### Isolated external-service demonstrations
 
-DemoShipment/Event là admin-authored timeline có audit/revision, không trộn vào Saleor OrderDeliverySnapshot hoặc customer receipt. SandboxPayment giữ VNPAY thử nghiệm với quote/UUID riêng; callback MAC được kiểm tra trước lookup và IPN chỉ cập nhật observation sandbox. Return chỉ kiểm tra integrity. Mặc định các cổng demo tắt; không tăng quyền role, bật thanh toán thật hoặc dùng gateway production. Gunicorn log path-only tránh query chứa chữ ký/bank reference. Xem [DEMO_SHIPPING](#document-072), [VNPAY_SANDBOX](#document-121).
+DemoShipment/Event là admin-authored timeline có audit/revision, không trộn vào Saleor OrderDeliverySnapshot hoặc customer receipt. SandboxPayment giữ VNPAY thử nghiệm với quote/UUID riêng; callback MAC được kiểm tra trước lookup và IPN chỉ cập nhật observation sandbox. Return chỉ kiểm tra integrity. Mặc định các cổng demo tắt; không tăng quyền role, bật thanh toán thật hoặc dùng gateway production. Gunicorn log path-only tránh query chứa chữ ký/bank reference. Xem [DEMO_SHIPPING](#document-072), [VNPAY_SANDBOX](#document-122).
 
 #### Manual and demo grading results
 
-Result bind vào active outbound BatchMember, snapshot đúng physical references và package organization. Result version bất biến, owner decision độc lập với source statements; audit/result/status commit chung. Internal notes/actor identity tách owner type, không chia sẻ manifest của member khác. Nguồn OPERATOR_MANUAL là biên bản admin kiểm tra thực tế, cần recordsChecked/evidenceReference và permission ghi riêng; OPERATOR_DEMO giữ nguyên lịch sử giả lập. Không trộn mode giữa versions và không coi cả hai nguồn là certificate verified. Follow-up chỉ là ý định, actionExecuted=false; không native order/payment/activity side effect. Xem [GRADING_RESULTS](#document-084).
+Result bind vào active outbound BatchMember, snapshot đúng physical references và package organization. Result version bất biến, owner decision độc lập với source statements; audit/result/status commit chung. Internal notes/actor identity tách owner type, không chia sẻ manifest của member khác. Nguồn OPERATOR_MANUAL là biên bản admin kiểm tra thực tế, cần recordsChecked/evidenceReference và permission ghi riêng; OPERATOR_DEMO giữ nguyên lịch sử giả lập. Không trộn mode giữa versions và không coi cả hai nguồn là certificate verified. Follow-up chỉ là ý định, actionExecuted=false; không native order/payment/activity side effect. Xem [GRADING_RESULTS](#document-085).
 
 #### Historical seller entitlements and reputation
 
-OrderPlacement giữ private seller_snapshot tại checkout trước native write; native line product/variant/quantity proof tạo entitlement bất biến theo order/store. Review cần entitlement và owner receipt, không suy seller theo catalog hiện tại hoặc native SKU. Review/reply xuất bản riêng bởi moderator, stats chỉ dùng published visible reviews; customer identity/order PII không lộ công khai. Withdraw xóa text và không thể hồi sinh qua retry. Xem [SELLER_REVIEWS](#document-115).
+OrderPlacement giữ private seller_snapshot tại checkout trước native write; native line product/variant/quantity proof tạo entitlement bất biến theo order/store. Review cần entitlement và owner receipt, không suy seller theo catalog hiện tại hoặc native SKU. Review/reply xuất bản riêng bởi moderator, stats chỉ dùng published visible reviews; customer identity/order PII không lộ công khai. Withdraw xóa text và không thể hồi sinh qua retry. Xem [SELLER_REVIEWS](#document-116).
 
 #### Cancellation inquiry coordination
 
-Customer và historical-entitled seller gửi inquiry riêng, admin chỉ thay local workflow. Native CANCELED observation mới đóng active inquiry; không gọi orderCancel/refund hoặc đánh đồng approval với canceled. Cache write theo actor/order/inquiry locks, không lấy customer lock sau order lock. Public requester projections không chứa PII/shared order data/staff notes; terminal access retention và bounded cleanup độc lập với native order. Xem [ORDER_CANCELLATIONS](#document-097).
+Customer và historical-entitled seller gửi inquiry riêng, admin chỉ thay local workflow. Native CANCELED observation mới đóng active inquiry; không gọi orderCancel/refund hoặc đánh đồng approval với canceled. Cache write theo actor/order/inquiry locks, không lấy customer lock sau order lock. Public requester projections không chứa PII/shared order data/staff notes; terminal access retention và bounded cleanup độc lập với native order. Xem [ORDER_CANCELLATIONS](#document-098).
 
 #### Per-store seller demo processing
 
-SellerOrderWork bind entitlement đã prove, chỉ giữ native line projection của own product/variant/quantity. Read cache và local stage có revision riêng; explicit fresh query precedes transition, actor/order/work lock kiểm lại inquiries và cache freshness. Customer chỉ đọc public progress. Handover atomically tạo một store-bound SELLER_DEMO parcel; admin journey reuse demo shipping, không native fulfillment/payment/stock/activity. Xem [SELLER_ORDERS](#document-114).
+SellerOrderWork bind entitlement đã prove, chỉ giữ native line projection của own product/variant/quantity. Read cache và local stage có revision riêng; explicit fresh query precedes transition, actor/order/work lock kiểm lại inquiries và cache freshness. Customer chỉ đọc public progress. Handover atomically tạo một store-bound SELLER_DEMO parcel; admin journey reuse demo shipping, không native fulfillment/payment/stock/activity. Xem [SELLER_ORDERS](#document-115).
 
 #### Cohort reporting observations
 
-Reporting đọc cache local theo created_at intent trong timezone cấu hình. Admin cần permission riêng; seller chỉ historical proven entitlements. Tiền nhóm theo currency, paid-order gross tách khỏi observed charge/settlement, không nhận VNPAY demo thành tiền thật. Nullable current line facts đồng bộ theo native updatedAt; thiếu data khiến totals null, không fake zero. Aux holds/demo counts không hứa repeatable-read xuyên hệ thống. Xem [ORDER_REPORTING](#document-101).
+Reporting đọc cache local theo created_at intent trong timezone cấu hình. Admin cần permission riêng; seller chỉ historical proven entitlements. Tiền nhóm theo currency, paid-order gross tách khỏi observed charge/settlement, không nhận VNPAY demo thành tiền thật. Nullable current line facts đồng bộ theo native updatedAt; thiếu data khiến totals null, không fake zero. Aux holds/demo counts không hứa repeatable-read xuyên hệ thống. Xem [ORDER_REPORTING](#document-102).
 
 #### Isolated phone verification demonstration
 
-DemoPhoneChallenge lưu keyed digest/binding, owner inbox dựng OTP khi gọi tường minh; không plaintext code hoặc external send. DemoPhoneProof độc lập real phone_verified/login recovery. Local+DEBUG+feature gates, user-first locks và durable transactions giữ counter commit khi sai mã; per-owner cleanup không đảo lock. Không activity/implicit tracking. Xem [PHONE_VERIFICATION_DEMO](#document-103).
+DemoPhoneChallenge lưu keyed digest/binding, owner inbox dựng OTP khi gọi tường minh; không plaintext code hoặc external send. DemoPhoneProof độc lập real phone_verified/login recovery. Local+DEBUG+feature gates, user-first locks và durable transactions giữ counter commit khi sai mã; per-owner cleanup không đảo lock. Không activity/implicit tracking. Xem [PHONE_VERIFICATION_DEMO](#document-104).
 
 #### Private manual identity decisions
 
-IdentitySubmission giữ declaration và UUID evidence riêng, events là snapshot bất biến theo revision. User locks theo PK trước submission lock; state/event commit chung. Owner và admin list không lộ evidence, permission view/review tách biệt; cấm self-review. APPROVED là quyết định manual reference review, không auth/KYC/seller grant. Fixed access expiry áp dụng mọi trạng thái và bounded cleanup xóa toàn bộ private versions. Xem [IDENTITY_REVIEW](#document-092).
+IdentitySubmission giữ declaration và UUID evidence riêng, events là snapshot bất biến theo revision. User locks theo PK trước submission lock; state/event commit chung. Owner và admin list không lộ evidence, permission view/review tách biệt; cấm self-review. APPROVED là quyết định manual reference review, không auth/KYC/seller grant. Fixed access expiry áp dụng mọi trạng thái và bounded cleanup xóa toàn bộ private versions. Xem [IDENTITY_REVIEW](#document-093).
 
 #### Explicit grading return demonstration
 
-GradingReturnRequest bind latest confirmed RETURN_DOMESTIC decision và toàn bộ physical references; address snapshot do owner xác nhận không tự đổi theo address book. Request/event revision riêng, không sửa Submission/result/payment/custody. Admin permission riêng, owner-safe timeline và terminal private retention/redaction giữ tombstone chặn double return. Source GRADING_RETURN_DEMO không tạo shipment thật; explicit owner confirmation chỉ kết thúc mô phỏng. Xem [GRADING_RETURNS](#document-085).
+GradingReturnRequest bind latest confirmed RETURN_DOMESTIC decision và toàn bộ physical references; address snapshot do owner xác nhận không tự đổi theo address book. Request/event revision riêng, không sửa Submission/result/payment/custody. Admin permission riêng, owner-safe timeline và terminal private retention/redaction giữ tombstone chặn double return. Source GRADING_RETURN_DEMO không tạo shipment thật; explicit owner confirmation chỉ kết thúc mô phỏng. Xem [GRADING_RETURNS](#document-086).
 
 #### Private discussion preferences
 
@@ -1101,7 +1115,7 @@ CommentAuthorBlock không sửa moderation/content/account. Outbound preference 
 
 #### Version-bound private identity photos
 
-IdentityEvidenceImage bind Submission + evidenceReference + kind và createdRevision; bytes tách Content. Upload owner-only tăng revision và EVIDENCE_ADDED atomic, reference đã có human decision không nhận ảnh mới. Current/event projections không nhận ảnh ở revision tương lai; HTTP bind permission/owner/expiry/bytes trong một SQL read. Cascade cleanup theo expiresAt gốc, không official KYC hoặc auth grants. Xem [IDENTITY_EVIDENCE](#document-091).
+IdentityEvidenceImage bind Submission + evidenceReference + kind và createdRevision; bytes tách Content. Upload owner-only tăng revision và EVIDENCE_ADDED atomic, reference đã có human decision không nhận ảnh mới. Current/event projections không nhận ảnh ở revision tương lai; HTTP bind permission/owner/expiry/bytes trong một SQL read. Cascade cleanup theo expiresAt gốc, không official KYC hoặc auth grants. Xem [IDENTITY_EVIDENCE](#document-092).
 
 #### Private auction configuration proposals
 
@@ -1117,11 +1131,11 @@ DemoAuctionSession chụp preview/config/limits và giữ retention độc lập
 
 Private DemoBidWithdrawalRequest/Event tách hồ sơ và audit khỏi bid. APPROVED soft-withdraw một bid, recompute active leader/count và tăng session revision atomic; accepted counts/sequence/guarantee giữ nguyên. Migration 0004 backfill active counts trước constraint. Xem [BID_WITHDRAWALS](#document-059).
 
-Mode MANUAL/DEMO được lưu ở aggregate gốc; publication/follow kế thừa plan, shipment handover cùng mode SellerOrderWork, grading return cùng mode confirmed result. Canonical APIs gọi nghiệp vụ chung với nguồn cố định, cấm client override hoặc relabel. Bằng chứng opaque UUID chỉ ở staff timeline, mode/evidence bind nonce; không tự suy ra native paid/fulfillment, carrier verification hoặc certificate verification. Xem [MANUAL_OPERATIONS](#document-094).
+Mode MANUAL/DEMO được lưu ở aggregate gốc; publication/follow kế thừa plan, shipment handover cùng mode SellerOrderWork, grading return cùng mode confirmed result. Canonical APIs gọi nghiệp vụ chung với nguồn cố định, cấm client override hoặc relabel. Bằng chứng opaque UUID chỉ ở staff timeline, mode/evidence bind nonce; không tự suy ra native paid/fulfillment, carrier verification hoặc certificate verification. Xem [MANUAL_OPERATIONS](#document-095).
 
-Warehouse Holding bind latest confirmed MANUAL result/HOLD và whole physical manifest; owner xác nhận HMAC offer trước actual admin RECEIVE. Contract rate/day snapshot không tự đổi theo policy, extension approval mới tăng end/agreed fee; no auto overdue fee/payment. Custody/case/end/fee/audit atomic, unique live submission/pending extension; physical handover chưa terminal đến owner confirm. Terminal redaction giữ tombstone, active custody không auto expire. Xem [WAREHOUSE](#document-123).
+Warehouse Holding bind latest confirmed MANUAL result/HOLD và whole physical manifest; owner xác nhận HMAC offer trước actual admin RECEIVE. Contract rate/day snapshot không tự đổi theo policy, extension approval mới tăng end/agreed fee; no auto overdue fee/payment. Custody/case/end/fee/audit atomic, unique live submission/pending extension; physical handover chưa terminal đến owner confirm. Terminal redaction giữ tombstone, active custody không auto expire. Xem [WAREHOUSE](#document-125).
 
-GradingListingRequest bind MANUAL confirmed LIST_FOR_SALE, own active Store và từng physical card hash. Signed channel/terms offer, immutable desired price/currency và dedicated grading+catalog permissions bảo vệ atomic local draft approval/audit. expectedCurrency được giữ trên ManagedProduct và kiểm lại trước sync mutation, không FX. Request không native publish/stock/transfer custody; source proof chung ở grading.postgrading phục vụ cả listing và warehouse. Xem [GRADING_LISTINGS](#document-081).
+GradingListingRequest bind MANUAL confirmed LIST_FOR_SALE, own active Store và từng physical card hash. Signed channel/terms offer, immutable desired price/currency và dedicated grading+catalog permissions bảo vệ atomic local draft approval/audit. expectedCurrency được giữ trên ManagedProduct và kiểm lại trước sync mutation, không FX. Request không native publish/stock/transfer custody; source proof chung ở grading.postgrading phục vụ cả listing và warehouse. Xem [GRADING_LISTINGS](#document-082).
 
 Moderation USER nhận subject qua nguồn COMMENT/STORE public, không user directory. CERTIFICATE chỉ own MANUAL grading report với consent, snapshot đúng một certificate context, subject=null và source actor riêng chặn conflict. Private permission lọc admin queue/detail/history, fixed consent expiry độc lập policy thay đổi; report/decision/cleanup không tự grade/account/content enforcement hoặc certificate verification. Xem [CONTEXT_REPORTS](#document-071).
 
@@ -1139,23 +1153,23 @@ Moderation USER nhận subject qua nguồn COMMENT/STORE public, không user dir
 
 #### Trạng thái gian hàng có audit
 
-[STORE_STATUS](#document-119) dùng shared statusRevision, actor/store lock và audit riêng cho owner availability/admin suspension. Legacy setters cùng serialization, không giả có CAS/nonce khi input cũ không cung cấp. Admin unsuspend không mở shop owner đã pause; không có native publication, order hoặc payment side effects.
+[STORE_STATUS](#document-120) dùng shared statusRevision, actor/store lock và audit riêng cho owner availability/admin suspension. Legacy setters cùng serialization, không giả có CAS/nonce khi input cũ không cung cấp. Admin unsuspend không mở shop owner đã pause; không có native publication, order hoặc payment side effects.
 
 #### Onboarding theo phiên bản
 
-[SELLER_APPLICATION_HISTORY](#document-111) tách revision của record khỏi submissionVersion, canonical review bind đúng revision đã đọc. Audit không copy declaration; owner/reviewer projection riêng. Approval role/Store/state/event/budget atomic; reviewer/applicant User locks theo PK order trước application, không native KYC hoặc Saleor side effects.
+[SELLER_APPLICATION_HISTORY](#document-112) tách revision của record khỏi submissionVersion, canonical review bind đúng revision đã đọc. Audit không copy declaration; owner/reviewer projection riêng. Approval role/Store/state/event/budget atomic; reviewer/applicant User locks theo PK order trước application, không native KYC hoặc Saleor side effects.
 
 #### Kiện grading từ grader trở về
 
-[GRADING_RETURN_BATCHES](#document-086) gắn một actual return parcel vào whole outbound manifest. Owner projection/count chỉ own slice, private proof/admin notes tách biệt. Parcel RECEIVED không sửa Submission/result/custody; nếu có ledger thì kết quả mới chỉ MANUAL sau receipt, không DEMO. Terminal private data có fixed expiry, source tombstone giữ duplicate guard.
+[GRADING_RETURN_BATCHES](#document-087) gắn một actual return parcel vào whole outbound manifest. Owner projection/count chỉ own slice, private proof/admin notes tách biệt. Parcel RECEIVED không sửa Submission/result/custody; nếu có ledger thì kết quả mới chỉ MANUAL sau receipt, không DEMO. Terminal private data có fixed expiry, source tombstone giữ duplicate guard.
 
 #### Support context theo chặng grading
 
-[GRADING_SHIPMENT_CASES](#document-088) mở inquiry từ một owned outbound/international-return/manual domestic-return source. Owner đồng ý share minimum tracking snapshot, dùng case lifecycle độc lập source TTL; không giữ source lock theo thứ tự ngược, không auto sửa shipment hoặc copy private evidence/address. Legacy contexts không bị rewrite.
+[GRADING_SHIPMENT_CASES](#document-089) mở inquiry từ một owned outbound/international-return/manual domestic-return source. Owner đồng ý share minimum tracking snapshot, dùng case lifecycle độc lập source TTL; không giữ source lock theo thứ tự ngược, không auto sửa shipment hoặc copy private evidence/address. Legacy contexts không bị rewrite.
 
 #### Grading overview chỉ đọc
 
-[GRADING_PROGRESS](#document-082) tổng hợp metadata của tám owner-bound sources, giữ riêng availability/coverage và source provenance. Không hợp nhất thành phần trăm hoàn thành, không native refresh hoặc auto-execute owner choice; disabled/expired count null, NOT_STARTED chỉ khi thực sự không có source record. Các source reads không là global repeatable-read snapshot.
+[GRADING_PROGRESS](#document-083) tổng hợp metadata của tám owner-bound sources, giữ riêng availability/coverage và source provenance. Không hợp nhất thành phần trăm hoàn thành, không native refresh hoặc auto-execute owner choice; disabled/expired count null, NOT_STARTED chỉ khi thực sự không có source record. Các source reads không là global repeatable-read snapshot.
 
 #### Order agreements, cases and held-transfer custody
 
@@ -1163,14 +1177,14 @@ CancellationConsent ghi một quyết định bất biến/counterparty/request;
 parties dưới order lock trước lưu intent. OrderComplaint tách theo entitlement, thread/audit riêng và support
 permission; OPEN chặn preparation/whole-order financial disposition. OrderFunds/SellerObligationConfirmation
 và OrderGovernanceEvent giữ manual custody/obligation assertions, không PSP hold/native paid. State và audit
-commit chung; new complaint thu hồi RELEASE_READY về HELD. Xem [ORDER_GOVERNANCE](#document-099)
-và [HELD_TRANSFERS](#document-090).
+commit chung; new complaint thu hồi RELEASE_READY về HELD. Xem [ORDER_GOVERNANCE](#document-100)
+và [HELD_TRANSFERS](#document-091).
 
 #### Đấu giá, native stock và nghĩa vụ credit
 
 Marketplace giữ phiên, ownership, consent, offer, review và sổ tiền trong database ứng dụng. Tồn kho và order thuộc Saleor. Package fuzzy_saleor cung cấp bề mặt kỹ thuật cho reservation native có tham chiếu bền vững, cập nhật checkout theo người nhận và cleanup theo vòng đời nghĩa vụ. API, worker và beat dùng cùng settings extension.
 
-Backend commit stock/order intent trước native write. Kết quả chưa rõ được đọc đối chiếu theo đúng reference. Native slot chuyển sang allocation của order một lần, credit chuyển sang nghĩa vụ wallet order trong cùng intent local. Chuyển sang SCO giữ slot và thay context/contact của checkout. Phí và bồi thường có ledger riêng với quyền và bằng chứng tương ứng. Xem [MARKETPLACE_AUCTIONS](#document-095).
+Backend commit stock/order intent trước native write. Kết quả chưa rõ được đọc đối chiếu theo đúng reference. Native slot chuyển sang allocation của order một lần, credit chuyển sang nghĩa vụ wallet order trong cùng intent local. Chuyển sang SCO giữ slot và thay context/contact của checkout. Phí và bồi thường có ledger riêng với quyền và bằng chứng tương ứng. Xem [MARKETPLACE_AUCTIONS](#document-096).
 
 
 
@@ -1191,11 +1205,12 @@ Backend xử lý quyền marketplace, chủ gian hàng, đồng thuận, tranh c
 
 | Luồng | Khả năng và nguồn xác nhận |
 |---|---|
-| Credit fuzcake cho đơn một shop | Tổng đơn VND nguyên, giữ credit trước native create, phục hồi UNKNOWN, chuyển cho Seller đủ điều kiện và hoàn đủ sau hủy native trước bàn giao theo [WALLET_ORDER_PAYMENTS](#document-122). |
-| Đấu giá credit và SCO | PARTICIPATION, BID_TOTAL, PREFUNDED_LIMIT, native hold, consent của đúng người, review/bồi thường, order binding và phí nền tảng theo [MARKETPLACE_AUCTIONS](#document-095). |
+| Credit fuzcake cho đơn một shop | Tổng đơn VND nguyên, giữ credit trước native create, phục hồi UNKNOWN, chuyển cho Seller đủ điều kiện và hoàn đủ sau hủy native trước bàn giao theo [WALLET_ORDER_PAYMENTS](#document-123). |
+| Đấu giá credit và SCO | PARTICIPATION, BID_TOTAL, PREFUNDED_LIMIT, native hold, consent của đúng người, review/bồi thường, order binding và phí nền tảng theo [MARKETPLACE_AUCTIONS](#document-096). |
+| Sổ và đối soát credit | Giao dịch, từng khoản giữ, lịch sử đơn/đấu giá/SCO và kiểm tổng sổ local theo [WALLET_STATEMENT](#document-124); chỉ đọc, không sửa số dư hoặc xác nhận native/bank. |
 | COD | Đơn và nguồn thu tiền mặt do operator ghi nhận; native posting là thao tác có quyền, bằng chứng và gate riêng. Xem [COD_COLLECTIONS](#document-068) và [COD_NATIVE_POSTING](#document-069). |
-| Chuyển khoản do operator quản lý | Sổ custody/nghĩa vụ/quyết định cùng bằng chứng theo [HELD_TRANSFERS](#document-090); không tự gọi ngân hàng. |
-| VNPAY sandbox | Luồng thử riêng theo [VNPAY_SANDBOX](#document-121); thành công sandbox không là native paid hoặc tiền đã chuyển. |
+| Chuyển khoản do operator quản lý | Sổ custody/nghĩa vụ/quyết định cùng bằng chứng theo [HELD_TRANSFERS](#document-091); không tự gọi ngân hàng. |
+| VNPAY sandbox | Luồng thử riêng theo [VNPAY_SANDBOX](#document-122); thành công sandbox không là native paid hoặc tiền đã chuyển. |
 
 Credit fuzcake là tiền thử nghiệm, không đổi ra tiền thật. Native isPaid độc lập với việc credit đã được giữ hoặc chuyển trong ledger. Các phương thức có gate/credential/permission riêng; bật một profile không xác nhận contact, consent, giao hàng hoặc thanh toán cho người dùng.
 
@@ -1207,7 +1222,11 @@ Phí Buyer của đấu giá có ledger riêng; không đồng nghĩa đã có h
 
 #### Các backend liên quan
 
-Quyền Buyer/Seller/Admin và lịch sử giao dịch áp dụng cho đơn, giao nhận, đánh giá sản phẩm, đấu giá và các hành trình grading/kho đã có hợp đồng. [DIRECT_MESSAGES](#document-073) và [PRODUCT_MEDIA](#document-108) mô tả file, quyền, cleanup và vòng đời riêng; TTL tin nhắn không áp sang media sản phẩm. Hướng dẫn đầy đủ được định tuyến qua [MODULE_REFERENCE](#document-030).
+Quyền Buyer/Seller/Admin và lịch sử giao dịch áp dụng cho đơn, giao nhận, đánh giá sản phẩm, đấu giá và các hành trình grading/kho đã có hợp đồng. [DIRECT_MESSAGES](#document-073) và [PRODUCT_MEDIA](#document-109) mô tả file, quyền, cleanup và vòng đời riêng; TTL tin nhắn không áp sang media sản phẩm. Hướng dẫn đầy đủ được định tuyến qua [MODULE_REFERENCE](#document-030).
+
+[GradeSubmit](#document-079) có 22 số bước, nhánh 16A/16B, lưu kho và hủy; mỗi thẻ giữ trạng thái riêng. Admin ghi quan sát thực tế theo scope hồ sơ/thẻ/lô/kiện sau preview tập ảnh hưởng, có revision, nonce, audit và lịch sử kiểm lại. Nghiệp vụ receipt/result/return/storage/listing vẫn là nguồn thực thi. Trả thẻ chỉ kết thúc sau owner confirmation, lưu kho sau RELEASED; nhánh đăng bán hoàn tất grading tại bàn giao draft và giữ quan sát công khai riêng, không hứa đã bán hoặc đã xác minh chứng chỉ.
+
+Admin của profile fuzcake chỉ được tự xử lý hoặc đại diện owner khi có grant, flags và Persona phù hợp; API riêng giữ chủ hồ sơ, người thao tác thật và các xác nhận canonical. Bootstrap không tự bật delegation hoặc tạo dữ liệu mẫu. GradeSubmit cần migration grading 0012 và notifications 0004; không backfill lịch sử cũ. Reverse grading 0012 từ chối khi đã có audit, nên phục hồi bằng backup được đối chứng thay vì xóa ledger. Giao diện GradeSubmit mới có phạm vi triển khai riêng với backend.
 
 Frontend mới, AI đánh giá ảnh/dự đoán PSA, cá nhân hóa, Google/Facebook, liên kết tài khoản, SMS thật, GIF/sticker và provider tiền thật không được suy là đã triển khai từ backend hoặc generated client. Grading thủ công và tìm kiếm giữ hợp đồng riêng, không phụ thuộc AI. Các phiên showcase mô phỏng vẫn giữ nguồn hư cấu, không được tự nâng thành consent hoặc native hold.
 
@@ -1262,13 +1281,13 @@ giao diện không tự cấp quyền, bật policy hoặc giả kết quả API
 Chuông header hiển thị số chưa đọc; `/notifications` có Inbox, Following, Preferences và form tin shop cho
 seller. Danh mục ORDERS/SELLER_NEWS/AUCTIONS/PRODUCTS/ACCOUNT được lấy từ API, có count và tùy chọn nhận.
 Các nút follow xuất hiện ở shop, sản phẩm và chi tiết auction. Favorite cũng nhận cập nhật sản phẩm.
-Xem [hợp đồng, nguồn sự kiện và lịch worker](#document-096). Mọi role dùng inbox của chính mình;
+Xem [hợp đồng, nguồn sự kiện và lịch worker](#document-097). Mọi role dùng inbox của chính mình;
 API quyền nguồn vẫn áp dụng khi mở link. Polling UI giữ nội dung, không refresh toàn trang.
 
 #### Auction và tương tác tại chỗ
 
 Seller có thể tạo auction; customer bid, nhận kết quả, thanh toán mô phỏng và phản hồi SCO qua
-[module Marketplace auctions](#document-095). Preview/simulator cũ giữ nguyên ý nghĩa.
+[module Marketplace auctions](#document-096). Preview/simulator cũ giữ nguyên ý nghĩa.
 Giỏ, favorites và các form dùng cập nhật React/API tại chỗ, giữ nội dung khi revalidate. Auction polling 5 giây
 khi tab hiển thị. Nav sticky có indicator; nội dung cần đăng nhập dùng cùng gate; input opt out autocomplete.
 
@@ -1358,7 +1377,7 @@ Không suy diễn menu là toàn bộ contract backend.
 
 #### Điều hướng và checkout
 
-Header bỏ search toàn cục; tìm sản phẩm tại Discover/All collectibles. Bag nằm bên phải nav sticky; Start selling/Seller studio trong account dropdown và Sign out màu đỏ. Floating bag luôn có trên catalog và chi tiết sản phẩm. Guest Auctions chỉ có gate đăng nhập theo ngữ cảnh; CTA tạo auction chỉ cho SELLER. Storage giữ thông điệp “Your collection starts here.”. Pagination trên/dưới có số trang, quick jump và chevron không thân; ánh xạ opaque cursor được giữ trong phiên, nhảy tối đa 100 trang và reset theo filter. Checkout cho quay lại Bag/Delivery và mở Review khi đủ email, địa chỉ, native delivery/payment và lựa chọn seller. Xem [Seller delivery](#document-112).
+Header bỏ search toàn cục; tìm sản phẩm tại Discover/All collectibles. Bag nằm bên phải nav sticky; Start selling/Seller studio trong account dropdown và Sign out màu đỏ. Floating bag luôn có trên catalog và chi tiết sản phẩm. Guest Auctions chỉ có gate đăng nhập theo ngữ cảnh; CTA tạo auction chỉ cho SELLER. Storage giữ thông điệp “Your collection starts here.”. Pagination trên/dưới có số trang, quick jump và chevron không thân; ánh xạ opaque cursor được giữ trong phiên, nhảy tối đa 100 trang và reset theo filter. Checkout cho quay lại Bag/Delivery và mở Review khi đủ email, địa chỉ, native delivery/payment và lựa chọn seller. Xem [Seller delivery](#document-113).
 
 
 
@@ -1397,7 +1416,7 @@ Hai cách setup dùng chung backend và migration. Bootstrap trên project đang
 
 Setup fuzcake chạy `seed_fuzcake_policies --yes` sau `seed_fuzcake_accounts`, trước catalog/UI; lỗi công bố làm dừng các bước sau. Chạy lại giữ bộ đang hiệu lực, không tạo consent cho tài khoản. Bootstrap không công bố chính sách hư cấu. Deployment thông thường dùng `python manage.py publish_policies --source PATH --scope DEPLOYMENT --actor USERNAME --expected-revision N --yes` sau khi rà nội dung và migration; actor phải có role ADMIN và permission `legal.publish_policies`.
 
-`GET /api/legal/policies/`, `/api/legal/policies/<slug>/` và `/api/legal/policies/<slug>/versions/<version>/` là các route công khai; `/api/legal/acceptance/` chỉ trả biên nhận của session. Chúng không có cổng riêng. Frontend mới có `/policies`, `/register`, `/sign-in` và trang đọc điều khoản đã chấp nhận; chưa chuyển launcher marketplace. [Hợp đồng và cách nâng cấp](#document-093) giải thích định dạng JSON, revision, quyền, lưu phiên bản và argument mới bắt buộc của đăng ký.
+`GET /api/legal/policies/`, `/api/legal/policies/<slug>/` và `/api/legal/policies/<slug>/versions/<version>/` là các route công khai; `/api/legal/acceptance/` chỉ trả biên nhận của session. Chúng không có cổng riêng. Frontend mới có `/policies`, `/register`, `/sign-in` và trang đọc điều khoản đã chấp nhận; chưa chuyển launcher marketplace. [Hợp đồng và cách nâng cấp](#document-094) giải thích định dạng JSON, revision, quyền, lưu phiên bản và argument mới bắt buộc của đăng ký.
 
 
 
@@ -1433,7 +1452,7 @@ Role tài khoản là CUSTOMER, SELLER, ADMIN. PublicConfig chỉ trả capabili
 
 #### Fuzcake email account
 
-Khi FUZCAKE_ENABLED=true, đăng ký yêu cầu email và phải bật trường email trong policy. Đây là tài khoản local của nền tảng với nhãn fuzcake account, không phải role mới hay dịch vụ SSO đã được bật. publicConfig.registration.emailRequired và accountLabel trả điều kiện/tên cho UI; không cấp quyền từ nhãn hoặc domain email. [Danh tính nền tảng](#document-104) mô tả ranh giới mở rộng.
+Khi FUZCAKE_ENABLED=true, đăng ký yêu cầu email và phải bật trường email trong policy. Đây là tài khoản local của nền tảng với nhãn fuzcake account, không phải role mới hay dịch vụ SSO đã được bật. publicConfig.registration.emailRequired và accountLabel trả điều kiện/tên cho UI; không cấp quyền từ nhãn hoặc domain email. [Danh tính nền tảng](#document-105) mô tả ranh giới mở rộng.
 
 #### SMTP và điều kiện xác minh email
 
@@ -1453,11 +1472,11 @@ Cấu hình điều phối hãng nội bộ có nhóm POLICY_FUZCAKE_DELIVERY_*;
 
 #### Đánh giá sản phẩm sau mua
 
-Nhóm POLICY_PRODUCT_REVIEWS_* điều khiển review, trang, độ dài body/reply và giới hạn lịch sử ở cả bootstrap/fuzcake. Mặc định enabled=true giữ hành vi API cũ; profile có thể đặt false. Xem [PRODUCT_REVIEWS](#document-109) về giới hạn, hành vi tắt và migration.
+Nhóm POLICY_PRODUCT_REVIEWS_* điều khiển review, trang, độ dài body/reply và giới hạn lịch sử ở cả bootstrap/fuzcake. Mặc định enabled=true giữ hành vi API cũ; profile có thể đặt false. Xem [PRODUCT_REVIEWS](#document-110) về giới hạn, hành vi tắt và migration.
 
 #### Mua hàng bằng credit fuzcake
 
-POLICY_WALLET_PAYMENTS_* cấu hình cổng checkout, quét giải ngân, waiting period riêng, amount/page/batch và điều khoản. Root mặc định tắt, fuzcake setup có thể bật/override; không tự tạo tiền/consent. [WALLET_ORDER_PAYMENTS](#document-122) giải thích điều kiện, gate khi tắt, migration và phục hồi.
+POLICY_WALLET_PAYMENTS_* cấu hình cổng checkout, quét giải ngân, waiting period riêng, amount/page/batch và điều khoản. Root mặc định tắt, fuzcake setup có thể bật/override; không tự tạo tiền/consent. [WALLET_ORDER_PAYMENTS](#document-123) giải thích điều kiện, gate khi tắt, migration và phục hồi.
 
 
 #### Cấu hình nhắn tin riêng
@@ -1468,9 +1487,17 @@ Nhóm POLICY_DIRECT_MESSAGING_* điều khiển gửi/upload, phân trang, text,
 
 Các giới hạn evidence, pagination và batch của marketplace_auctions được khai báo trong manifest và .env.template, có kiểm bounds khi khởi động. Cập nhật file env hiện có qua devctl init trước migrate hoặc dựng image mới.
 
-Đường credit cần ví persona fuzcake, SALEOR_ORDERS_APP_TOKEN hợp lệ và native SiteSettings.reserve_stock_duration_anonymous_user lớn hơn 0. Operator cấu hình thiết lập native bằng quyền settings phù hợp. Thời lượng checkout thường không thay thời gian giữ của auction. Channel cần tắt tự confirm/gift-card fulfillment, với expireOrdersAfter=null cho order đấu giá. devctl saleor-check --auction-stock là phép kiểm chỉ đọc.
+Đường credit cần ví persona fuzcake, SALEOR_ORDERS_APP_TOKEN hợp lệ và native SiteSettings.reserve_stock_duration_anonymous_user lớn hơn 0. Operator cấu hình thiết lập native bằng quyền settings phù hợp. Thời lượng checkout thường không thay thời gian giữ của auction. Channel cần tắt tự confirm/gift-card fulfillment, với expireOrdersAfter=null cho order đấu giá. Command backend check_saleor --auction-stock là phép kiểm chỉ đọc, xem [STARTUP_RECOVERY](#document-010).
 
-Native API, worker và beat phải nạp cùng fuzzy_saleor.settings và package được phân phối. Dừng writer, backup phối hợp hai database, áp migration và cấu hình đồng bộ rồi mở lại. Các record có nghĩa vụ, consent hoặc ledger mới chặn reverse gây mất dữ liệu. Xem [hợp đồng đấu giá](#document-095).
+Native API, worker và beat phải nạp cùng fuzzy_saleor.settings và package được phân phối. Dừng writer, backup phối hợp hai database, áp migration và cấu hình đồng bộ rồi mở lại. Các record có nghĩa vụ, consent hoặc ledger mới chặn reverse gây mất dữ liệu. Xem [hợp đồng đấu giá](#document-096).
+
+#### Phân trang sổ ví credit
+
+FUZCAKE_WALLET_STATEMENT_PAGE_SIZE mặc định 50, giới hạn 1..100 cho các trang giao dịch, nghĩa vụ và event trong [WALLET_STATEMENT](#document-124). Bỏ first dùng mặc định này; client không thể vượt giới hạn. Đây là cấu hình đọc, không bật ví, tạo credit hoặc thay điều kiện thanh toán.
+
+#### GradeSubmit policy
+
+`backend/config/modules/grading_journey.toml` khai hai flags, giới hạn page/fanout/events/text/lookback và per-event retention/cleanup. Bootstrap mặc định tắt; template fuzcake khai bật enabled và fuzcake_delegation_enabled, không tự cấp permission hoặc xác nhận owner. Setup chỉ áp dụng key được khai và kiểm toàn bộ trước khi ghi; giữ overrides runtime khác/credential. Bảng env/default/range và quy trình migration nằm ở [GRADESUBMIT](#document-079).
 
 
 
@@ -1589,7 +1616,7 @@ Warning không làm thao tác thất bại. Chỉ dùng severity=WARNING khi có
 
 #### Shopping cart và tunnel
 
-Module giỏ dùng `CART_QUANTITY_EXCEEDED`, `CART_LINE_LIMIT`, `STOCK_INSUFFICIENT`, `CART_PRODUCT_UNAVAILABLE`, `CART_CHANNEL_UNAVAILABLE`, `CART_CHANNEL_MISMATCH`, `CART_REJECTED` với severity ERROR. `CART_EXPIRED` và `CART_RECREATED` là WARNING, không làm ok=false. Mapping, vị trí field và hành động khắc phục nằm tại [SHOPPING_CART](#document-116).
+Module giỏ dùng `CART_QUANTITY_EXCEEDED`, `CART_LINE_LIMIT`, `STOCK_INSUFFICIENT`, `CART_PRODUCT_UNAVAILABLE`, `CART_CHANNEL_UNAVAILABLE`, `CART_CHANNEL_MISMATCH`, `CART_REJECTED` với severity ERROR. `CART_EXPIRED` và `CART_RECREATED` là WARNING, không làm ok=false. Mapping, vị trí field và hành động khắc phục nằm tại [SHOPPING_CART](#document-117).
 
 `TUNNEL_HTTPS_REQUIRED` là lỗi HTTP 400 của middleware khi Host endpoint không mang scheme HTTPS hợp lệ theo hợp đồng proxy; lỗi cấu hình endpoint làm tiến trình dừng bằng ImproperlyConfigured. Chúng không tắt hoặc thay thế `CSRF_FAILED`. Xem [NGROK_GUIDE](#document-031).
 
@@ -1601,7 +1628,7 @@ ACTIVITY_DATA_UNAVAILABLE giữ metrics=null khi không có nguồn dữ liệu.
 
 #### Product management
 
-INTEGRATION_NOT_CONFIGURED báo thiếu app token server. AUTH_FORBIDDEN và NOT_FOUND bảo vệ role/owner; CONFLICT bảo vệ expectedRevision, variant hoặc trạng thái chưa READY; VALIDATION_REQUIRED/INVALID áp field/preset/price/image. UPSTREAM_NETWORK không đồng nghĩa remote chưa ghi; đọc lại trạng thái trước retry. Lỗi không echo raw upstream message/token. Xem [PRODUCT_MANAGEMENT](#document-107) cho luồng desired state, FAILED và multipart ảnh.
+INTEGRATION_NOT_CONFIGURED báo thiếu app token server. AUTH_FORBIDDEN và NOT_FOUND bảo vệ role/owner; CONFLICT bảo vệ expectedRevision, variant hoặc trạng thái chưa READY; VALIDATION_REQUIRED/INVALID áp field/preset/price/image. UPSTREAM_NETWORK không đồng nghĩa remote chưa ghi; đọc lại trạng thái trước retry. Lỗi không echo raw upstream message/token. Xem [PRODUCT_MANAGEMENT](#document-108) cho luồng desired state, FAILED và multipart ảnh.
 
 #### Administrative account status
 
@@ -1609,15 +1636,15 @@ ACCOUNT_PROTECTED từ chối đổi trạng thái tài khoản self, ADMIN, sta
 
 #### Product discussion
 
-COMMENT_PRODUCT_UNAVAILABLE yêu cầu ownership record READY, publication intent và store/owner active, đồng thời xác nhận visibility qua public Saleor query. Không tự suy ra product bị xóa khi Saleor timeout: UPSTREAM_NETWORK/PROVIDER_UNAVAILABLE được giữ riêng. COMMENT_REMOVED từ chối restore nội dung đã redaction và tái tạo bằng cùng clientReference. CONFLICT cho reference khác payload hoặc revision cũ; RATE_LIMITED áp dụng new committed posts theo user/window. Xem [PRODUCT_COMMENTS](#document-105) cho hợp đồng đầy đủ.
+COMMENT_PRODUCT_UNAVAILABLE yêu cầu ownership record READY, publication intent và store/owner active, đồng thời xác nhận visibility qua public Saleor query. Không tự suy ra product bị xóa khi Saleor timeout: UPSTREAM_NETWORK/PROVIDER_UNAVAILABLE được giữ riêng. COMMENT_REMOVED từ chối restore nội dung đã redaction và tái tạo bằng cùng clientReference. CONFLICT cho reference khác payload hoặc revision cũ; RATE_LIMITED áp dụng new committed posts theo user/window. Xem [PRODUCT_COMMENTS](#document-106) cho hợp đồng đầy đủ.
 
 #### Private violation reports
 
-REPORT_EXPIRED chỉ áp dụng replay reference thuộc chính reporter khi case còn lưu vật lý nhưng hết thời hạn; dừng retry tự động, không dùng UUID mới để bỏ qua lỗi. NOT_FOUND bảo vệ case ngoài scope/hết hạn và target không public; AUTH_FORBIDDEN gồm reviewer thiếu permission hoặc self-review; CONFLICT gồm changed payload/revision/terminal state. Không trả thành công khi visibility upstream thất bại. Idempotency bị giới hạn bởi retention, chi tiết tại [VIOLATION_REPORTS](#document-120).
+REPORT_EXPIRED chỉ áp dụng replay reference thuộc chính reporter khi case còn lưu vật lý nhưng hết thời hạn; dừng retry tự động, không dùng UUID mới để bỏ qua lỗi. NOT_FOUND bảo vệ case ngoài scope/hết hạn và target không public; AUTH_FORBIDDEN gồm reviewer thiếu permission hoặc self-review; CONFLICT gồm changed payload/revision/terminal state. Không trả thành công khi visibility upstream thất bại. Idempotency bị giới hạn bởi retention, chi tiết tại [VIOLATION_REPORTS](#document-121).
 
 #### Store logos
 
-Mutation ảnh shop dùng VALIDATION_INVALID (field imageBase64, alt hoặc expectedRevision), CONFLICT cho revision cũ, FEATURE_DISABLED cho upload flag, AUTH_REQUIRED/FORBIDDEN cho identity/owner/suspension và NOT_FOUND khi chưa có shop. Không mất ảnh cũ nếu validation hoặc transaction thất bại. HTTP ảnh trả 404 cho URL cũ/đã xóa/không đủ quyền, không biến thành GraphQL issue envelope. Xem [STORE_LOGOS](#document-118).
+Mutation ảnh shop dùng VALIDATION_INVALID (field imageBase64, alt hoặc expectedRevision), CONFLICT cho revision cũ, FEATURE_DISABLED cho upload flag, AUTH_REQUIRED/FORBIDDEN cho identity/owner/suspension và NOT_FOUND khi chưa có shop. Không mất ảnh cũ nếu validation hoặc transaction thất bại. HTTP ảnh trả 404 cho URL cũ/đã xóa/không đủ quyền, không biến thành GraphQL issue envelope. Xem [STORE_LOGOS](#document-119).
 
 #### Checkout preparation
 
@@ -1630,72 +1657,72 @@ BUYING_REQUEST_LIMIT yêu cầu đóng bài đang mở trước khi đăng bài 
 
 #### Grading service guide
 
-GRADING_CURRENCY_MISMATCH từ chối so sánh gói khác tiền tệ, không tự FX. NOT_FOUND che gói draft/future/hết hạn; CONFLICT bảo vệ code/expectedRevision. MINIMUM_CARDS, DECLARED_VALUE_REQUIRED và DECLARED_VALUE_EXCEEDED là eligibilityIssues trên item, làm listedFeeTotal=null; không phải warning/exception. Xem [GRADING_SERVICE_GUIDE](#document-087).
+GRADING_CURRENCY_MISMATCH từ chối so sánh gói khác tiền tệ, không tự FX. NOT_FOUND che gói draft/future/hết hạn; CONFLICT bảo vệ code/expectedRevision. MINIMUM_CARDS, DECLARED_VALUE_REQUIRED và DECLARED_VALUE_EXCEEDED là eligibilityIssues trên item, làm listedFeeTotal=null; không phải warning/exception. Xem [GRADING_SERVICE_GUIDE](#document-088).
 
 
 #### Grading submission registration
 
-GRADING_TERMS_REQUIRED yêu cầu explicit acceptance của phiên bản hiện tại. GRADING_PACKAGE_CHANGED và GRADING_INTAKE_POLICY_CHANGED chặn tạo/duyệt gửi dựa trên gói hoặc điều kiện đã đổi. GRADING_PACKAGE_INELIGIBLE kèm params.reason MINIMUM_CARDS/DECLARED_VALUE_EXCEEDED; GRADING_SUBMISSION_LIMIT bảo vệ số hồ sơ mở; GRADING_SUBMISSION_STATE bảo vệ state machine/cutoff hủy. NOT_FOUND che hồ sơ khác owner, CONFLICT bảo vệ retry payload/revision. Xem [GRADING_SUBMISSIONS](#document-089).
+GRADING_TERMS_REQUIRED yêu cầu explicit acceptance của phiên bản hiện tại. GRADING_PACKAGE_CHANGED và GRADING_INTAKE_POLICY_CHANGED chặn tạo/duyệt gửi dựa trên gói hoặc điều kiện đã đổi. GRADING_PACKAGE_INELIGIBLE kèm params.reason MINIMUM_CARDS/DECLARED_VALUE_EXCEEDED; GRADING_SUBMISSION_LIMIT bảo vệ số hồ sơ mở; GRADING_SUBMISSION_STATE bảo vệ state machine/cutoff hủy. NOT_FOUND che hồ sơ khác owner, CONFLICT bảo vệ retry payload/revision. Xem [GRADING_SUBMISSIONS](#document-090).
 
 
 #### Physical grading receipts
 
-GRADING_RECEIPT_LIMIT bảo vệ tổng ảnh/byte và số phiên bản. GRADING_RECEIPT_UNRESOLVED chặn xác nhận khi còn sai lệch hoặc không có thẻ. GRADING_SUBMISSION_STATE chặn sửa sau xác nhận; CONFLICT bảo vệ revision/latest receipt và replay payload. NOT_FOUND che ảnh/hồ sơ ngoài scope; HTTP private image dùng 404 chung và không trả 304 bỏ qua quyền. Chi tiết ở [GRADING_RECEIPTS](#document-083).
+GRADING_RECEIPT_LIMIT bảo vệ tổng ảnh/byte và số phiên bản. GRADING_RECEIPT_UNRESOLVED chặn xác nhận khi còn sai lệch hoặc không có thẻ. GRADING_SUBMISSION_STATE chặn sửa sau xác nhận; CONFLICT bảo vệ revision/latest receipt và replay payload. NOT_FOUND che ảnh/hồ sơ ngoài scope; HTTP private image dùng 404 chung và không trả 304 bỏ qua quyền. Chi tiết ở [GRADING_RECEIPTS](#document-084).
 
 
 #### Outbound grading batches
 
-GRADING_BATCH_INELIGIBLE bảo vệ receipt confirmation, active allocation, owner activity, nhóm dịch vụ/revision/currency và số lượng. GRADING_BATCH_STATE chặn cancel/upload sau dispatch hoặc progress ngoài state machine; GRADING_BATCH_LIMIT giới hạn proof count/bytes. CONFLICT bảo vệ code/UUID/revision/unique allocation, NOT_FOUND che membership hoặc proof sai lô. Chi tiết tại [GRADING_BATCHES](#document-079).
+GRADING_BATCH_INELIGIBLE bảo vệ receipt confirmation, active allocation, owner activity, nhóm dịch vụ/revision/currency và số lượng. GRADING_BATCH_STATE chặn cancel/upload sau dispatch hoặc progress ngoài state machine; GRADING_BATCH_LIMIT giới hạn proof count/bytes. CONFLICT bảo vệ code/UUID/revision/unique allocation, NOT_FOUND che membership hoặc proof sai lô. Chi tiết tại [GRADING_BATCHES](#document-080).
 
 
 #### Grading support cases
 
-GRADING_CASE_INELIGIBLE yêu cầu hồ sơ đã xác nhận thực nhận trở đi. GRADING_CASE_ACTIVE/LIMIT/UPDATE_LIMIT bảo vệ một active case/submission, tổng case và event cap; terminal closure vẫn được phép. GRADING_CASE_STATE chặn append/review sau đóng; GRADING_CASE_EXPIRED từ chối replay UUID case đã quá closed retention. NOT_FOUND che private/expired case, CONFLICT bảo vệ UUID/revision. Xem [GRADING_CASES](#document-080).
+GRADING_CASE_INELIGIBLE yêu cầu hồ sơ đã xác nhận thực nhận trở đi. GRADING_CASE_ACTIVE/LIMIT/UPDATE_LIMIT bảo vệ một active case/submission, tổng case và event cap; terminal closure vẫn được phép. GRADING_CASE_STATE chặn append/review sau đóng; GRADING_CASE_EXPIRED từ chối replay UUID case đã quá closed retention. NOT_FOUND che private/expired case, CONFLICT bảo vệ UUID/revision. Xem [GRADING_CASES](#document-081).
 
 
 #### Customer order placement
 
-ORDER_OUTCOME_UNKNOWN giữ khóa giỏ và yêu cầu read-only reconcile, không khẳng định thất bại. ORDER_TERMS_REQUIRED/CHECKOUT_INCOMPLETE/CHANNEL_UNSAFE/PAYMENT_UNSUPPORTED bảo vệ COD trước irreversible write; ORDER_INTEGRATION_UNREADY yêu cầu app riêng đúng quyền. Native errors không rõ sau write trở thành UNKNOWN. CREATED_REVIEW_REQUIRED vẫn có order, attentionReasons không phải lỗi để tự đặt lại. Xem [ORDER_PLACEMENT](#document-100).
+ORDER_OUTCOME_UNKNOWN giữ khóa giỏ và yêu cầu read-only reconcile, không khẳng định thất bại. ORDER_TERMS_REQUIRED/CHECKOUT_INCOMPLETE/CHANNEL_UNSAFE/PAYMENT_UNSUPPORTED bảo vệ COD trước irreversible write; ORDER_INTEGRATION_UNREADY yêu cầu app riêng đúng quyền. Native errors không rõ sau write trở thành UNKNOWN. CREATED_REVIEW_REQUIRED vẫn có order, attentionReasons không phải lỗi để tự đặt lại. Xem [ORDER_PLACEMENT](#document-101).
 
 #### Customer receipt confirmation
 
-ORDER_RECEIPT_ACK_REQUIRED yêu cầu received=true rõ ràng; ORDER_RECEIPT_NOT_READY giữ receipt chưa tạo khi fulfillment/quantity/coverage chưa phù hợp. CONFLICT yêu cầu xem lại snapshot/revision hoặc retry đúng UUID đã gửi. Native payload không hợp lệ giữ cache cũ. NOT_FOUND không tiết lộ đơn của người khác. Xem [ORDER_DELIVERY](#document-098).
+ORDER_RECEIPT_ACK_REQUIRED yêu cầu received=true rõ ràng; ORDER_RECEIPT_NOT_READY giữ receipt chưa tạo khi fulfillment/quantity/coverage chưa phù hợp. CONFLICT yêu cầu xem lại snapshot/revision hoặc retry đúng UUID đã gửi. Native payload không hợp lệ giữ cache cũ. NOT_FOUND không tiết lộ đơn của người khác. Xem [ORDER_DELIVERY](#document-099).
 
 #### Demo shipping and sandbox payments
 
-DEMO_SHIPMENT_STATE từ chối transition/order state không phù hợp; DEMO_SHIPMENT_LIMIT giới hạn shipment/timeline. SANDBOX_ACK_REQUIRED cần demoAccepted=true; SANDBOX_PAYMENT_UNSUPPORTED từ chối quote/currency/state; SANDBOX_PAYMENT_LIMIT giới hạn attempts. IPN dùng response contract RspCode riêng của VNPAY, không GraphQL issue: 97 sai MAC, 04 sai amount/binding, 99 chưa xử lý được, 00 commit, 02 replay. Return hợp lệ không phải thành công thanh toán. Xem [DEMO_SHIPPING](#document-072), [VNPAY_SANDBOX](#document-121).
+DEMO_SHIPMENT_STATE từ chối transition/order state không phù hợp; DEMO_SHIPMENT_LIMIT giới hạn shipment/timeline. SANDBOX_ACK_REQUIRED cần demoAccepted=true; SANDBOX_PAYMENT_UNSUPPORTED từ chối quote/currency/state; SANDBOX_PAYMENT_LIMIT giới hạn attempts. IPN dùng response contract RspCode riêng của VNPAY, không GraphQL issue: 97 sai MAC, 04 sai amount/binding, 99 chưa xử lý được, 00 commit, 02 replay. Return hợp lệ không phải thành công thanh toán. Xem [DEMO_SHIPPING](#document-072), [VNPAY_SANDBOX](#document-122).
 
 #### Manual and demo grading results
 
-GRADING_RESULT_STATE giới hạn đúng active member/stage và quyết định cuối; GRADING_RESULT_LIMIT chặn vượt số version; GRADING_RESULT_UNRESOLVED chặn xác nhận thẻ thiếu/sai định danh; GRADING_RESULT_ACK_REQUIRED yêu cầu demoAccepted=true ở API demo; GRADING_MANUAL_RESULT_ACK_REQUIRED yêu cầu recordsChecked/resultReviewed=true ở API chính thức; GRADING_RESULT_MODE chặn trộn nguồn hoặc dùng nhầm API. CONFLICT bảo vệ revision/report mới nhất/UUID. Xem [GRADING_RESULTS](#document-084).
+GRADING_RESULT_STATE giới hạn đúng active member/stage và quyết định cuối; GRADING_RESULT_LIMIT chặn vượt số version; GRADING_RESULT_UNRESOLVED chặn xác nhận thẻ thiếu/sai định danh; GRADING_RESULT_ACK_REQUIRED yêu cầu demoAccepted=true ở API demo; GRADING_MANUAL_RESULT_ACK_REQUIRED yêu cầu recordsChecked/resultReviewed=true ở API chính thức; GRADING_RESULT_MODE chặn trộn nguồn hoặc dùng nhầm API. CONFLICT bảo vệ revision/report mới nhất/UUID. Xem [GRADING_RESULTS](#document-085).
 
 #### Seller reputation
 
-REVIEW_INELIGIBLE cần entitlement đúng historical seller và owner receipt; REVIEW_STATE từ chối trạng thái chưa publish/đã withdrawn hoặc thao tác không phù hợp; REVIEW_UPDATE_LIMIT giới hạn revision nhưng không chặn withdrawal. CONFLICT bảo vệ unique transaction review/reply/nonce/revision. Nội dung pending không phải publication thành công. Xem [SELLER_REVIEWS](#document-115).
+REVIEW_INELIGIBLE cần entitlement đúng historical seller và owner receipt; REVIEW_STATE từ chối trạng thái chưa publish/đã withdrawn hoặc thao tác không phù hợp; REVIEW_UPDATE_LIMIT giới hạn revision nhưng không chặn withdrawal. CONFLICT bảo vệ unique transaction review/reply/nonce/revision. Nội dung pending không phải publication thành công. Xem [SELLER_REVIEWS](#document-116).
 
 #### Order cancellation inquiries
 
-CANCELLATION_STATE từ chối stage/transition không phù hợp; CANCELLATION_LIMIT giới hạn active/per-order/admin updates; CANCELLATION_EXPIRED yêu cầu không tự replay request cũ hết access retention. CONFLICT bao gồm native quote/revision/UUID/active duplicate. Request accepted không có nghĩa order đã canceled; provider failure không được trả native success giả. Xem [ORDER_CANCELLATIONS](#document-097).
+CANCELLATION_STATE từ chối stage/transition không phù hợp; CANCELLATION_LIMIT giới hạn active/per-order/admin updates; CANCELLATION_EXPIRED yêu cầu không tự replay request cũ hết access retention. CONFLICT bao gồm native quote/revision/UUID/active duplicate. Request accepted không có nghĩa order đã canceled; provider failure không được trả native success giả. Xem [ORDER_CANCELLATIONS](#document-098).
 
 #### Seller workbench
 
-SELLER_ORDER_STATE từ chối bước không hợp lệ; SELLER_ORDER_HOLD yêu cầu xử lý local/native review; SELLER_ORDER_MAPPING_CHANGED fail closed khi không chứng minh own slice; SELLER_ORDER_DEMO_ACK_REQUIRED cần demoAccepted=true. Snapshot thay đổi trả CONFLICT nhưng giữ cache mới để seller đọc lại; handover quota/failure không tạo parcel thành công giả. Xem [SELLER_ORDERS](#document-114).
+SELLER_ORDER_STATE từ chối bước không hợp lệ; SELLER_ORDER_HOLD yêu cầu xử lý local/native review; SELLER_ORDER_MAPPING_CHANGED fail closed khi không chứng minh own slice; SELLER_ORDER_DEMO_ACK_REQUIRED cần demoAccepted=true. Snapshot thay đổi trả CONFLICT nhưng giữ cache mới để seller đọc lại; handover quota/failure không tạo parcel thành công giả. Xem [SELLER_ORDERS](#document-115).
 
 #### Cached reporting
 
-REPORT_SCAN_LIMIT từ chối cohort vượt cap thay vì truncate. REPORT_DATA_UNAVAILABLE từ chối cache/precision không thể cộng chính xác, không trả báo cáo 0 giả. Missing valid legacy slice trả metadata coverage và monetary null theo contract, stale cache trả warning riêng. Xem [ORDER_REPORTING](#document-101).
+REPORT_SCAN_LIMIT từ chối cohort vượt cap thay vì truncate. REPORT_DATA_UNAVAILABLE từ chối cache/precision không thể cộng chính xác, không trả báo cáo 0 giả. Missing valid legacy slice trả metadata coverage và monetary null theo contract, stale cache trả warning riêng. Xem [ORDER_REPORTING](#document-102).
 
 #### Demo phone OTP
 
-PHONE_DEMO_ACK_REQUIRED yêu cầu nhận biết simulator; PHONE_CONTACT_REQUIRED cần registered phone; PHONE_DEMO_COOLDOWN và PHONE_DEMO_LIMIT tách resend/cap khỏi RATE_LIMITED window. TOKEN_INVALID không chứng minh real phone ownership và sai mã vẫn commit attempts. FEATURE_DISABLED khi không local/DEBUG hoặc policy tắt, kể cả replay. Xem [PHONE_VERIFICATION_DEMO](#document-103).
+PHONE_DEMO_ACK_REQUIRED yêu cầu nhận biết simulator; PHONE_CONTACT_REQUIRED cần registered phone; PHONE_DEMO_COOLDOWN và PHONE_DEMO_LIMIT tách resend/cap khỏi RATE_LIMITED window. TOKEN_INVALID không chứng minh real phone ownership và sai mã vẫn commit attempts. FEATURE_DISABLED khi không local/DEBUG hoặc policy tắt, kể cả replay. Xem [PHONE_VERIFICATION_DEMO](#document-104).
 
 #### Manual identity review
 
-IDENTITY_STATE chặn duplicate active/approved và transition sai; IDENTITY_LIMIT chặn retained/update cap (vẫn cho terminal withdrawal); IDENTITY_EXPIRED chặn truy cập/replay hết retention. CONFLICT phân biệt revision/nonce payload. APPROVED không phải official verification và không đổi contact/login/seller flags. Xem [IDENTITY_REVIEW](#document-092).
+IDENTITY_STATE chặn duplicate active/approved và transition sai; IDENTITY_LIMIT chặn retained/update cap (vẫn cho terminal withdrawal); IDENTITY_EXPIRED chặn truy cập/replay hết retention. CONFLICT phân biệt revision/nonce payload. APPROVED không phải official verification và không đổi contact/login/seller flags. Xem [IDENTITY_REVIEW](#document-093).
 
 #### Grading return demo
 
-GRADING_RETURN_INELIGIBLE chặn result/decision/member không đủ điều kiện; GRADING_RETURN_STATE chặn double return/stage sai; GRADING_RETURN_LIMIT chặn request/events cap nhưng vẫn cho hoàn tất terminal. GRADING_RETURN_ACK_REQUIRED yêu cầu demo/address assertions; GRADING_RETURN_EXPIRED chặn private access/replay sau retention. CONFLICT bảo vệ nonce/revision. Xem [GRADING_RETURNS](#document-085).
+GRADING_RETURN_INELIGIBLE chặn result/decision/member không đủ điều kiện; GRADING_RETURN_STATE chặn double return/stage sai; GRADING_RETURN_LIMIT chặn request/events cap nhưng vẫn cho hoàn tất terminal. GRADING_RETURN_ACK_REQUIRED yêu cầu demo/address assertions; GRADING_RETURN_EXPIRED chặn private access/replay sau retention. CONFLICT bảo vệ nonce/revision. Xem [GRADING_RETURNS](#document-086).
 
 #### Comment-author blocking
 
@@ -1703,7 +1730,7 @@ COMMENT_INTERACTION_UNAVAILABLE từ chối direct discussion interaction bằng
 
 #### Identity evidence images
 
-IDENTITY_EVIDENCE_FROZEN chặn thay kind hoặc bổ sung ảnh vào reference đã được kiểm duyệt; IDENTITY_EVIDENCE_LIMIT chặn count/bytes cap. Existing IDENTITY_STATE/LIMIT/EXPIRED/CONFLICT bảo vệ lifecycle/revision/retention. HTTP không phân biệt auth/resource failure cho client, trả 404 không ảnh; xem [IDENTITY_EVIDENCE](#document-091).
+IDENTITY_EVIDENCE_FROZEN chặn thay kind hoặc bổ sung ảnh vào reference đã được kiểm duyệt; IDENTITY_EVIDENCE_LIMIT chặn count/bytes cap. Existing IDENTITY_STATE/LIMIT/EXPIRED/CONFLICT bảo vệ lifecycle/revision/retention. HTTP không phân biệt auth/resource failure cho client, trả 404 không ảnh; xem [IDENTITY_EVIDENCE](#document-092).
 
 #### Auction configuration demo
 
@@ -1723,15 +1750,15 @@ AUCTION_WITHDRAWAL_STATE/LIMIT/POLICY lần lượt chặn state/window, retaine
 
 #### Actual operator workflows
 
-WORKFLOW_MODE chặn sử dụng API không khớp nguồn lưu; OPERATION_ACK_REQUIRED yêu cầu xác nhận thao tác thực tế operationsConfirmed=true. Mã state/quota legacy tiếp tục dùng cho cả nguồn và không quyết định isDemo. Xem [MANUAL_OPERATIONS](#document-094).
+WORKFLOW_MODE chặn sử dụng API không khớp nguồn lưu; OPERATION_ACK_REQUIRED yêu cầu xác nhận thao tác thực tế operationsConfirmed=true. Mã state/quota legacy tiếp tục dùng cho cả nguồn và không quyết định isDemo. Xem [MANUAL_OPERATIONS](#document-095).
 
 #### Actual storage
 
-STORAGE_STATE giới hạn nguồn MANUAL/HOLD, custody stage và case revision lifecycle; STORAGE_LIMIT cho retained/card/duration/event cap; STORAGE_EXPIRED chặn private history/retry hết hạn. CONFLICT bảo vệ signed offer, exact accepted fee, nonce và các revision. Release/case completion không bị event quota giữ thẻ. Xem [WAREHOUSE](#document-123).
+STORAGE_STATE giới hạn nguồn MANUAL/HOLD, custody stage và case revision lifecycle; STORAGE_LIMIT cho retained/card/duration/event cap; STORAGE_EXPIRED chặn private history/retry hết hạn. CONFLICT bảo vệ signed offer, exact accepted fee, nonce và các revision. Release/case completion không bị event quota giữ thẻ. Xem [WAREHOUSE](#document-125).
 
 #### Post-grading listing requests
 
-GRADING_LISTING_STATE/LIMIT/EXPIRED lần lượt bảo vệ nguồn/card/Store/stage, retained quota và terminal private retention. CATALOG_CURRENCY_MISMATCH chặn price intent không khớp channel và expectedCurrency ở catalog sync. CONFLICT giữ offer/nonce/source/request revision; audit lỗi không để lại approved case hoặc draft rời. Xem [GRADING_LISTINGS](#document-081).
+GRADING_LISTING_STATE/LIMIT/EXPIRED lần lượt bảo vệ nguồn/card/Store/stage, retained quota và terminal private retention. CATALOG_CURRENCY_MISMATCH chặn price intent không khớp channel và expectedCurrency ở catalog sync. CONFLICT giữ offer/nonce/source/request revision; audit lỗi không để lại approved case hoặc draft rời. Xem [GRADING_LISTINGS](#document-082).
 
 #### Context-bound reporting
 
@@ -1751,23 +1778,23 @@ CART_ITEMS_UNAVAILABLE là WARNING, params.unavailableLineCount đếm dòng loc
 
 #### Store status transitions
 
-[STORE_STATUS](#document-119) dùng CONFLICT cho stale statusRevision, canonical no-op hoặc nonce khác payload/hết hạn; AUTH_FORBIDDEN khi owner mở bán trong lúc suspended hoặc self-admin. State/audit/budget/profile rollback chung khi có lỗi; success không chứng minh native publication.
+[STORE_STATUS](#document-120) dùng CONFLICT cho stale statusRevision, canonical no-op hoặc nonce khác payload/hết hạn; AUTH_FORBIDDEN khi owner mở bán trong lúc suspended hoặc self-admin. State/audit/budget/profile rollback chung khi có lỗi; success không chứng minh native publication.
 
 #### Phiên bản hồ sơ người bán
 
-[SELLER_APPLICATION_HISTORY](#document-111) dùng CONFLICT cho stale revision hoặc nonce khác payload/hết hạn; không retry qua legacy để bỏ qua guard. AUTH_FORBIDDEN giữ review permission/self-review, RATE_LIMITED áp dụng budget submit/review riêng. Lỗi audit/Store rollback cả grant SELLER và trạng thái hồ sơ.
+[SELLER_APPLICATION_HISTORY](#document-112) dùng CONFLICT cho stale revision hoặc nonce khác payload/hết hạn; không retry qua legacy để bỏ qua guard. AUTH_FORBIDDEN giữ review permission/self-review, RATE_LIMITED áp dụng budget submit/review riêng. Lỗi audit/Store rollback cả grant SELLER và trạng thái hồ sơ.
 
 #### Lô grading vận chuyển trở về
 
-GRADING_RETURN_BATCH_INELIGIBLE, GRADING_RETURN_BATCH_STATE và GRADING_RETURN_BATCH_LIMIT là ERROR cho manifest/source, lifecycle và nonterminal event cap. GRADING_RESULT_MODE chặn DEMO report khi actual return ledger tồn tại; OPERATION_ACK_REQUIRED yêu cầu xác nhận thao tác thực. Mapping và guard ở [GRADING_RETURN_BATCHES](#document-086).
+GRADING_RETURN_BATCH_INELIGIBLE, GRADING_RETURN_BATCH_STATE và GRADING_RETURN_BATCH_LIMIT là ERROR cho manifest/source, lifecycle và nonterminal event cap. GRADING_RESULT_MODE chặn DEMO report khi actual return ledger tồn tại; OPERATION_ACK_REQUIRED yêu cầu xác nhận thao tác thực. Mapping và guard ở [GRADING_RETURN_BATCHES](#document-087).
 
 #### Grading shipment context consent
 
-GRADING_CASE_CONTEXT_CONSENT_REQUIRED là ERROR ở shareShipmentDetails, yêu cầu owner đồng ý share selected tracking context với support. NOT_FOUND không cho dò nguồn foreign/expired/redacted hoặc DEMO domestic; GRADING_CASE_ACTIVE và budget dùng chung general/new route. Xem [GRADING_SHIPMENT_CASES](#document-088).
+GRADING_CASE_CONTEXT_CONSENT_REQUIRED là ERROR ở shareShipmentDetails, yêu cầu owner đồng ý share selected tracking context với support. NOT_FOUND không cho dò nguồn foreign/expired/redacted hoặc DEMO domestic; GRADING_CASE_ACTIVE và budget dùng chung general/new route. Xem [GRADING_SHIPMENT_CASES](#document-089).
 
 #### Tổng quan grading
 
-[GRADING_PROGRESS](#document-082) phân biệt state data AVAILABLE/NOT_STARTED/FEATURE_DISABLED/EXPIRED với GraphQL lỗi AUTH_REQUIRED/NOT_FOUND/VALIDATION_INVALID. Source infrastructure failure không được đổi thành dữ liệu rỗng. Root grading submissions gate vẫn trả FEATURE_DISABLED; các module đọc khác có component availability riêng.
+[GRADING_PROGRESS](#document-083) phân biệt state data AVAILABLE/NOT_STARTED/FEATURE_DISABLED/EXPIRED với GraphQL lỗi AUTH_REQUIRED/NOT_FOUND/VALIDATION_INVALID. Source infrastructure failure không được đổi thành dữ liệu rỗng. Root grading submissions gate vẫn trả FEATURE_DISABLED; các module đọc khác có component availability riêng.
 
 #### Complete machine-code registry
 
@@ -1867,6 +1894,10 @@ Stable machine codes are separate from translatable messages. ERROR rejects the 
 | `GRADING_CASE_UPDATE_LIMIT` | This case has reached its update limit. Contact the operator; closing the inquiry is still available. |
 | `GRADING_CURRENCY_MISMATCH` | Choose grading packages with the same currency. Currency conversion is not supported. |
 | `GRADING_INTAKE_POLICY_CHANGED` | The intake terms or receiving instructions have changed. A new request with explicit acceptance is required. |
+| `GRADING_JOURNEY_LIMIT` | This grading journey has reached its operational limit. |
+| `GRADING_JOURNEY_REVIEW_REQUIRED` | Resolve the outstanding inspection or support case before completing this journey. |
+| `GRADING_JOURNEY_SOURCE` | The recorded source does not prove this grading milestone. |
+| `GRADING_JOURNEY_STATE` | The milestone is not available from the current card progress. |
 | `GRADING_LISTING_EXPIRED` | Private grading listing request history has expired. |
 | `GRADING_LISTING_LIMIT` | The retained grading listing request limit has been reached. |
 | `GRADING_LISTING_STATE` | The source result, store or listing request does not allow this operation. |
@@ -1962,9 +1993,9 @@ Source: `documents/FEATURE_CATALOG.md`
 
 Danh mục mô tả phạm vi nghiệp vụ và nơi chịu trách nhiệm trong kiến trúc cxtra.
 Danh mục không thể hiện trạng thái triển khai. Nguồn chi tiết ở
-[SOURCE_REQUIREMENTS](#document-124).
+[SOURCE_REQUIREMENTS](#document-126).
 
-Module Notifications: [Notification center](#document-096), gồm catalog/filter/sort,
+Module Notifications: [Notification center](#document-097), gồm catalog/filter/sort,
 private inbox, follow, preference và tin shop. Không đổi số ID trong danh mục nguồn gốc.
 
 | ID | Module nguồn | Chức năng | Namespace |
@@ -2085,11 +2116,15 @@ private inbox, follow, preference và tin shop. Không đổi số ID trong danh
 #### Order responsibilities and cross-cutting contracts
 
 Các chức năng theo dõi/xử lý đơn customer/seller, hủy đơn và thanh toán dùng
-[ORDER_GOVERNANCE](#document-099), [SELLER_ORDERS](#document-114),
-[ORDER_CANCELLATIONS](#document-097) và [HELD_TRANSFERS](#document-090).
+[ORDER_GOVERNANCE](#document-100), [SELLER_ORDERS](#document-115),
+[ORDER_CANCELLATIONS](#document-098) và [HELD_TRANSFERS](#document-091).
 Khiếu nại có scope riêng từng seller slice; trạng thái prepare/handover tự suy từ hành động đã lưu;
 manual custody không đồng nghĩa ngân hàng giữ hạn mức. [MODULE_REFERENCE](#document-030) nối các
 namespace với contract, không thay đổi danh mục yêu cầu nguồn 102 chức năng.
+
+#### GradeSubmit backend
+
+[GradeSubmit](#document-079) quản lý 22 mốc theo hồ sơ/thẻ/lô/kiện, preview affected set, lịch sử kiểm lại, Admin owner actions trong namespace fuzcake và ba nhánh trả thẻ/đăng bán/lưu kho. Source workflows giữ authority; draft khác public observation, delivered khác owner confirmation. API đọc/ghi có hợp đồng riêng; giao diện mới cần triển khai trên các API này.
 
 
 
@@ -2106,17 +2141,17 @@ fuzzy-pancake là tên mã nguồn. `PLATFORM_NAME` đặt tên nền tảng mà
 
 Các chức năng đang có: chọn frontend theo phiên bản; khung giao diện Customer/Seller/Admin; tạo 200 tài khoản, địa chỉ, gian hàng và ví test; nhập catalog và ảnh nguồn qua Saleor; cộng đồng công khai có lịch sử chỉnh sửa; đánh giá sản phẩm gắn với lần mua đã xác nhận nhận hàng; nhãn tồn kho công khai; lượng kho mở đầu cho sản phẩm mới; tám gói grading minh họa và năm phiên đấu giá cuối năm 2027. Các màn hình nghiệp vụ đã có tiếp tục gọi API hiện hành.
 
-Ví cho xem tổng credit, phần đang giữ, số dư khả dụng, khoản mở ví và lịch sử; có luồng nạp credit giả lập từ chọn số tiền/nguồn đến xem lại, xác nhận, biên nhận và phục hồi sau mất phản hồi. Xem [hợp đồng ví](#document-078). [WALLET_ORDER_PAYMENTS](#document-122) đã cung cấp mua hàng một shop bằng credit, giữ/giải tỏa, full-order refund trước bàn giao và giải ngân đủ điều kiện. [Đấu giá credit/SCO](#document-095) có ba policy, giữ hàng native, consent, review và ledger phí riêng. Đơn nhiều shop, hoàn một phần, quy trình đổi/trả hàng và commission tổng quát có phạm vi riêng theo [BACKEND_DISTRIBUTION](#document-014). Setup đã gọi importer catalog; chưa có dữ liệu đơn mua/review theo sản phẩm hoặc chỉ số lượt xem. Các gói grading và phiên đấu giá có nguồn gốc minh họa rõ ràng, không phải báo giá hay giao dịch đã được xác minh. Dịch vụ fuzcake Delivery có backend yêu cầu lấy hàng, cấp vận đơn/phí và Admin ghi hành trình theo [hợp đồng courier](#document-077); chưa có màn hình điều phối riêng. Backend chat riêng, upload và dọn file tin nhắn đã có. [Media sản phẩm](#document-108) có quyền, tệp dùng chung, video và vòng đời đóng shop riêng với media tin nhắn. Không dùng các phần chưa hoàn thành này để nhận tiền hoặc xử lý giao hàng thực tế.
+Ví cho xem tổng credit, phần đang giữ, số dư khả dụng, khoản mở ví và lịch sử; có luồng nạp credit giả lập từ chọn số tiền/nguồn đến xem lại, xác nhận, biên nhận và phục hồi sau mất phản hồi. Xem [hợp đồng ví](#document-078). [WALLET_ORDER_PAYMENTS](#document-123) đã cung cấp mua hàng một shop bằng credit, giữ/giải tỏa, full-order refund trước bàn giao và giải ngân đủ điều kiện. [Đấu giá credit/SCO](#document-096) có ba policy, giữ hàng native, consent, review và ledger phí riêng. Đơn nhiều shop, hoàn một phần, quy trình đổi/trả hàng và commission tổng quát có phạm vi riêng theo [BACKEND_DISTRIBUTION](#document-014). Setup đã gọi importer catalog; chưa có dữ liệu đơn mua/review theo sản phẩm hoặc chỉ số lượt xem. Các gói grading và phiên đấu giá có nguồn gốc minh họa rõ ràng, không phải báo giá hay giao dịch đã được xác minh. Dịch vụ fuzcake Delivery có backend yêu cầu lấy hàng, cấp vận đơn/phí và Admin ghi hành trình theo [hợp đồng courier](#document-077); chưa có màn hình điều phối riêng. Backend chat riêng, upload và dọn file tin nhắn đã có. [Media sản phẩm](#document-109) có quyền, tệp dùng chung, video và vòng đời đóng shop riêng với media tin nhắn. Không dùng các phần chưa hoàn thành này để nhận tiền hoặc xử lý giao hàng thực tế.
 
 #### Chính sách và đăng ký ở giao diện mới
 
-Frontend `frontend-fuzcake-v1` có thư viện tám chính sách, đọc đúng phiên bản lịch sử, đăng ký Customer và đăng nhập/xem điều khoản đã đồng ý. Có thêm `/verify-email`, `/forgot-password`, `/reset-password` và `/account/security` cho xác minh email/khôi phục/đổi mật khẩu bằng email và session thật; xem [ACCOUNT_ACCESS](#document-050). Không dùng OTP mô phỏng để xác minh liên hệ thật. Hai lựa chọn Terms/Privacy không được chọn sẵn; văn bản thay đổi thì phải đọc và chọn lại. Chạy setup sau persona gọi `seed_fuzcake_policies --yes`, giữ bộ đã tùy biến khi chạy lại, không tạo consent cho persona. Bootstrap cần operator công bố nội dung riêng trước khi nhận đăng ký mới. Hợp đồng và migration tại [LEGAL_POLICIES](#document-093).
+Frontend `frontend-fuzcake-v1` có thư viện tám chính sách, đọc đúng phiên bản lịch sử, đăng ký Customer và đăng nhập/xem điều khoản đã đồng ý. Có thêm `/verify-email`, `/forgot-password`, `/reset-password` và `/account/security` cho xác minh email/khôi phục/đổi mật khẩu bằng email và session thật; xem [ACCOUNT_ACCESS](#document-050). Không dùng OTP mô phỏng để xác minh liên hệ thật. Hai lựa chọn Terms/Privacy không được chọn sẵn; văn bản thay đổi thì phải đọc và chọn lại. Chạy setup sau persona gọi `seed_fuzcake_policies --yes`, giữ bộ đã tùy biến khi chạy lại, không tạo consent cho persona. Bootstrap cần operator công bố nội dung riêng trước khi nhận đăng ký mới. Hợp đồng và migration tại [LEGAL_POLICIES](#document-094).
 
 Package frontend-fuzcake-v1 khai báo marketplaceReady=false. Launcher chọn một frontend-builtin-vN theo cấu hình bên dưới; không tự chuyển sang frontend-fuzcake-vN hoặc dùng một module riêng làm giao diện marketplace thay thế.
 
 #### Fuzcake account và bộ sưu tập công khai mới
 
-[Fuzcake account](#document-104) đăng ký bằng email trong triển khai dùng profile fuzcake, tách khỏi các quyền Customer/Seller/Admin. Bộ dữ liệu 200 persona ghi rõ account type; đăng ký mới không tạo Persona/ví hoặc gán quyền. Thiết kế cho phép bổ sung dịch vụ danh tính độc lập phục vụ nhiều nền tảng do rango phát triển, nhưng hiện chưa có SSO hoặc tự liên kết tài khoản theo email.
+[Fuzcake account](#document-105) đăng ký bằng email trong triển khai dùng profile fuzcake, tách khỏi các quyền Customer/Seller/Admin. Bộ dữ liệu 200 persona ghi rõ account type; đăng ký mới không tạo Persona/ví hoặc gán quyền. Thiết kế cho phép bổ sung dịch vụ danh tính độc lập phục vụ nhiều nền tảng do rango phát triển, nhưng hiện chưa có SSO hoặc tự liên kết tài khoản theo email.
 
 Frontend mới có [bộ sưu tập công khai](#document-044) tại /shop, /products/<id>, /stores và /stores/<slug>: tìm kiếm, danh mục, sắp theo tên, cursor, chi tiết/gian hàng, gallery, chính sách gian hàng và lịch sử thiết bị tự chọn. Không bịa chỉ số popularity hoặc tổng đơn từ một trang. [Giỏ hàng theo tài khoản](#document-046) tại /bag hỗ trợ chọn biến thể, thêm, sửa, xóa và kiểm tra sau gián đoạn bằng dữ liệu Saleor. Các đường này không tự đặt đơn hoặc thanh toán; checkout/workspace và chuyển launcher chưa được cung cấp bởi module giỏ.
 
@@ -2165,7 +2200,7 @@ Giá trị không hợp lệ làm backend dừng với lỗi cấu hình; không
 
 JSON gốc nằm tại media/fuzcake/datas/cardList_en.json, gồm 2.312 thẻ đủ điều kiện trong file đã nhận. Lệnh `python manage.py check_fuzcake_catalog --source PATH` chỉ kiểm tra, không tạo sản phẩm hoặc tải ảnh. `seed_fuzcake_catalog --source PATH --yes` mới thực hiện nhập và xuất bản sản phẩm qua Saleor. Parser lấy giá từ card_idx nhân 10 VND; giữ tên, mô tả dưới dạng văn bản, category và thuộc tính tùy chọn. Không thực thi thẻ hoặc chỉ dẫn nằm trong mô tả. URL ảnh phải thuộc HTTPS cookierunbraverse.com đúng hostname, không nhận URL giả mạo hoặc credential trong URL.
 
-Ảnh được kiểm nội dung/byte/pixel, chuẩn hóa JPEG và giữ trong MEDIA_ROOT/fuzcake/uploads/source-images; bản dùng cho sản phẩm được upload qua multipart sang media storage của Saleor. Database không giữ bytes hoặc base64 của ảnh nguồn. [FUZCAKE_CATALOG_IMPORT](#document-076) mô tả binding, checkpoint và cách xử lý kết quả chưa rõ. Importer giữ nguồn riêng. Quản lý file sản phẩm và tin nhắn dùng [PRODUCT_MEDIA](#document-108) và [DIRECT_MESSAGES](#document-073), với quyền, retention và cleanup riêng.
+Ảnh được kiểm nội dung/byte/pixel, chuẩn hóa JPEG và giữ trong MEDIA_ROOT/fuzcake/uploads/source-images; bản dùng cho sản phẩm được upload qua multipart sang media storage của Saleor. Database không giữ bytes hoặc base64 của ảnh nguồn. [FUZCAKE_CATALOG_IMPORT](#document-076) mô tả binding, checkpoint và cách xử lý kết quả chưa rõ. Importer giữ nguồn riêng. Quản lý file sản phẩm và tin nhắn dùng [PRODUCT_MEDIA](#document-109) và [DIRECT_MESSAGES](#document-073), với quyền, retention và cleanup riêng.
 
 Giấy phép mã nguồn không cấp quyền sở hữu artwork trong JSON hoặc tại website nguồn. Khi phân phối ảnh phải giữ xuất xứ và quyền của tác giả. Các upload runtime trong media/uploads/ và media/fuzcake/uploads/ bị Git ignore và không được đưa vào bản source ZIP. Chỉ JSON đầu vào được phép đi cùng source; không đưa file upload vào source để làm ví dụ.
 
@@ -2179,11 +2214,11 @@ Các gói gồm PSA Value/Regular, Beckett Base/Standard, CGC Bulk/Standard và 
 
 Năm phiên thuộc năm Seller khác nhau, kết thúc lần lượt lúc 12:00, 13:00, 14:00, 15:00 và 16:00 UTC ngày 31/12/2027, tương ứng 19:00 đến 23:00 UTC+07:00. Nếu tạo trước hạn, phiên bắt đầu trước thời điểm setup một phút. Nếu setup sau lịch này, các phiên mới được lưu là đã kết thúc; không tự đổi năm. Chạy lại giữ mọi chỉnh sửa, bid và quyết định hiện có. API trả isFuzcakeData theo binding riêng; UI hiển thị nhãn Fuzcake data và bộ đếm ngày, giờ, phút, giây cập nhật mỗi giây.
 
-Sự kiện tạo phiên ghi Admin fuzcake là người thao tác; không tạo bid, consent của Seller/Buyer, bảo đảm tài chính, receipt hoặc payment. Người tham gia tự xác nhận theo luồng đấu giá hiện hành. Năm phiên showcase giữ chế độ mô phỏng, không tự đổi thành phiên credit. Seller công bố phiên credit riêng qua workflow có native hold, điều khoản và bảo đảm; Buyer tự chấp thuận theo [MARKETPLACE_AUCTIONS](#document-095).
+Sự kiện tạo phiên ghi Admin fuzcake là người thao tác; không tạo bid, consent của Seller/Buyer, bảo đảm tài chính, receipt hoặc payment. Người tham gia tự xác nhận theo luồng đấu giá hiện hành. Năm phiên showcase giữ chế độ mô phỏng, không tự đổi thành phiên credit. Seller công bố phiên credit riêng qua workflow có native hold, điều khoản và bảo đảm; Buyer tự chấp thuận theo [MARKETPLACE_AUCTIONS](#document-096).
 
 #### Bộ dữ liệu có thể tái sử dụng
 
-[Fuzcake Universe](#document-129) chứa danh mục persona, địa chỉ, thẻ/nguồn nạp và thương hiệu hư cấu có giấy phép riêng (`fuzcake-data/LICENSE`), kèm ghi công và nguồn. Đây là dữ liệu mô tả source; việc được đặt trong gói không tự nhập nó vào database hoặc cấp khả năng thanh toán. Ảnh thẻ, icon và font bên thứ ba giữ quyền tương ứng.
+[Fuzcake Universe](#document-131) chứa danh mục persona, địa chỉ, thẻ/nguồn nạp và thương hiệu hư cấu có giấy phép riêng (`fuzcake-data/LICENSE`), kèm ghi công và nguồn. Đây là dữ liệu mô tả source; việc được đặt trong gói không tự nhập nó vào database hoặc cấp khả năng thanh toán. Ảnh thẻ, icon và font bên thứ ba giữ quyền tương ứng.
 
 #### Đọc thông tin thương hiệu
 
@@ -2195,7 +2230,7 @@ Catalog brand có description giới thiệu đặc thù từng hãng, specialty
 
 #### Đánh giá sản phẩm sau mua
 
-[PRODUCT_REVIEWS](#document-109) cung cấp backend đánh giá theo từng đơn, seller phản hồi, Admin quản trị hiển thị, báo cáo và thống kê. Setup không tạo review mua hàng hoặc xác nhận nhận hàng giả; chức năng cùng dùng được ở bootstrap.
+[PRODUCT_REVIEWS](#document-110) cung cấp backend đánh giá theo từng đơn, seller phản hồi, Admin quản trị hiển thị, báo cáo và thống kê. Setup không tạo review mua hàng hoặc xác nhận nhận hàng giả; chức năng cùng dùng được ở bootstrap.
 
 
 #### Hộp thư và file tin nhắn
@@ -2206,7 +2241,7 @@ Profile dùng [DIRECT_MESSAGES](#document-073) của backend chung. File upload 
 
 Seller có ví persona dùng được PARTICIPATION, BID_TOTAL và PREFUNDED_LIMIT qua API backend. Các policy gắn với phiên, có dấu kiểm consent, giữ hàng native, review có bằng chứng và quyết toán credit. Không cần provider ngân hàng để ghi khoản giữ nội bộ.
 
-Operator kiểm và bật native anonymous checkout reservation bằng quyền settings native trước sử dụng đường credit. Đây là bước cấu hình kỹ thuật riêng, không tự suy đã sẵn sàng từ việc seed persona hoặc fixture mô phỏng. devctl saleor-check --auction-stock kiểm adapter và cờ này bằng đọc. Xem [MARKETPLACE_AUCTIONS](#document-095) về tham số, quyền và phục hồi.
+Operator kiểm và bật native anonymous checkout reservation bằng quyền settings native trước sử dụng đường credit. Đây là bước cấu hình kỹ thuật riêng, không tự suy đã sẵn sàng từ việc seed persona hoặc fixture mô phỏng. devctl saleor-check --auction-stock kiểm adapter và cờ này bằng đọc. Xem [MARKETPLACE_AUCTIONS](#document-096) về tham số, quyền và phục hồi.
 
 Bộ khởi chạy frontend tiếp tục chọn frontend-fuzcake-vN theo quy tắc phiên và readiness. Schema/backend mới không tự hoàn thiện giao diện, không bật readiness hoặc khôi phục layout builtin đã loại. frontend-builtin chỉ chạy giao diện được chọn, không seed hoặc tự đổi policy.
 
@@ -7044,6 +7079,44 @@ mutation EditMyDemoAuctionPlan($clientReference: UUID!, $demoAccepted: Boolean!,
 }
 ```
 
+#### executeAdminGradeSubmitOwnerAction
+
+`mutation` → `GradeSubmitOperation` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `arguments` | `GenericScalar!` | req | `—` |  |
+| `clientReference` | `UUID!` | req | `—` |  |
+| `operation` | `String!` | req | `—` |  |
+| `operationsConfirmed` | `Boolean!` | req | `—` |  |
+| `submissionId` | `ID!` | req | `—` |  |
+
+```graphql
+mutation ExecuteAdminGradeSubmitOwnerAction($arguments: GenericScalar!, $clientReference: UUID!, $operation: String!, $operationsConfirmed: Boolean!, $submissionId: ID!) {
+  executeAdminGradeSubmitOwnerAction(
+    arguments: $arguments
+    clientReference: $clientReference
+    operation: $operation
+    operationsConfirmed: $operationsConfirmed
+    submissionId: $submissionId
+  ) {
+    ok
+    recorded
+    commandId
+    affected
+    errors {
+      code
+      severity
+      field
+      message
+      params
+    }
+  }
+}
+```
+
 #### followAuctionPreview
 
 `mutation` → `FollowOperation` · resolver: `apps.core.manual_schema`.
@@ -7749,6 +7822,42 @@ mutation ModerateReportedSellerProposal($clientReference: UUID!, $expectedModera
       kind
       status
     }
+    errors {
+      code
+      severity
+      field
+      message
+      params
+    }
+  }
+}
+```
+
+#### observeAdminGradeSubmitPublication
+
+`mutation` → `GradeSubmitOperation` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `clientReference` | `UUID!` | req | `—` |  |
+| `expectedProductRevision` | `Int!` | req | `—` |  |
+| `listingId` | `UUID!` | req | `—` |  |
+| `operationsConfirmed` | `Boolean!` | req | `—` |  |
+
+```graphql
+mutation ObserveAdminGradeSubmitPublication($clientReference: UUID!, $expectedProductRevision: Int!, $listingId: UUID!, $operationsConfirmed: Boolean!) {
+  observeAdminGradeSubmitPublication(
+    clientReference: $clientReference
+    expectedProductRevision: $expectedProductRevision
+    listingId: $listingId
+    operationsConfirmed: $operationsConfirmed
+  ) {
+    ok
+    recorded
+    commandId
+    affected
     errors {
       code
       severity
@@ -9127,6 +9236,60 @@ mutation ReconcileMyOrderPlacement($clientReference: UUID!) {
       createdAt
       updatedAt
     }
+    errors {
+      code
+      severity
+      field
+      message
+      params
+    }
+  }
+}
+```
+
+#### recordAdminGradeSubmitMilestone
+
+`mutation` → `GradeSubmitOperation` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `cardReferences` | `[String!]` | opt | `—` |  |
+| `clientReference` | `UUID!` | req | `—` |  |
+| `evidenceReference` | `UUID!` | req | `—` |  |
+| `internalNote` | `String` | def | `""` |  |
+| `kind` | `String` | def | `"MILESTONE"` |  |
+| `milestone` | `String!` | req | `—` |  |
+| `occurredAt` | `DateTime!` | req | `—` |  |
+| `operationsConfirmed` | `Boolean!` | req | `—` |  |
+| `previewDigest` | `String!` | req | `—` |  |
+| `publicMessage` | `String!` | req | `—` |  |
+| `reason` | `String` | def | `""` |  |
+| `scopeId` | `ID!` | req | `—` |  |
+| `scopeKind` | `String!` | req | `—` |  |
+
+```graphql
+mutation RecordAdminGradeSubmitMilestone($cardReferences: [String!], $clientReference: UUID!, $evidenceReference: UUID!, $internalNote: String, $kind: String, $milestone: String!, $occurredAt: DateTime!, $operationsConfirmed: Boolean!, $previewDigest: String!, $publicMessage: String!, $reason: String, $scopeId: ID!, $scopeKind: String!) {
+  recordAdminGradeSubmitMilestone(
+    cardReferences: $cardReferences
+    clientReference: $clientReference
+    evidenceReference: $evidenceReference
+    internalNote: $internalNote
+    kind: $kind
+    milestone: $milestone
+    occurredAt: $occurredAt
+    operationsConfirmed: $operationsConfirmed
+    previewDigest: $previewDigest
+    publicMessage: $publicMessage
+    reason: $reason
+    scopeId: $scopeId
+    scopeKind: $scopeKind
+  ) {
+    ok
+    recorded
+    commandId
+    affected
     errors {
       code
       severity
@@ -14237,6 +14400,50 @@ mutation StartMyVnpaySandboxPayment($clientReference: UUID!, $demoAccepted: Bool
 }
 ```
 
+#### submitAdminFuzcakeGrading
+
+`mutation` → `GradeSubmitOperation` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `acceptedTerms` | `Boolean!` | req | `—` |  |
+| `cards` | `[SubmissionCardInput!]!` | req | `—` |  |
+| `clientReference` | `UUID!` | req | `—` |  |
+| `expectedPackageRevision` | `Int!` | req | `—` |  |
+| `operationsConfirmed` | `Boolean!` | req | `—` |  |
+| `ownerId` | `ID!` | req | `—` |  |
+| `packageCode` | `String!` | req | `—` |  |
+| `termsVersion` | `String!` | req | `—` |  |
+
+```graphql
+mutation SubmitAdminFuzcakeGrading($acceptedTerms: Boolean!, $cards: [SubmissionCardInput!]!, $clientReference: UUID!, $expectedPackageRevision: Int!, $operationsConfirmed: Boolean!, $ownerId: ID!, $packageCode: String!, $termsVersion: String!) {
+  submitAdminFuzcakeGrading(
+    acceptedTerms: $acceptedTerms
+    cards: $cards
+    clientReference: $clientReference
+    expectedPackageRevision: $expectedPackageRevision
+    operationsConfirmed: $operationsConfirmed
+    ownerId: $ownerId
+    packageCode: $packageCode
+    termsVersion: $termsVersion
+  ) {
+    ok
+    recorded
+    commandId
+    affected
+    errors {
+      code
+      severity
+      field
+      message
+      params
+    }
+  }
+}
+```
+
 #### submitBuyingProposal
 
 `mutation` → `BuyingWriteResult` · resolver: `apps.buying_requests.schema`.
@@ -17171,6 +17378,232 @@ query AdminFuzcakeDeliverySummary {
     delivered
     returned
     canceled
+  }
+}
+```
+
+#### adminGradeSubmitCommand
+
+`query` → `GradeSubmitCommandProof!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `clientReference` | `UUID!` | req | `—` |  |
+
+```graphql
+query AdminGradeSubmitCommand($clientReference: UUID!) {
+  adminGradeSubmitCommand(clientReference: $clientReference) {
+    commandId
+    operation
+    capacity
+    affected
+    createdAt
+  }
+}
+```
+
+#### adminGradeSubmitHistory
+
+`query` → `AdminGradeSubmitHistory!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `submissionId` | `ID!` | req | `—` |  |
+| `first` | `Int` | opt | `—` |  |
+| `beforeId` | `ID` | opt | `—` |  |
+
+```graphql
+query AdminGradeSubmitHistory($submissionId: ID!, $first: Int, $beforeId: ID) {
+  adminGradeSubmitHistory(
+    submissionId: $submissionId
+    first: $first
+    beforeId: $beforeId
+  ) {
+    items {
+      id
+      kind
+      milestone
+      revision
+      cardReferences
+      occurredAt
+      recordedAt
+      publicMessage
+      isRedacted
+      privateExpiresAt
+      sourceKind
+      sourceId
+      capacity
+      actorId
+      internalNote
+      reason
+      evidenceReference
+      before
+      after
+      source
+    }
+    totalCount
+    hasNextPage
+    endId
+  }
+}
+```
+
+#### adminGradeSubmitJourney
+
+`query` → `GradeSubmitJourney!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `submissionId` | `ID!` | req | `—` |  |
+
+```graphql
+query AdminGradeSubmitJourney($submissionId: ID!) {
+  adminGradeSubmitJourney(submissionId: $submissionId) {
+    submissionId
+    submissionStatus
+    submissionRevision
+    revision
+    status
+    cards {
+      reference
+      milestone
+      currentMilestone
+      checkRequired
+      listingState
+      publicationObservedAt
+    }
+    completedAt
+    hasOpenCase
+    source
+    providerVerified
+  }
+}
+```
+
+#### adminGradeSubmitJourneys
+
+`query` → `GradeSubmitPage!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `first` | `Int` | opt | `—` |  |
+| `cursor` | `String` | opt | `—` |  |
+| `status` | `String` | opt | `—` |  |
+| `packageCode` | `String` | opt | `—` |  |
+| `cardQuery` | `String` | opt | `—` |  |
+| `milestone` | `String` | opt | `—` |  |
+| `checkRequired` | `Boolean` | opt | `—` |  |
+| `outboundBatchId` | `ID` | opt | `—` |  |
+| `internationalReturnId` | `ID` | opt | `—` |  |
+| `ownerReturnId` | `ID` | opt | `—` |  |
+
+```graphql
+query AdminGradeSubmitJourneys($first: Int, $cursor: String, $status: String, $packageCode: String, $cardQuery: String, $milestone: String, $checkRequired: Boolean, $outboundBatchId: ID, $internationalReturnId: ID, $ownerReturnId: ID) {
+  adminGradeSubmitJourneys(
+    first: $first
+    cursor: $cursor
+    status: $status
+    packageCode: $packageCode
+    cardQuery: $cardQuery
+    milestone: $milestone
+    checkRequired: $checkRequired
+    outboundBatchId: $outboundBatchId
+    internationalReturnId: $internationalReturnId
+    ownerReturnId: $ownerReturnId
+  ) {
+    items {
+      submissionId
+      submissionStatus
+      submissionRevision
+      revision
+      status
+      cards {
+        reference
+        milestone
+        currentMilestone
+        checkRequired
+        listingState
+        publicationObservedAt
+      }
+      completedAt
+      hasOpenCase
+      source
+      providerVerified
+    }
+    totalCount
+    hasNextPage
+    nextCursor
+  }
+}
+```
+
+#### adminGradeSubmitOwnerOffer
+
+`query` → `GenericScalar!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `submissionId` | `ID!` | req | `—` |  |
+| `kind` | `String!` | req | `—` |  |
+
+```graphql
+query AdminGradeSubmitOwnerOffer($submissionId: ID!, $kind: String!) {
+  adminGradeSubmitOwnerOffer(submissionId: $submissionId, kind: $kind)
+}
+```
+
+#### adminGradeSubmitPreview
+
+`query` → `GradeSubmitPreview!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `scopeKind` | `String!` | req | `—` |  |
+| `scopeId` | `ID!` | req | `—` |  |
+| `milestone` | `String!` | req | `—` |  |
+| `kind` | `String` | def | `"MILESTONE"` |  |
+| `cardReferences` | `[String!]` | opt | `—` |  |
+
+```graphql
+query AdminGradeSubmitPreview($scopeKind: String!, $scopeId: ID!, $milestone: String!, $kind: String, $cardReferences: [String!]) {
+  adminGradeSubmitPreview(
+    scopeKind: $scopeKind
+    scopeId: $scopeId
+    milestone: $milestone
+    kind: $kind
+    cardReferences: $cardReferences
+  ) {
+    canRecord
+    previewDigest
+    scopeKind
+    scopeId
+    milestone
+    affected {
+      canRecord
+      blockers {
+        code
+        severity
+        field
+        message
+        params
+      }
+      submissionId
+      submissionRevision
+      journeyRevision
+      cardReferences
+    }
   }
 }
 ```
@@ -20261,6 +20694,36 @@ query FeaturedProducts($first: Int, $after: String) {
 }
 ```
 
+#### gradeSubmitConfig
+
+`query` → `GradeSubmitConfig!` · resolver: `apps.grading.journey_schema`.
+
+
+
+No arguments.
+
+```graphql
+query GradeSubmitConfig {
+  gradeSubmitConfig {
+    enabled
+    fuzcakeDelegationEnabled
+    pageSize
+    maxAffected
+    maxEvents
+    detailRetentionDays
+    lookbackDays
+    textMaxLength
+    milestones {
+      code
+      number
+      label
+      scopes
+    }
+    ownerOperations
+  }
+}
+```
+
 #### gradingBatchCandidates
 
 `query` → `BatchCandidatePage!` · resolver: `apps.grading.batch_schema`.
@@ -22193,6 +22656,140 @@ query MyFuzcakeDelivery($id: ID!) {
 }
 ```
 
+#### myGradeSubmitHistory
+
+`query` → `GradeSubmitHistory!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `submissionId` | `ID!` | req | `—` |  |
+| `first` | `Int` | opt | `—` |  |
+| `beforeId` | `ID` | opt | `—` |  |
+
+```graphql
+query MyGradeSubmitHistory($submissionId: ID!, $first: Int, $beforeId: ID) {
+  myGradeSubmitHistory(
+    submissionId: $submissionId
+    first: $first
+    beforeId: $beforeId
+  ) {
+    items {
+      id
+      kind
+      milestone
+      revision
+      cardReferences
+      occurredAt
+      recordedAt
+      publicMessage
+      isRedacted
+      privateExpiresAt
+      sourceKind
+      sourceId
+      capacity
+    }
+    totalCount
+    hasNextPage
+    endId
+  }
+}
+```
+
+#### myGradeSubmitJourney
+
+`query` → `GradeSubmitJourney!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `submissionId` | `ID!` | req | `—` |  |
+
+```graphql
+query MyGradeSubmitJourney($submissionId: ID!) {
+  myGradeSubmitJourney(submissionId: $submissionId) {
+    submissionId
+    submissionStatus
+    submissionRevision
+    revision
+    status
+    cards {
+      reference
+      milestone
+      currentMilestone
+      checkRequired
+      listingState
+      publicationObservedAt
+    }
+    completedAt
+    hasOpenCase
+    source
+    providerVerified
+  }
+}
+```
+
+#### myGradeSubmitJourneys
+
+`query` → `GradeSubmitPage!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `first` | `Int` | opt | `—` |  |
+| `cursor` | `String` | opt | `—` |  |
+| `status` | `String` | opt | `—` |  |
+| `packageCode` | `String` | opt | `—` |  |
+| `cardQuery` | `String` | opt | `—` |  |
+| `milestone` | `String` | opt | `—` |  |
+| `checkRequired` | `Boolean` | opt | `—` |  |
+| `outboundBatchId` | `ID` | opt | `—` |  |
+| `internationalReturnId` | `ID` | opt | `—` |  |
+| `ownerReturnId` | `ID` | opt | `—` |  |
+
+```graphql
+query MyGradeSubmitJourneys($first: Int, $cursor: String, $status: String, $packageCode: String, $cardQuery: String, $milestone: String, $checkRequired: Boolean, $outboundBatchId: ID, $internationalReturnId: ID, $ownerReturnId: ID) {
+  myGradeSubmitJourneys(
+    first: $first
+    cursor: $cursor
+    status: $status
+    packageCode: $packageCode
+    cardQuery: $cardQuery
+    milestone: $milestone
+    checkRequired: $checkRequired
+    outboundBatchId: $outboundBatchId
+    internationalReturnId: $internationalReturnId
+    ownerReturnId: $ownerReturnId
+  ) {
+    items {
+      submissionId
+      submissionStatus
+      submissionRevision
+      revision
+      status
+      cards {
+        reference
+        milestone
+        currentMilestone
+        checkRequired
+        listingState
+        publicationObservedAt
+      }
+      completedAt
+      hasOpenCase
+      source
+      providerVerified
+    }
+    totalCount
+    hasNextPage
+    nextCursor
+  }
+}
+```
+
 #### myGradingBatch
 
 `query` → `GradingBatch!` · resolver: `apps.grading.batch_schema`.
@@ -23007,6 +23604,25 @@ query MyGradingSubmissionHistory($id: ID!, $first: Int, $beforeId: ID) {
 ```graphql
 query MyGradingSubmissionProgress($submissionId: ID!) {
   myGradingSubmissionProgress(submissionId: $submissionId) {
+    journey {
+      submissionId
+      submissionStatus
+      submissionRevision
+      revision
+      status
+      cards {
+        reference
+        milestone
+        currentMilestone
+        checkRequired
+        listingState
+        publicationObservedAt
+      }
+      completedAt
+      hasOpenCase
+      source
+      providerVerified
+    }
     submissionId
     status
     revision
@@ -27683,6 +28299,44 @@ Administrative summary; private contacts are masked unless explicitly allowed.
 | `guaranteeEvents` | `[DemoGuaranteeEvent!]!` | — |  |
 | `userId` | `ID!` | — |  |
 
+#### AdminGradeSubmitEvent
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `id` | `ID!` | — |  |
+| `kind` | `String!` | — |  |
+| `milestone` | `String!` | — |  |
+| `revision` | `Int!` | — |  |
+| `cardReferences` | `[String!]!` | — |  |
+| `occurredAt` | `DateTime!` | — |  |
+| `recordedAt` | `DateTime!` | — |  |
+| `publicMessage` | `String!` | — |  |
+| `isRedacted` | `Boolean!` | — |  |
+| `privateExpiresAt` | `DateTime!` | — |  |
+| `sourceKind` | `String!` | — |  |
+| `sourceId` | `ID!` | — |  |
+| `capacity` | `String!` | — |  |
+| `actorId` | `ID!` | — |  |
+| `internalNote` | `String!` | — |  |
+| `reason` | `String!` | — |  |
+| `evidenceReference` | `UUID` | — |  |
+| `before` | `GenericScalar!` | — |  |
+| `after` | `GenericScalar!` | — |  |
+| `source` | `GenericScalar!` | — |  |
+
+#### AdminGradeSubmitHistory
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `items` | `[AdminGradeSubmitEvent!]!` | — |  |
+| `totalCount` | `Int!` | — |  |
+| `hasNextPage` | `Boolean!` | — |  |
+| `endId` | `ID` | — |  |
+
 #### AdminGradingBatch
 
 
@@ -29888,6 +30542,156 @@ The `GenericScalar` scalar type represents a generic GraphQL scalar value that c
 | `maxEventsPerOrder` | `Int!` | — |  |
 | `transferInstructions` | `String!` | — |  |
 
+#### GradeSubmitAffected
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `canRecord` | `Boolean!` | — |  |
+| `blockers` | `[IssueType!]!` | — |  |
+| `submissionId` | `ID!` | — |  |
+| `submissionRevision` | `Int!` | — |  |
+| `journeyRevision` | `Int!` | — |  |
+| `cardReferences` | `[String!]!` | — |  |
+
+#### GradeSubmitCard
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `reference` | `String!` | — |  |
+| `milestone` | `String!` | — |  |
+| `currentMilestone` | `String!` | — |  |
+| `checkRequired` | `Boolean!` | — |  |
+| `listingState` | `String` | — |  |
+| `publicationObservedAt` | `DateTime` | — |  |
+
+#### GradeSubmitCommandProof
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `commandId` | `ID!` | — |  |
+| `operation` | `String!` | — |  |
+| `capacity` | `String!` | — |  |
+| `affected` | `[ID!]!` | — |  |
+| `createdAt` | `DateTime!` | — |  |
+
+#### GradeSubmitConfig
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `enabled` | `Boolean!` | — |  |
+| `fuzcakeDelegationEnabled` | `Boolean!` | — |  |
+| `pageSize` | `Int!` | — |  |
+| `maxAffected` | `Int!` | — |  |
+| `maxEvents` | `Int!` | — |  |
+| `detailRetentionDays` | `Int!` | — |  |
+| `lookbackDays` | `Int!` | — |  |
+| `textMaxLength` | `Int!` | — |  |
+| `milestones` | `[GradeSubmitMilestone!]!` | — |  |
+| `ownerOperations` | `[String!]!` | — |  |
+
+#### GradeSubmitEvent
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `id` | `ID!` | — |  |
+| `kind` | `String!` | — |  |
+| `milestone` | `String!` | — |  |
+| `revision` | `Int!` | — |  |
+| `cardReferences` | `[String!]!` | — |  |
+| `occurredAt` | `DateTime!` | — |  |
+| `recordedAt` | `DateTime!` | — |  |
+| `publicMessage` | `String!` | — |  |
+| `isRedacted` | `Boolean!` | — |  |
+| `privateExpiresAt` | `DateTime!` | — |  |
+| `sourceKind` | `String!` | — |  |
+| `sourceId` | `ID!` | — |  |
+| `capacity` | `String!` | — |  |
+
+#### GradeSubmitHistory
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `items` | `[GradeSubmitEvent!]!` | — |  |
+| `totalCount` | `Int!` | — |  |
+| `hasNextPage` | `Boolean!` | — |  |
+| `endId` | `ID` | — |  |
+
+#### GradeSubmitJourney
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `submissionId` | `ID!` | — |  |
+| `submissionStatus` | `String!` | — |  |
+| `submissionRevision` | `Int!` | — |  |
+| `revision` | `Int!` | — |  |
+| `status` | `String!` | — |  |
+| `cards` | `[GradeSubmitCard!]!` | — |  |
+| `completedAt` | `DateTime` | — |  |
+| `hasOpenCase` | `Boolean` | — |  |
+| `source` | `String!` | — |  |
+| `providerVerified` | `Boolean!` | — |  |
+
+#### GradeSubmitMilestone
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `code` | `String!` | — |  |
+| `number` | `String!` | — |  |
+| `label` | `String!` | — |  |
+| `scopes` | `[String!]!` | — |  |
+
+#### GradeSubmitOperation
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `ok` | `Boolean!` | — |  |
+| `recorded` | `Boolean!` | — |  |
+| `commandId` | `ID` | — |  |
+| `affected` | `[ID!]` | — |  |
+| `errors` | `[IssueType!]!` | — |  |
+
+#### GradeSubmitPage
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `items` | `[GradeSubmitJourney!]!` | — |  |
+| `totalCount` | `Int!` | — |  |
+| `hasNextPage` | `Boolean!` | — |  |
+| `nextCursor` | `String` | — |  |
+
+#### GradeSubmitPreview
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `canRecord` | `Boolean!` | — |  |
+| `previewDigest` | `String!` | — |  |
+| `scopeKind` | `String!` | — |  |
+| `scopeId` | `ID!` | — |  |
+| `milestone` | `String!` | — |  |
+| `affected` | `[GradeSubmitAffected!]!` | — |  |
+
 #### GradingBatch
 
 
@@ -30238,6 +31042,7 @@ The `GenericScalar` scalar type represents a generic GraphQL scalar value that c
 
 | Field | Type | Default for input | Description |
 |---|---|---|---|
+| `journey` | `GradeSubmitJourney` | — |  |
 | `submissionId` | `ID!` | — |  |
 | `status` | `String!` | — |  |
 | `revision` | `Int!` | — |  |
@@ -33458,7 +34263,7 @@ Các endpoint dưới đây không thay thế domain mutation GraphQL và không
 | Endpoint | Method / scope | Response / contract |
 |---|---|---|
 | /auth/csrf/ | GET, cùng cookie jar | JSON csrfToken và cookie; no-store; lấy lại sau login/session rotation |
-| /api/legal/policies/ | GET công khai | Bộ văn bản hiện hành, revision và toàn văn; [LEGAL_POLICIES](#document-093) |
+| /api/legal/policies/ | GET công khai | Bộ văn bản hiện hành, revision và toàn văn; [LEGAL_POLICIES](#document-094) |
 | /api/legal/policies/{slug}/ | GET công khai | Một văn bản hiện hành |
 | /api/legal/policies/{slug}/versions/{version}/ | GET công khai | Đúng bản đã công bố trong context; không đổi sang bản mới |
 | /api/legal/acceptance/ | GET cần session | Nguyên văn Terms/Privacy được chính tài khoản chấp nhận khi đăng ký, hoặc null khi chưa có biên nhận; private/no-store |
@@ -33472,11 +34277,11 @@ Các endpoint dưới đây không thay thế domain mutation GraphQL và không
 | /api/activity/statistics/me/ | GET | Owner metrics hoặc unavailable rõ ràng; không giả 0 |
 | /api/activity/ | Legacy placeholder | 501 FEATURE_UNAVAILABLE, không nhận event |
 | /activity/, /activity/login/, /activity/logout/ | Session dashboard và Django auth form | UI thống kê riêng với quyền/allowlist/gates; không tự tracking |
-| /api/stores/{storeId}/logo/{revision}/ | GET/HEAD | Normalized image đúng visibility/revision, không static media bypass; [STORE_LOGOS](#document-118) |
-| /api/accounts/identity-images/{imageId}/ | GET/HEAD | Private owner/reviewer image, no-cache/retention/scope; [IDENTITY_EVIDENCE](#document-091) |
-| /api/grading/batch-proofs/{proofId}/ | GET/HEAD | Private/scoped batch evidence; [GRADING_BATCHES](#document-079) |
-| /api/grading/intake-images/{imageId}/ | GET/HEAD | Private intake image với role/owner binding; [GRADING_RECEIPTS](#document-083) |
-| /api/payments/vnpay-sandbox/ipn/ | Gateway callback theo ký số sandbox | Verify signature/amount/reference; idempotent result, không Saleor payment; [VNPAY_SANDBOX](#document-121) |
+| /api/stores/{storeId}/logo/{revision}/ | GET/HEAD | Normalized image đúng visibility/revision, không static media bypass; [STORE_LOGOS](#document-119) |
+| /api/accounts/identity-images/{imageId}/ | GET/HEAD | Private owner/reviewer image, no-cache/retention/scope; [IDENTITY_EVIDENCE](#document-092) |
+| /api/grading/batch-proofs/{proofId}/ | GET/HEAD | Private/scoped batch evidence; [GRADING_BATCHES](#document-080) |
+| /api/grading/intake-images/{imageId}/ | GET/HEAD | Private intake image với role/owner binding; [GRADING_RECEIPTS](#document-084) |
+| /api/payments/vnpay-sandbox/ipn/ | Gateway callback theo ký số sandbox | Verify signature/amount/reference; idempotent result, không Saleor payment; [VNPAY_SANDBOX](#document-122) |
 | /api/payments/vnpay-sandbox/return/ | Browser return theo gateway contract | Không dùng browser return làm xác nhận tiền thật |
 
 Path ID/revision không là permission; quyền và expiry luôn được kiểm trong view. Mọi URL image dùng nguồn
@@ -35939,6 +36744,80 @@ Permissions: Django model permissions only; API scope still applies.
 
 
 
+#### grading.GradeSubmitCommand
+
+Actor-bound idempotent command, including atomic batch fanout or explicit delegation.
+
+| Attribute | Storage type | null / blank | Default | Limits / choices | Relation |
+|---|---|---|---|---|---|
+| `id` | `BigAutoField` | False / True | `NOT_PROVIDED` |  |  |
+| `actor` | `ForeignKey` | False / False | `NOT_PROVIDED` |  | accounts.User |
+| `client_reference` | `UUIDField` | False / False | `NOT_PROVIDED` | max_length=32 |  |
+| `digest` | `CharField` | False / False | `NOT_PROVIDED` | max_length=64 |  |
+| `operation` | `CharField` | False / False | `NOT_PROVIDED` | max_length=64 |  |
+| `capacity` | `CharField` | False / False | `NOT_PROVIDED` | max_length=24 |  |
+| `scope_kind` | `CharField` | False / False | `NOT_PROVIDED` | max_length=24 |  |
+| `scope_id` | `PositiveBigIntegerField` | False / False | `NOT_PROVIDED` |  |  |
+| `affected` | `JSONField` | False / False | `list` |  |  |
+| `created_at` | `DateTimeField` | False / True | `NOT_PROVIDED` |  |  |
+
+Permissions: Django model permissions only; API scope still applies.
+
+- `grade_command_actor_nonce`: `{'name': 'grade_command_actor_nonce', 'fields': ('actor', 'client_reference')}`
+- `grade_command_capacity`: `{'name': 'grade_command_capacity', 'condition': <Q: (AND: ('capacity__in', ['OPERATOR', 'DELEGATED_OWNER']))>}`
+
+#### grading.GradeSubmitEvent
+
+Immutable actual observation or inspection correction, with owner/staff projections.
+
+| Attribute | Storage type | null / blank | Default | Limits / choices | Relation |
+|---|---|---|---|---|---|
+| `id` | `BigAutoField` | False / True | `NOT_PROVIDED` |  |  |
+| `journey` | `ForeignKey` | False / False | `NOT_PROVIDED` |  | grading.GradeSubmitJourney |
+| `command` | `ForeignKey` | False / False | `NOT_PROVIDED` |  | grading.GradeSubmitCommand |
+| `revision` | `PositiveIntegerField` | False / False | `NOT_PROVIDED` |  |  |
+| `kind` | `CharField` | False / False | `NOT_PROVIDED` | max_length=24 |  |
+| `milestone` | `CharField` | False / False | `NOT_PROVIDED` | max_length=48 |  |
+| `card_references` | `JSONField` | False / False | `list` |  |  |
+| `before` | `JSONField` | False / False | `dict` |  |  |
+| `after` | `JSONField` | False / False | `dict` |  |  |
+| `source` | `JSONField` | False / False | `dict` |  |  |
+| `occurred_at` | `DateTimeField` | False / False | `NOT_PROVIDED` |  |  |
+| `public_message` | `TextField` | False / False | `NOT_PROVIDED` |  |  |
+| `internal_note` | `TextField` | False / True | `NOT_PROVIDED` |  |  |
+| `reason` | `TextField` | False / True | `NOT_PROVIDED` |  |  |
+| `evidence_reference` | `UUIDField` | True / False | `NOT_PROVIDED` | max_length=32 |  |
+| `private_expires_at` | `DateTimeField` | False / False | `NOT_PROVIDED` |  |  |
+| `redacted_at` | `DateTimeField` | True / False | `NOT_PROVIDED` |  |  |
+| `created_at` | `DateTimeField` | False / True | `NOT_PROVIDED` |  |  |
+
+Permissions: Django model permissions only; API scope still applies.
+
+- `grade_event_journey_revision`: `{'name': 'grade_event_journey_revision', 'fields': ('journey', 'revision')}`
+- `grade_event_command_once`: `{'name': 'grade_event_command_once', 'fields': ('journey', 'command')}`
+- `grade_event_kind_valid`: `{'name': 'grade_event_kind_valid', 'condition': <Q: (AND: ('kind__in', ['MILESTONE', 'ADOPTED', 'CHECK_REQUIRED', 'CHECK_RESOLVED', 'OWNER_ACTION', 'PUBLICATION_OBSERVED']), ('revision__gte', 1))>}`
+
+#### grading.GradeSubmitJourney
+
+Per-card operational timeline; source custody and consent ledgers stay authoritative.
+
+| Attribute | Storage type | null / blank | Default | Limits / choices | Relation |
+|---|---|---|---|---|---|
+| `id` | `BigAutoField` | False / True | `NOT_PROVIDED` |  |  |
+| `submission` | `OneToOneField` | False / False | `NOT_PROVIDED` |  | grading.Submission |
+| `phase` | `CharField` | False / False | `NOT_STARTED` | max_length=16 |  |
+| `revision` | `PositiveIntegerField` | False / False | `1` |  |  |
+| `cards` | `JSONField` | False / False | `dict` |  |  |
+| `checks` | `JSONField` | False / False | `dict` |  |  |
+| `completed_at` | `DateTimeField` | True / False | `NOT_PROVIDED` |  |  |
+| `created_at` | `DateTimeField` | False / True | `NOT_PROVIDED` |  |  |
+| `updated_at` | `DateTimeField` | False / True | `NOT_PROVIDED` |  |  |
+
+Permissions: view_grading_journeys: View private GradeSubmit queues and operational timelines; manage_grading_journeys: Record evidenced GradeSubmit milestones and inspection corrections; operate_fuzcake_grading: Perform explicitly audited fuzcake grading owner and self-operator actions
+
+- `grade_journey_revision_valid`: `{'name': 'grade_journey_revision_valid', 'condition': <Q: (AND: ('revision__gte', 1))>}`
+- `grade_journey_phase_valid`: `{'name': 'grade_journey_phase_valid', 'condition': <Q: (OR: (AND: ('completed_at__isnull', False), ('phase', 'COMPLETED')), (AND: ('completed_at__isnull', True), ('phase__in', ['NOT_STARTED', 'ACTIVE', 'CANCELLED'])))>}`
+
 #### grading.GradingBatch
 
 Outbound whole-submission manifest with operator-reported shipment progress.
@@ -36578,7 +37457,7 @@ NotificationEvent(id, key, category, kind, title, body, target, audience, create
 |---|---|---|---|---|---|
 | `id` | `BigAutoField` | False / True | `NOT_PROVIDED` |  |  |
 | `key` | `CharField` | False / False | `NOT_PROVIDED` | max_length=220 |  |
-| `category` | `CharField` | False / False | `NOT_PROVIDED` | max_length=20; choices=MESSAGES,ORDERS,SELLER_NEWS,AUCTIONS,PRODUCTS,ACCOUNT |  |
+| `category` | `CharField` | False / False | `NOT_PROVIDED` | max_length=20; choices=GRADING,MESSAGES,ORDERS,SELLER_NEWS,AUCTIONS,PRODUCTS,ACCOUNT |  |
 | `kind` | `CharField` | False / False | `NOT_PROVIDED` | max_length=60 |  |
 | `title` | `CharField` | False / False | `NOT_PROVIDED` | max_length=250 |  |
 | `body` | `CharField` | False / False | `NOT_PROVIDED` | max_length=1000 |  |
@@ -36924,25 +37803,25 @@ riêng chỉ server gọi bằng app token phù hợp. API được khai báo kh
 
 | Namespace | Đối tượng / chức năng | Contract chính |
 |---|---|---|
-| accounts | Account, session, profile, password/email, address, admin account status, identity submission/evidence | [ACCOUNTS](#document-049), [ACCOUNT_ACCESS](#document-050), [PLATFORM_ACCOUNT_IDENTITY](#document-104), [ADDRESS_BOOK](#document-054), [ACCOUNT_ADMINISTRATION](#document-051), [IDENTITY_REVIEW](#document-092), [IDENTITY_EVIDENCE](#document-091) |
-| stores | Store profile/logo/visibility, seller application/review/history, pause và suspension độc lập | [STORES](#document-117), [SELLER_ONBOARDING](#document-113), [SELLER_APPLICATION_HISTORY](#document-111), [STORE_STATUS](#document-119), [STORE_LOGOS](#document-118) |
-| catalog | Native product browsing/discovery, favorites, managed product/variant/price/image/stock, review/reply | [CATALOG](#document-066), [PRODUCT_MANAGEMENT](#document-107), [PRODUCT_HIGHLIGHTS](#document-106), [FAVORITES](#document-074), [SELLER_REVIEWS](#document-115) |
-| commerce.cart/checkout | Native checkout capability, delivery quote, address selection, cart availability guards | [SHOPPING_CART](#document-116), [CHECKOUT_PREPARATION](#document-067), [CART_AVAILABILITY](#document-065) |
-| commerce.orders | Durable placement intent, native order binding/history, unknown outcome reconciliation | [ORDER_PLACEMENT](#document-100) |
-| commerce.seller_orders/delivery | Seller slice, preparation, handover, native shipment observation và customer receipt | [SELLER_ORDERS](#document-114), [ORDER_DELIVERY](#document-098), [MANUAL_OPERATIONS](#document-094) |
-| commerce.cancellations | Customer/seller inquiry, admin review, durable native cancellation execution | [ORDER_CANCELLATIONS](#document-097), [ORDER_GOVERNANCE](#document-099) |
-| commerce.order_governance | Counterparty consent, private complaints/replies, custody ledger và release/refund conditions | [ORDER_GOVERNANCE](#document-099), [HELD_TRANSFERS](#document-090) |
-| commerce.cod/payments | Cash entry/correction, native manual COD accounting, payment overview, VNPAY sandbox | [COD_COLLECTIONS](#document-068), [COD_NATIVE_POSTING](#document-069), [PAYMENT_OVERVIEW](#document-102), [VNPAY_SANDBOX](#document-121) |
-| conversations | Public product comments/replies, block preferences và moderation | [PRODUCT_COMMENTS](#document-105), [COMMENT_BLOCKING](#document-070) |
+| accounts | Account, session, profile, password/email, address, admin account status, identity submission/evidence | [ACCOUNTS](#document-049), [ACCOUNT_ACCESS](#document-050), [PLATFORM_ACCOUNT_IDENTITY](#document-105), [ADDRESS_BOOK](#document-054), [ACCOUNT_ADMINISTRATION](#document-051), [IDENTITY_REVIEW](#document-093), [IDENTITY_EVIDENCE](#document-092) |
+| stores | Store profile/logo/visibility, seller application/review/history, pause và suspension độc lập | [STORES](#document-118), [SELLER_ONBOARDING](#document-114), [SELLER_APPLICATION_HISTORY](#document-112), [STORE_STATUS](#document-120), [STORE_LOGOS](#document-119) |
+| catalog | Native product browsing/discovery, favorites, managed product/variant/price/image/stock, review/reply | [CATALOG](#document-066), [PRODUCT_MANAGEMENT](#document-108), [PRODUCT_HIGHLIGHTS](#document-107), [FAVORITES](#document-074), [SELLER_REVIEWS](#document-116) |
+| commerce.cart/checkout | Native checkout capability, delivery quote, address selection, cart availability guards | [SHOPPING_CART](#document-117), [CHECKOUT_PREPARATION](#document-067), [CART_AVAILABILITY](#document-065) |
+| commerce.orders | Durable placement intent, native order binding/history, unknown outcome reconciliation | [ORDER_PLACEMENT](#document-101) |
+| commerce.seller_orders/delivery | Seller slice, preparation, handover, native shipment observation và customer receipt | [SELLER_ORDERS](#document-115), [ORDER_DELIVERY](#document-099), [MANUAL_OPERATIONS](#document-095) |
+| commerce.cancellations | Customer/seller inquiry, admin review, durable native cancellation execution | [ORDER_CANCELLATIONS](#document-098), [ORDER_GOVERNANCE](#document-100) |
+| commerce.order_governance | Counterparty consent, private complaints/replies, custody ledger và release/refund conditions | [ORDER_GOVERNANCE](#document-100), [HELD_TRANSFERS](#document-091) |
+| commerce.cod/payments | Cash entry/correction, native manual COD accounting, payment overview, VNPAY sandbox | [COD_COLLECTIONS](#document-068), [COD_NATIVE_POSTING](#document-069), [PAYMENT_OVERVIEW](#document-103), [VNPAY_SANDBOX](#document-122) |
+| conversations | Public product comments/replies, block preferences và moderation | [PRODUCT_COMMENTS](#document-106), [COMMENT_BLOCKING](#document-070) |
 | buying_requests | Public buying request, private seller proposal, source moderation/report | [BUYING_REQUESTS](#document-063), [BUYING_MESSAGE_REPORTS](#document-062), [BUYING_MESSAGE_MODERATION](#document-061) |
-| moderation | Private allegations, decisions và scoped source context | [VIOLATION_REPORTS](#document-120), [CONTEXT_REPORTS](#document-071) |
-| grading | Package guide, submission, intake images/versions, outbound/return batches, results/decisions, domestic return, support/progress | [GRADING_SERVICE_GUIDE](#document-087), [GRADING_SUBMISSIONS](#document-089), [GRADING_RECEIPTS](#document-083), [GRADING_BATCHES](#document-079), [GRADING_RETURN_BATCHES](#document-086), [GRADING_RESULTS](#document-084), [GRADING_RETURNS](#document-085), [GRADING_CASES](#document-080), [GRADING_SHIPMENT_CASES](#document-088), [GRADING_PROGRESS](#document-082) |
-| warehouse | Holding terms, custody intake, extension review, handover và owner confirmation | [WAREHOUSE](#document-123) |
-| grading.listings | Owner intent, manual review và draft product cho thẻ grading | [GRADING_LISTINGS](#document-081) |
+| moderation | Private allegations, decisions và scoped source context | [VIOLATION_REPORTS](#document-121), [CONTEXT_REPORTS](#document-071) |
+| grading | Package guide, submission, intake images/versions, outbound/return batches, results/decisions, domestic return, support/progress | [GRADING_SERVICE_GUIDE](#document-088), [GRADING_SUBMISSIONS](#document-090), [GRADING_RECEIPTS](#document-084), [GRADING_BATCHES](#document-080), [GRADING_RETURN_BATCHES](#document-087), [GRADING_RESULTS](#document-085), [GRADING_RETURNS](#document-086), [GRADING_CASES](#document-081), [GRADING_SHIPMENT_CASES](#document-089), [GRADING_PROGRESS](#document-083) |
+| warehouse | Holding terms, custody intake, extension review, handover và owner confirmation | [WAREHOUSE](#document-125) |
+| grading.listings | Owner intent, manual review và draft product cho thẻ grading | [GRADING_LISTINGS](#document-082) |
 | auctions | Seller configuration/review/publication/follow; isolated local bid/guarantee simulator và withdrawal inquiry | [AUCTION_PLANS](#document-056), [AUCTION_PREVIEWS](#document-057), [AUCTION_SIMULATION](#document-058), [BID_WITHDRAWALS](#document-059) |
 | activity | Explicit consent/events/history/statistics, SQLite riêng, không tracking ngầm | [ACTIVITY](#document-052), [ACTIVITY_API_DESIGN](#document-053) |
-| reporting | Read-only owner/store/platform cached aggregates | [ORDER_REPORTING](#document-101) |
-| legal | Công bố chính sách, archive bất biến, consent đúng version khi đăng ký và biên nhận riêng | [LEGAL_POLICIES](#document-093) |
+| reporting | Read-only owner/store/platform cached aggregates | [ORDER_REPORTING](#document-102) |
+| legal | Công bố chính sách, archive bất biến, consent đúng version khi đăng ký và biên nhận riêng | [LEGAL_POLICIES](#document-094) |
 | core | Error registry, config/public policy, health, access/CSRF, maintenance/provisioning commands | [CONFIGURATION](#document-017), [ERRORS](#document-019), [LOCAL_DEVELOPMENT](#document-028), [SALEOR_INTEGRATION](#document-034) |
 | payments, fulfilment, grading_ai | Namespace dành cho adapter hoặc ranh giới riêng; không suy có API từ thư mục package | Chỉ operation được khai báo trong schema mới có contract; online-payment/AI feature gate trả lỗi rõ khi không khả dụng |
 
@@ -36966,16 +37845,22 @@ Luồng courier riêng: [FUZCAKE_DELIVERY](#document-077) cấp mã/phí, lấy 
 
 #### Đánh giá sản phẩm sau mua
 
-[PRODUCT_REVIEWS](#document-109) là hợp đồng backend đánh giá sản phẩm theo receipt, phản hồi seller và quản trị hiển thị; các API này dùng chung cho hai profile.
+[PRODUCT_REVIEWS](#document-110) là hợp đồng backend đánh giá sản phẩm theo receipt, phản hồi seller và quản trị hiển thị; các API này dùng chung cho hai profile.
 
 #### Mua hàng bằng credit fuzcake
 
-[WALLET_ORDER_PAYMENTS](#document-122) nối order native với khoản giữ credit fuzcake riêng; không trộn vào sổ held transfer hoặc native charges.
+[WALLET_ORDER_PAYMENTS](#document-123) nối order native với khoản giữ credit fuzcake riêng; không trộn vào sổ held transfer hoặc native charges.
+
+[WALLET_STATEMENT](#document-124) mô tả các API đọc giao dịch, khoản giữ của ví, liên kết order/auction/SCO và đối soát local cùng command operator chỉ đọc.
 
 
 #### Nhắn tin riêng và media
 
 [DIRECT_MESSAGES](#document-073) mô tả hội thoại hai bên, nguồn liên hệ, sửa/trích dẫn, hộp thư/read/block, upload filesystem, quyền đọc file, retention và phục hồi kết quả gửi.
+
+#### GradeSubmit
+
+Namespace `grading.journey`, `journey_owner`, `journey_publication` giữ timeline, signed preview, scoped Persona delegation, anonymous publication observation và cleanup. Models GradeSubmitJourney/Command/Event có migration và permission riêng; [GRADESUBMIT](#document-079) là hợp đồng scope, consent, cap và nâng cấp.
 
 
 
@@ -37389,6 +38274,20 @@ Defaults below come from the template, not the running environment. The server v
 | `grading_guide.max_cards` | `POLICY_GRADING_GUIDE_MAX_CARDS` | `100` |
 | `grading_guide.max_validity_days` | `POLICY_GRADING_GUIDE_MAX_VALIDITY_DAYS` | `90` |
 | `grading_guide.currencies` | `POLICY_GRADING_GUIDE_CURRENCIES` | `VND,USD,EUR` |
+
+#### grading_journey
+
+| Policy key | Environment variable | Template default |
+|---|---|---|
+| `grading_journey.enabled` | `POLICY_GRADING_JOURNEY_ENABLED` | `false` |
+| `grading_journey.fuzcake_delegation_enabled` | `POLICY_GRADING_JOURNEY_FUZCAKE_DELEGATION_ENABLED` | `false` |
+| `grading_journey.page_size` | `POLICY_GRADING_JOURNEY_PAGE_SIZE` | `20` |
+| `grading_journey.max_events` | `POLICY_GRADING_JOURNEY_MAX_EVENTS` | `500` |
+| `grading_journey.max_affected` | `POLICY_GRADING_JOURNEY_MAX_AFFECTED` | `50` |
+| `grading_journey.lookback_days` | `POLICY_GRADING_JOURNEY_LOOKBACK_DAYS` | `365` |
+| `grading_journey.text_max_length` | `POLICY_GRADING_JOURNEY_TEXT_MAX_LENGTH` | `2000` |
+| `grading_journey.detail_retention_days` | `POLICY_GRADING_JOURNEY_DETAIL_RETENTION_DAYS` | `365` |
+| `grading_journey.cleanup_batch_size` | `POLICY_GRADING_JOURNEY_CLEANUP_BATCH_SIZE` | `100` |
 
 #### grading_listings
 
@@ -37810,7 +38709,7 @@ query {
 }
 ```
 
-`publicConfig` chỉ hướng dẫn nhập liệu. `managementAccess` yêu cầu session và dùng role/permission thật. Không trả app token, staff password, cấu hình database hoặc cho client chỉnh publication preset. Dùng [PRODUCT_MANAGEMENT](#document-107) và [STORES](#document-117) cho bảng đối tượng, req/opt/def và các luồng.
+`publicConfig` chỉ hướng dẫn nhập liệu. `managementAccess` yêu cầu session và dùng role/permission thật. Không trả app token, staff password, cấu hình database hoặc cho client chỉnh publication preset. Dùng [PRODUCT_MANAGEMENT](#document-108) và [STORES](#document-118) cho bảng đối tượng, req/opt/def và các luồng.
 
 
 
@@ -37842,7 +38741,7 @@ Job native staff dùng management command createsuperuser của Saleor 3.23.44 k
 
 Builtin data importer dùng channel/currency đã chuẩn bị theo cấu hình, giữ các native binding và managed ownership. Phương án giao hàng công bố bởi seller được lưu/kiểm ở fuzzy-pancake, khác native checkout method. Shipping seeder lưu kho–channel, zone–channel rồi mới gắn kho–zone; tạo/kiểm method/channel price sau đó. Retry đọc trạng thái trước, không tự retry mutation có outcome chưa rõ. Giá reserved đã sửa được giữ và báo đối soát.
 
-[CATALOG](#document-066), [PRODUCT_MANAGEMENT](#document-107), [CHECKOUT_PREPARATION](#document-067), [ORDER_PLACEMENT](#document-100), [SELLER_DELIVERY](#document-112) chứa chi tiết revision/idempotency/quyền và giới hạn.
+[CATALOG](#document-066), [PRODUCT_MANAGEMENT](#document-108), [CHECKOUT_PREPARATION](#document-067), [ORDER_PLACEMENT](#document-101), [SELLER_DELIVERY](#document-113) chứa chi tiết revision/idempotency/quyền và giới hạn.
 
 #### Dashboard và kiểm tra
 
@@ -37871,7 +38770,7 @@ Luồng mới cũng tạo 12 bài cộng đồng, 30 phản hồi và lựa ch�
 
 JSON nguồn `media/fuzcake/datas/cardList_en.json` có 2.312 thẻ đủ điều kiện; parser kiểm định danh và URL ảnh, giữ tên/mô tả/thuộc tính, tính giá card_idx × 10 VND. Lệnh check_fuzcake_catalog chỉ kiểm dữ liệu. Setup gọi seed_fuzcake_catalog để nhập thông tin, ảnh, giá và kênh bán qua Saleor; chạy lại giữ listing đã hoàn thành và các chỉnh sửa sau đó.
 
-Setup mới chưa tạo các đơn mua/review/bình luận/view theo mỗi sản phẩm. Đã có năm auction cuối 2027 và tám gói grading minh họa. Ví có [luồng mua đơn một shop bằng credit](#document-122), giữ khoản dành cho đơn, chuyển cho seller đủ điều kiện và hoàn đủ sau hủy trước bàn giao đã xác nhận. Setup không tạo lịch sử mua/thanh toán giả. [Đấu giá credit và SCO](#document-095) có workflow giữ/chuyển/hoàn riêng; năm phiên showcase được seed vẫn giữ nguồn mô phỏng, không tự có native hold hoặc consent. Hoàn một phần có phạm vi riêng. Fuzcake Delivery đã có [backend điều phối](#document-077), nhưng chưa có giao diện điều phối riêng và setup không tạo booking hoặc lịch sử nhận kiện giả. [FUZCAKE](#document-022) mô tả đầy đủ phần đang có và cấu hình.
+Setup mới chưa tạo các đơn mua/review/bình luận/view theo mỗi sản phẩm. Đã có năm auction cuối 2027 và tám gói grading minh họa. Ví có [luồng mua đơn một shop bằng credit](#document-123), giữ khoản dành cho đơn, chuyển cho seller đủ điều kiện và hoàn đủ sau hủy trước bàn giao đã xác nhận. Setup không tạo lịch sử mua/thanh toán giả. [Đấu giá credit và SCO](#document-096) có workflow giữ/chuyển/hoàn riêng; năm phiên showcase được seed vẫn giữ nguồn mô phỏng, không tự có native hold hoặc consent. Hoàn một phần có phạm vi riêng. Fuzcake Delivery đã có [backend điều phối](#document-077), nhưng chưa có giao diện điều phối riêng và setup không tạo booking hoặc lịch sử nhận kiện giả. [FUZCAKE](#document-022) mô tả đầy đủ phần đang có và cấu hình.
 
 Importer chỉ dùng một kênh VND đang hoạt động; không sửa currency hoặc tự mở lại kênh. Sản phẩm mới được phân cho 40 gian hàng bằng định danh nguồn ổn định, không phụ thuộc thứ tự dòng JSON. Các danh mục và thuộc tính nguồn được giữ; backend không yêu cầu mọi sản phẩm phải là thẻ TCG. Điều kiện truy cập publisher và cách đối soát kết quả chưa rõ ở [FUZCAKE_CATALOG_IMPORT](#document-076).
 
@@ -37883,7 +38782,7 @@ Artwork và JSON từ nguồn bên ngoài giữ quyền của tác giả/nhà cu
 
 #### Bộ dữ liệu có thể tái sử dụng
 
-[Fuzcake Universe](#document-129) chứa danh mục persona, địa chỉ, thẻ/nguồn nạp và thương hiệu hư cấu có giấy phép riêng (`fuzcake-data/LICENSE`), kèm ghi công và nguồn. Đây là dữ liệu mô tả source; việc được đặt trong gói không tự nhập nó vào database hoặc cấp khả năng thanh toán. Ảnh thẻ, icon và font bên thứ ba giữ quyền tương ứng.
+[Fuzcake Universe](#document-131) chứa danh mục persona, địa chỉ, thẻ/nguồn nạp và thương hiệu hư cấu có giấy phép riêng (`fuzcake-data/LICENSE`), kèm ghi công và nguồn. Đây là dữ liệu mô tả source; việc được đặt trong gói không tự nhập nó vào database hoặc cấp khả năng thanh toán. Ảnh thẻ, icon và font bên thứ ba giữ quyền tương ứng.
 
 
 
@@ -37935,7 +38834,7 @@ Marketplace dùng fuzzy-pancake customer/seller/admin. Dashboard dùng BUILTIN_S
 
 #### Các đường dẫn mới trên cùng origin
 
-`/api/platform/` trả tên nền tảng và cấu hình hiển thị được cho phép công khai. `/api/community/` là bài viết công khai, có tìm kiếm và phân trang 10 bài. `/api/product-reviews/` là đánh giá theo sản phẩm. `/api/fuzcake/wallet/` chỉ đọc ví của người đang đăng nhập khi fuzcake được bật. Các endpoint không có cổng riêng và không thay thế kiểm quyền tại backend. Hợp đồng request/response ở [PUBLIC_COMMUNITY_AND_REVIEWS](#document-110).
+`/api/platform/` trả tên nền tảng và cấu hình hiển thị được cho phép công khai. `/api/community/` là bài viết công khai, có tìm kiếm và phân trang 10 bài. `/api/product-reviews/` là đánh giá theo sản phẩm. `/api/fuzcake/wallet/` chỉ đọc ví của người đang đăng nhập khi fuzcake được bật. Các endpoint không có cổng riêng và không thay thế kiểm quyền tại backend. Hợp đồng request/response ở [PUBLIC_COMMUNITY_AND_REVIEWS](#document-111).
 
 #### Public fuzcake brand information
 
@@ -37945,13 +38844,13 @@ When the fuzcake profile is enabled, `GET /api/fuzcake/brands/` lists fictional 
 
 Setup fuzcake chạy `seed_fuzcake_policies --yes` sau `seed_fuzcake_accounts`, trước catalog/UI; lỗi công bố làm dừng các bước sau. Chạy lại giữ bộ đang hiệu lực, không tạo consent cho tài khoản. Bootstrap không công bố chính sách hư cấu. Deployment thông thường dùng `python manage.py publish_policies --source PATH --scope DEPLOYMENT --actor USERNAME --expected-revision N --yes` sau khi rà nội dung và migration; actor phải có role ADMIN và permission `legal.publish_policies`.
 
-`GET /api/legal/policies/`, `/api/legal/policies/<slug>/` và `/api/legal/policies/<slug>/versions/<version>/` là các route công khai; `/api/legal/acceptance/` chỉ trả biên nhận của session. Chúng không có cổng riêng. Frontend mới có `/policies`, `/register`, `/sign-in` và trang đọc điều khoản đã chấp nhận; chưa chuyển launcher marketplace. [Hợp đồng và cách nâng cấp](#document-093) giải thích định dạng JSON, revision, quyền, lưu phiên bản và argument mới bắt buộc của đăng ký.
+`GET /api/legal/policies/`, `/api/legal/policies/<slug>/` và `/api/legal/policies/<slug>/versions/<version>/` là các route công khai; `/api/legal/acceptance/` chỉ trả biên nhận của session. Chúng không có cổng riêng. Frontend mới có `/policies`, `/register`, `/sign-in` và trang đọc điều khoản đã chấp nhận; chưa chuyển launcher marketplace. [Hợp đồng và cách nâng cấp](#document-094) giải thích định dạng JSON, revision, quyền, lưu phiên bản và argument mới bắt buộc của đăng ký.
 
 #### Mua hàng bằng credit fuzcake
 
-Credit fuzcake dùng GraphQL hiện có; không thêm cổng hoặc service mạng. Task apps.core.tasks.settle_fuzcake_wallet_orders chạy trên worker queue cxtra từ lịch beat 60 giây, có profile/feature gates và batch giới hạn. Xem [WALLET_ORDER_PAYMENTS](#document-122).
+Credit fuzcake dùng GraphQL hiện có; không thêm cổng hoặc service mạng. Task apps.core.tasks.settle_fuzcake_wallet_orders chạy trên worker queue cxtra từ lịch beat 60 giây, có profile/feature gates và batch giới hạn. Xem [WALLET_ORDER_PAYMENTS](#document-123).
 
-Task `apps.core.tasks.advance_credit_auction_deadlines` chạy cùng queue mỗi 60 giây, tối đa 50 phiên credit mỗi lượt. Xem [MARKETPLACE_AUCTIONS](#document-095).
+Task `apps.core.tasks.advance_credit_auction_deadlines` chạy cùng queue mỗi 60 giây, tối đa 50 phiên credit mỗi lượt. Xem [MARKETPLACE_AUCTIONS](#document-096).
 
 
 #### Upload và đọc file tin nhắn
@@ -37960,7 +38859,11 @@ API backend hiện hành phục vụ POST /api/messages/uploads/ (multipart, ses
 
 #### Media sản phẩm và đóng gian hàng
 
-Backend phục vụ POST /api/products/uploads/, POST /api/products/media/actions/, GET/HEAD /api/products/media/UUID/ và GET/POST /api/stores/ID/closure/. Các endpoint dùng cổng API hiện hành. Task maintain_product_media dùng worker hiện hành. Xem [PRODUCT_MEDIA](#document-108).
+Backend phục vụ POST /api/products/uploads/, POST /api/products/media/actions/, GET/HEAD /api/products/media/UUID/ và GET/POST /api/stores/ID/closure/. Các endpoint dùng cổng API hiện hành. Task maintain_product_media dùng worker hiện hành. Xem [PRODUCT_MEDIA](#document-109).
+
+#### GradeSubmit background cleanup
+
+GradeSubmit sử dụng API GraphQL hiện có, không thêm cổng web. Celery beat lên lịch `apps.core.tasks.prune_gradesubmit_events` mỗi 300 giây trên queue compatibility `cxtra`; worker xử lý bounded private-detail redaction. Giữ queue identifier khi nâng cấp. Có thể chạy management command riêng theo [SCRIPTS](#document-009).
 
 
 
@@ -38023,7 +38926,7 @@ Source: `documents/frontend/BRAND_LIBRARY.md`
 
 #### Public module
 
-The source entry at [frontend-fuzcake-v1](#document-125) presents the eleven identities of Fuzcake Universe using the [brand API](#document-075). The layout is written independently from the old builtin marketplace. This is a public informational module; it neither loads an account nor exposes financial actions or role-specific workspaces.
+The source entry at [frontend-fuzcake-v1](#document-127) presents the eleven identities of Fuzcake Universe using the [brand API](#document-075). The layout is written independently from the old builtin marketplace. This is a public informational module; it neither loads an account nor exposes financial actions or role-specific workspaces.
 
 The complete marketplace replacement is a separate integration boundary. The package declares marketplaceReady=false and is not selected by the current launcher. Do not connect a brand-only page as the replacement for the whole commerce application. Use the module's own documented npm commands for development and browser checks.
 
@@ -38035,13 +38938,13 @@ The dialog supports keyboard/touch, focus containment, Escape and backdrop dismi
 
 #### Policies and accounts
 
-The footer opens Terms, Privacy, the public policy library and Your account. The header also links to the account page. `/register` and `/sign-in` use cookie sessions and the version-bound registration contract described in [LEGAL_POLICIES](#document-093). These are separate modules; opening the Brand Library does not load a wallet or create policy acceptance.
+The footer opens Terms, Privacy, the public policy library and Your account. The header also links to the account page. `/register` and `/sign-in` use cookie sessions and the version-bound registration contract described in [LEGAL_POLICIES](#document-094). These are separate modules; opening the Brand Library does not load a wallet or create policy acceptance.
 
 #### Assets and licenses
 
-Fonts, icons and [rendered namecards](#document-131) retain their source manifests and licenses. All ten typefaces are local. Official Lucide shapes are unchanged; About uses the official Material Symbols subset once loaded and a Lucide fallback otherwise. Credits are available through About this world and the footer, with delivered local license files.
+Fonts, icons and [rendered namecards](#document-133) retain their source manifests and licenses. All ten typefaces are local. Official Lucide shapes are unchanged; About uses the official Material Symbols subset once loaded and a Lucide fallback otherwise. Credits are available through About this world and the footer, with delivered local license files.
 
-Read font provenance (`fuzcake-data/assets/fonts/manifest.json`), namecard hashes (`fuzcake-data/assets/namecards/manifest.json`) and the collection's [rights boundary](#document-132) before repackaging. No secret or runtime env belongs in the client build.
+Read font provenance (`fuzcake-data/assets/fonts/manifest.json`), namecard hashes (`fuzcake-data/assets/namecards/manifest.json`) and the collection's [rights boundary](#document-134) before repackaging. No secret or runtime env belongs in the client build.
 
 #### Visual references
 
@@ -38072,7 +38975,7 @@ giao diện khác có thể sử dụng cùng API với quyền, session và CSR
 | Nội dung | Hướng dẫn chính thức |
 |---|---|
 | Docker, Vite, truy cập, proxy | [Khởi động](#document-045) |
-| Trung tâm thông báo, follow và tin shop | [Notification center](#document-096) |
+| Trung tâm thông báo, follow và tin shop | [Notification center](#document-097) |
 | Màn hình và quyền | [Màn hình marketplace](#document-048) |
 | Luồng sử dụng với dữ liệu active | [Luồng sử dụng](#document-047) |
 | Cấu trúc API, schema và đồng bộ client | [Tổ chức API](#document-037) |
@@ -38091,7 +38994,7 @@ Mã có copyright và giữ giấy phép AGPL-3.0-only đã có của dự án. 
 sở hữu tương ứng; COPYRIGHT (`frontend-builtin/COPYRIGHT`) và LICENSE (`frontend-builtin/LICENSE`)
 là thông báo áp dụng. Không tự nhận quyền sở hữu thành phần upstream.
 
-[Marketplace auctions, simulated payment và SCO](#document-095)
+[Marketplace auctions, simulated payment và SCO](#document-096)
 
 
 
@@ -38149,7 +39052,7 @@ Lịch sử thiết bị vẫn mặc định off và tách products/stores theo 
 
 #### Hợp đồng và cấu hình
 
-API sản phẩm ở [CATALOG](#document-066), API directory ở [STORES](#document-117). Cấu hình CATALOG_SEARCH_PRICE_DIGITS/DECIMALS là tùy chọn trong .env; thiếu dùng 18/6. .env.fuzcake.template có các giá trị tương ứng; fuzcake setup được xác nhận sao chép nếu profile cung cấp, giữ runtime khi profile bỏ qua. Không chạy setup chỉ để xem tìm kiếm; frontend đọc quy tắc đang được backend công bố.
+API sản phẩm ở [CATALOG](#document-066), API directory ở [STORES](#document-118). Cấu hình CATALOG_SEARCH_PRICE_DIGITS/DECIMALS là tùy chọn trong .env; thiếu dùng 18/6. .env.fuzcake.template có các giá trị tương ứng; fuzcake setup được xác nhận sao chép nếu profile cung cấp, giữ runtime khi profile bỏ qua. Không chạy setup chỉ để xem tìm kiếm; frontend đọc quy tắc đang được backend công bố.
 
 Backend mới giữ tham số products hiện hành và mở rộng lựa chọn. Directory giữ afterId cho thứ tự DIRECTORY, thêm after dạng cursor để sắp khác. Client mới cần backend có field/enum tương ứng; cập nhật cùng source bundle, không chỉ chép build mới lên backend cũ. Không cần migration database cho nhóm tìm kiếm này.
 
@@ -38282,9 +39185,9 @@ Source: `documents/frontend/PUBLIC_COLLECTION.md`
 
 #### Đường vào và phạm vi
 
-Frontend mới có `/shop`, `/products/<id>`, `/stores` và `/stores/<slug>`. Footer của các module mới có Browse products. Các trang dùng API Django hiện hành và catalog Saleor công khai theo channel server; không dùng dữ liệu builtin cũ hoặc bản JSON giả thay khi mạng lỗi. Xem [CATALOG](#document-066) và [STORES](#document-117).
+Frontend mới có `/shop`, `/products/<id>`, `/stores` và `/stores/<slug>`. Footer của các module mới có Browse products. Các trang dùng API Django hiện hành và catalog Saleor công khai theo channel server; không dùng dữ liệu builtin cũ hoặc bản JSON giả thay khi mạng lỗi. Xem [CATALOG](#document-066) và [STORES](#document-118).
 
-Đây là module đọc và khám phá có thể chạy độc lập; chi tiết sản phẩm nối tới [giỏ hàng theo tài khoản](#document-046). Chưa phải toàn bộ luồng mua hàng, không có nút đặt hàng giả hoặc tự tạo giao dịch; launcher vẫn chưa chuyển và package giữ marketplaceReady=false. [Hướng chạy](#document-125) mô tả lệnh npm. Không thay một ứng dụng marketplace bằng các module này rồi coi mọi luồng mua bán đã có.
+Đây là module đọc và khám phá có thể chạy độc lập; chi tiết sản phẩm nối tới [giỏ hàng theo tài khoản](#document-046). Chưa phải toàn bộ luồng mua hàng, không có nút đặt hàng giả hoặc tự tạo giao dịch; launcher vẫn chưa chuyển và package giữ marketplaceReady=false. [Hướng chạy](#document-127) mô tả lệnh npm. Không thay một ứng dụng marketplace bằng các module này rồi coi mọi luồng mua bán đã có.
 
 #### Duyệt và tìm sản phẩm
 
@@ -38356,7 +39259,7 @@ Source: `documents/frontend/SHOPPING_BAG.md`
 
 Guest có lời mời đăng nhập hoặc tạo tài khoản. Giao diện kiểm tra session trước, không tải giỏ riêng rồi hiện lỗi quyền hoặc thông báo giỏ rỗng cho Guest. Customer, Seller và Admin dùng cùng không gian mua hàng theo session của mình; không thể chọn giỏ của người khác. Danh tính công khai trong giỏ là display name.
 
-Đây là đường quản lý giỏ, tách khỏi tạo đơn và thanh toán. Trang không gọi place order, tạo payment, nạp ví hoặc chuyển carrier. Lệnh chạy frontend và cấu hình proxy ở [BRAND_LIBRARY](#document-125); package giữ marketplaceReady=false và không tự đổi launcher.
+Đây là đường quản lý giỏ, tách khỏi tạo đơn và thanh toán. Trang không gọi place order, tạo payment, nạp ví hoặc chuyển carrier. Lệnh chạy frontend và cấu hình proxy ở [BRAND_LIBRARY](#document-127); package giữ marketplaceReady=false và không tự đổi launcher.
 
 #### Thêm sản phẩm
 
@@ -38380,7 +39283,7 @@ Giỏ rỗng có đường Explore products. Lỗi đọc có Try again, khác v
 
 #### Tài khoản và phiên bản dữ liệu
 
-API [SHOPPING_CART](#document-116) cung cấp ownerScope và updatedAt. Mọi thao tác của giao diện này gửi cả hai; cart=null gửi timestamp null tường minh. Server kiểm dưới khóa account trước khi ghi. Không nhận native checkout ID, channel, user ID hoặc tiền do browser quyết định.
+API [SHOPPING_CART](#document-117) cung cấp ownerScope và updatedAt. Mọi thao tác của giao diện này gửi cả hai; cart=null gửi timestamp null tường minh. Server kiểm dưới khóa account trước khi ghi. Không nhận native checkout ID, channel, user ID hoặc tiền do browser quyết định.
 
 Nếu session đổi tài khoản, thao tác từ form cũ bị từ chối trước native write. Giao diện bỏ nội dung giỏ cũ và yêu cầu Load current account; chỉ sau thao tác này mới hiển thị giỏ của người vừa đăng nhập. Thay mật khẩu cũng làm scope cũ mất hiệu lực. Scope là biện pháp phát hiện form cũ, không phải bearer token và không được dùng làm cách mở giỏ khác.
 
@@ -38396,7 +39299,7 @@ Sau một phản hồi ghi thành công, client đọc lại giỏ bằng cookie
 
 Khi cart ban đầu chưa có, một lần native create mất phản hồi có thể để lại checkout không có liên kết local. Đọc lại chỉ chứng minh trạng thái của giỏ đang được backend liên kết, không chứng minh checkout không liên kết chưa từng được tạo. Các checkout này không phải order/payment; giao diện không tìm hoặc nối chúng bằng email/SKU. Vòng đời dọn checkout thuộc Saleor và cấu hình vận hành của người triển khai.
 
-Order intent SUBMITTING/UNKNOWN chặn đổi giỏ, kể cả khi checkout đã bị consume hoặc không đọc được. Giao diện giải thích đang kiểm kết quả đơn; Refresh/Check my bag không tự gọi create, trả tiền hoặc mở khóa. Việc [đối soát đặt đơn](#document-100) là đường riêng, không suy kết quả từ giỏ rỗng.
+Order intent SUBMITTING/UNKNOWN chặn đổi giỏ, kể cả khi checkout đã bị consume hoặc không đọc được. Giao diện giải thích đang kiểm kết quả đơn; Refresh/Check my bag không tự gọi create, trả tiền hoặc mở khóa. Việc [đối soát đặt đơn](#document-101) là đường riêng, không suy kết quả từ giỏ rỗng.
 
 #### Dữ liệu riêng tư và cách phục vụ
 
@@ -38468,7 +39371,7 @@ lịch và deadline; đọc điều khoản rồi Publish auction. Customer dùn
 Nếu người thắng hết deadline, seller ghi review nonpayment/tranh chấp đã xong rồi chủ động Invite next
 eligible bidder (SCO). Người được mời đọc giá của chính mình + fee, accept với xác nhận lại bảo đảm mô phỏng
 hoặc decline không bị phạt. Offer hết hạn/từ chối không tự tạo người thắng mới. Xem
-[luồng và giới hạn auction](#document-095).
+[luồng và giới hạn auction](#document-096).
 
 Các plan/preview trước đây vẫn ở `/seller/auction-plans`, `/auction-previews`; không chuyển chúng thành
 auction mới hoặc đổi lịch sử local simulator. Settlement mô phỏng không tạo tiền, giữ tồn hoặc đơn Saleor.
@@ -38489,7 +39392,7 @@ Sản phẩm favorite hoặc explicit follow nhận thay đổi sau baseline; b�
 nhận nhóm này. Người đã bid vẫn nhận cập nhật tham gia sau unfollow; Following không phải thao tác rút bid.
 Winner/SCO notifications dẫn về phiên để đọc offer/deadline và thanh toán mô phỏng theo luật backend.
 
-Các luồng cập nhật native có lịch polling riêng; xem [notification contract](#document-096).
+Các luồng cập nhật native có lịch polling riêng; xem [notification contract](#document-097).
 Dùng profile customer/seller/admin riêng để kiểm tra scope; admin không được đọc inbox của người khác.
 
 #### Kiểm tra toàn luồng
@@ -38546,14 +39449,14 @@ trang hiện tại của dữ liệu. Có thể chọn hồ sơ khác qua danh s
 Bộ UI chưa thay thế toàn bộ công cụ vận hành backend: chưa có form riêng cho mọi operation như intake upload,
 gom lô quốc tế, ghi từng thẻ kết quả grading, moderation/report chuyên sâu,
 VNPAY sandbox và simulator bidding. Các hợp đồng API đó vẫn ở module contracts (`DOCUMENTATION_INDEX.md`).
-[Marketplace auctions](#document-095) là luồng riêng với thanh toán mô phỏng. Không coi
+[Marketplace auctions](#document-096) là luồng riêng với thanh toán mô phỏng. Không coi
 preview là phiên đấu giá có bid hoặc record operator là chứng nhận ngân hàng/carrier/certificate.
 
 [Điều hướng tài liệu](#document-005)
 
 #### Điều hướng catalog và review
 
-Search sản phẩm nằm trong catalog; pagination trên/dưới có số trang và jump, đi qua opaque cursor khi cần, tối đa 100 trang. Header không còn global search. Bag ở nav và bubble catalog/product; Start selling trong account menu. Auction guest chỉ hiển thị gate, CTA tạo cho SELLER/ADMIN, vẫn yêu cầu sở hữu sản phẩm. UI đánh số hiện Fuzcake data và bộ đếm ngày/giờ/phút/giây mỗi giây; form bid ẩn khi quá hạn trước lần tải dữ liệu kế tiếp. Checkout lưu từng phần, chỉ Review khi dữ liệu và seller arrangement hoàn tất; Back giữ dữ liệu. Delivery options được seller công bố từ studio. Xem [hợp đồng](#document-112).
+Search sản phẩm nằm trong catalog; pagination trên/dưới có số trang và jump, đi qua opaque cursor khi cần, tối đa 100 trang. Header không còn global search. Bag ở nav và bubble catalog/product; Start selling trong account menu. Auction guest chỉ hiển thị gate, CTA tạo cho SELLER/ADMIN, vẫn yêu cầu sở hữu sản phẩm. UI đánh số hiện Fuzcake data và bộ đếm ngày/giờ/phút/giây mỗi giây; form bid ẩn khi quá hạn trước lần tải dữ liệu kế tiếp. Checkout lưu từng phần, chỉ Review khi dữ liệu và seller arrangement hoàn tất; Back giữ dữ liệu. Delivery options được seller công bố từ studio. Xem [hợp đồng](#document-113).
 
 
 [Admin order management](#document-055) mô tả permission riêng, nội dung contact, refresh read-only và phân trang queue theo cấu hình.
@@ -38590,11 +39493,11 @@ Endpoint: `POST /graphql/`. Chỉ `me` và các field khai báo rõ trong schema
 
 #### Danh tính fuzcake account
 
-Fuzcake account là danh tính đăng ký bằng email trong profile fuzcake; Customer/Seller/Admin vẫn là quyền trong nền tảng. Email được yêu cầu khi fuzcake bật; bootstrap giữ quy tắc liên hệ đang cấu hình. publicConfig.accountLabel và registration.emailRequired cho client mô tả đúng bước đăng ký; các trường này không cấp quyền hoặc kết nối SSO. [PLATFORM_ACCOUNT_IDENTITY](#document-104) giải thích ranh giới với dịch vụ tài khoản dùng chung có thể bổ sung, không tự ghép bằng email.
+Fuzcake account là danh tính đăng ký bằng email trong profile fuzcake; Customer/Seller/Admin vẫn là quyền trong nền tảng. Email được yêu cầu khi fuzcake bật; bootstrap giữ quy tắc liên hệ đang cấu hình. publicConfig.accountLabel và registration.emailRequired cho client mô tả đúng bước đăng ký; các trường này không cấp quyền hoặc kết nối SSO. [PLATFORM_ACCOUNT_IDENTITY](#document-105) giải thích ranh giới với dịch vụ tài khoản dùng chung có thể bổ sung, không tự ghép bằng email.
 
 #### Đăng ký và đăng nhập
 
-`register(username, displayName, password, acceptTerms, acceptPrivacy, legalPublicationId, email?, phoneNumber?)` kiểm tra ngân sách request theo IP, consent, policy, field và ràng buộc unique rồi tạo CUSTOMER trong transaction. Hai giá trị consent phải là true. `legalPublicationId` là UUID của bộ Terms/Privacy mà người dùng vừa đọc; backend khóa registry và ghi User cùng biên nhận nguyên văn trong một transaction. Bộ đã thay đổi thì trả CONFLICT để đọc và chọn lại, không tự gán bản mới. Không có bộ hiện hành thì chặn đăng ký. Đăng ký không tự đăng nhập, không tự xác thực liên hệ. Xem [LEGAL_POLICIES](#document-093) cho công bố nội dung, nâng cấp client và đọc biên nhận riêng.
+`register(username, displayName, password, acceptTerms, acceptPrivacy, legalPublicationId, email?, phoneNumber?)` kiểm tra ngân sách request theo IP, consent, policy, field và ràng buộc unique rồi tạo CUSTOMER trong transaction. Hai giá trị consent phải là true. `legalPublicationId` là UUID của bộ Terms/Privacy mà người dùng vừa đọc; backend khóa registry và ghi User cùng biên nhận nguyên văn trong một transaction. Bộ đã thay đổi thì trả CONFLICT để đọc và chọn lại, không tự gán bản mới. Không có bộ hiện hành thì chặn đăng ký. Đăng ký không tự đăng nhập, không tự xác thực liên hệ. Xem [LEGAL_POLICIES](#document-094) cho công bố nội dung, nâng cấp client và đọc biên nhận riêng.
 
 `login(identifier, password, rememberMe=false)` nhận email, E.164 phone hoặc username. Email được nhận diện bằng `@`, phone bằng dấu `+`; chuỗi còn lại là username. Mật khẩu được kiểm tra bằng Django, tài khoản inactive bị từ chối bằng cùng lỗi với thông tin sai. Có ngân sách theo identifier và IP. Đăng nhập đổi session key; thời hạn tuyệt đối lấy từ POLICY_AUTH_SESSION_SECONDS hoặc POLICY_AUTH_REMEMBERED_SESSION_SECONDS. Các request tiếp theo không kéo dài thời hạn này.
 
@@ -38772,7 +39675,7 @@ SMTP và database không có transaction chung: mail có thể được nhận t
 
 #### Tích hợp client
 
-Các route trong frontend-fuzcake-v1 dùng cấu hình proxy/origin theo [LEGAL_POLICIES](#document-093). Chọn frontend theo launcher đã cấu hình; không suy phiên bản giao diện từ một mutation có trong backend. Nếu policy yêu cầu xác minh email trước đăng nhập, đăng ký phải có email để người dùng có đường hoàn tất.
+Các route trong frontend-fuzcake-v1 dùng cấu hình proxy/origin theo [LEGAL_POLICIES](#document-094). Chọn frontend theo launcher đã cấu hình; không suy phiên bản giao diện từ một mutation có trong backend. Nếu policy yêu cầu xác minh email trước đăng nhập, đăng ký phải có email để người dùng có đường hoàn tất.
 
 
 
@@ -38783,7 +39686,7 @@ Source: `documents/modules/ACCOUNT_ADMINISTRATION.md`
 
 ### Account administration
 
-Kiểm duyệt hồ sơ định danh F099 có API/permission riêng ở [IDENTITY_REVIEW](#document-092).
+Kiểm duyệt hồ sơ định danh F099 có API/permission riêng ở [IDENTITY_REVIEW](#document-093).
 
 API quản trị riêng cho F098 (tra cứu tài khoản) và F100 (khóa/mở khóa). Không nâng role, cấp permission, đổi password/contact, xác minh danh tính hoặc xóa tài khoản qua các endpoint này. Seller/customer không được tra cứu tài khoản khác bằng API quản trị.
 
@@ -39399,11 +40302,11 @@ Tests cover role/permission denial before native reads, full-platform scope with
 Source: `documents/modules/AUCTION_PLANS.md`
 
 
-Luồng nghiệp vụ chính thức do admin/seller vận hành được mô tả ở [MANUAL_OPERATIONS](#document-094), có API canonical và nguồn MANUAL/isDemo=false riêng. Các API có tên/cờ demo trong tài liệu này là luồng thử tương thích, không nâng cấp dữ liệu cũ. Giới hạn, quyền sở hữu, state/revision và retention gốc tiếp tục áp dụng cho luồng chính thức.
+Luồng nghiệp vụ chính thức do admin/seller vận hành được mô tả ở [MANUAL_OPERATIONS](#document-095), có API canonical và nguồn MANUAL/isDemo=false riêng. Các API có tên/cờ demo trong tài liệu này là luồng thử tương thích, không nâng cấp dữ liệu cũ. Giới hạn, quyền sở hữu, state/revision và retention gốc tiếp tục áp dụng cho luồng chính thức.
 
 ### Private demo auction configuration
 
-Luồng đặt giá/thanh toán mô phỏng/SCO mới nằm ở [Marketplace auctions](#document-095).
+Luồng đặt giá/thanh toán mô phỏng/SCO mới nằm ở [Marketplace auctions](#document-096).
 Tài liệu này chỉ mô tả module cũ theo tên, không áp giới hạn preview/local simulator lên module mới.
 
 
@@ -39650,7 +40553,7 @@ mutation ReviewPlan($id: ID!, $nonce: UUID!, $revision: Int!) {
 | VALIDATION_INVALID | Input/decimal/currency/time/terms/UUID/ID không hợp lệ |
 | UPSTREAM_NETWORK/PROVIDER_UNAVAILABLE | Native read thất bại hoặc không đúng contract |
 
-AuctionPlan lưu đề nghị cấu hình, sửa trước khóa, hủy và quyết định review. Plan.publiclyListed=false; việc duyệt đề nghị không mở bidding hoặc giữ tiền/hàng. Vận hành phiên credit dùng [MARKETPLACE_AUCTIONS](#document-095), với consent, inventory và nghĩa vụ riêng.
+AuctionPlan lưu đề nghị cấu hình, sửa trước khóa, hủy và quyết định review. Plan.publiclyListed=false; việc duyệt đề nghị không mở bidding hoặc giữ tiền/hàng. Vận hành phiên credit dùng [MARKETPLACE_AUCTIONS](#document-096), với consent, inventory và nghĩa vụ riêng.
 
 
 
@@ -39659,11 +40562,11 @@ AuctionPlan lưu đề nghị cấu hình, sửa trước khóa, hủy và quy�
 Source: `documents/modules/AUCTION_PREVIEWS.md`
 
 
-Luồng nghiệp vụ chính thức do admin/seller vận hành được mô tả ở [MANUAL_OPERATIONS](#document-094), có API canonical và nguồn MANUAL/isDemo=false riêng. Các API có tên/cờ demo trong tài liệu này là luồng thử tương thích, không nâng cấp dữ liệu cũ. Giới hạn, quyền sở hữu, state/revision và retention gốc tiếp tục áp dụng cho luồng chính thức.
+Luồng nghiệp vụ chính thức do admin/seller vận hành được mô tả ở [MANUAL_OPERATIONS](#document-095), có API canonical và nguồn MANUAL/isDemo=false riêng. Các API có tên/cờ demo trong tài liệu này là luồng thử tương thích, không nâng cấp dữ liệu cũ. Giới hạn, quyền sở hữu, state/revision và retention gốc tiếp tục áp dụng cho luồng chính thức.
 
 ### Public demo auction previews and private follows
 
-Luồng đặt giá/thanh toán mô phỏng/SCO mới nằm ở [Marketplace auctions](#document-095).
+Luồng đặt giá/thanh toán mô phỏng/SCO mới nằm ở [Marketplace auctions](#document-096).
 Tài liệu này chỉ mô tả module cũ theo tên, không áp giới hạn preview/local simulator lên module mới.
 
 
@@ -39878,7 +40781,7 @@ mutation FollowPreview($preview: UUID!, $nonce: UUID!) {
 | RATE_LIMITED/VALIDATION_INVALID | New-follow window hoặc input không hợp lệ |
 | UPSTREAM_NETWORK/PROVIDER_UNAVAILABLE | Không xác minh được anonymous native visibility |
 
-Preview cung cấp discovery/detail, follow/unfollow riêng tư và thao tác gỡ bản xem trước. Các thao tác này không tạm dừng phiên đang có bid hoặc tạo bảo đảm, closure hay SCO. Phiên credit có workflow riêng tại [MARKETPLACE_AUCTIONS](#document-095).
+Preview cung cấp discovery/detail, follow/unfollow riêng tư và thao tác gỡ bản xem trước. Các thao tác này không tạm dừng phiên đang có bid hoặc tạo bảo đảm, closure hay SCO. Phiên credit có workflow riêng tại [MARKETPLACE_AUCTIONS](#document-096).
 
 #### Local simulation linked by preview
 
@@ -39893,7 +40796,7 @@ Source: `documents/modules/AUCTION_SIMULATION.md`
 
 ### Local auction bidding simulator
 
-Luồng đặt giá/thanh toán mô phỏng/SCO mới nằm ở [Marketplace auctions](#document-095).
+Luồng đặt giá/thanh toán mô phỏng/SCO mới nằm ở [Marketplace auctions](#document-096).
 Tài liệu này chỉ mô tả module cũ theo tên, không áp giới hạn preview/local simulator lên module mới.
 
 
@@ -40142,13 +41045,13 @@ recordDemoAuctionGuarantee(status:"RELEASED", amount:"0") sau CLOSED/CANCELLED �
 | VALIDATION_INVALID | UUID/revision/status/amount/scale sai |
 | UPSTREAM_NETWORK/PROVIDER_UNAVAILABLE | Không xác minh được public source |
 
-Simulator lưu đăng ký, bảo đảm giả lập, bid, leader, lịch sử và close/release trong chế độ demo. Kết quả simulator không xác nhận giữ tiền PSP, giữ hàng native, người thắng hoặc nghĩa vụ thanh toán của một phiên credit. Vận hành phiên credit dùng [MARKETPLACE_AUCTIONS](#document-095).
+Simulator lưu đăng ký, bảo đảm giả lập, bid, leader, lịch sử và close/release trong chế độ demo. Kết quả simulator không xác nhận giữ tiền PSP, giữ hàng native, người thắng hoặc nghĩa vụ thanh toán của một phiên credit. Vận hành phiên credit dùng [MARKETPLACE_AUCTIONS](#document-096).
 
 #### Rút giá mô phỏng riêng tư
 
 [BID_WITHDRAWALS](#document-059) bổ sung yêu cầu và admin xét duyệt. Session thêm activeBidCount, tách tổng bidCount đã nhận; bid thêm withdrawn/withdrawnAt. Sau khi rút hết giá, leader/amount null dù bidCount còn dương. Không hoàn lượt đã dùng hoặc thay đổi bảo đảm demo.
 
-Simulator chỉ nhận plan/publication DEMO; publication chính thức MANUAL được chặn WORKFLOW_MODE để không dùng cấu hình vận hành thật với bảo đảm/giá giả. Xem [MANUAL_OPERATIONS](#document-094).
+Simulator chỉ nhận plan/publication DEMO; publication chính thức MANUAL được chặn WORKFLOW_MODE để không dùng cấu hình vận hành thật với bảo đảm/giá giả. Xem [MANUAL_OPERATIONS](#document-095).
 
 
 
@@ -40276,7 +41179,7 @@ Với thao tác chờ Saleor như đặt đơn, đối chiếu hoặc làm mới
 
 #### Những đơn xuất hiện trong danh sách
 
-Chỉ các lần đặt đã có bằng chứng tạo đơn, với trạng thái local `CREATED` hoặc `CREATED_REVIEW_REQUIRED`, được đưa vào danh sách. Lần đặt `SUBMITTING`, `UNKNOWN` hoặc `REJECTED` không được coi là đơn mua thành công. Dùng `myPendingOrderPlacement` và các thao tác đối chiếu trong [ORDER_PLACEMENT](#document-100) để xử lý lần đặt chưa có kết luận.
+Chỉ các lần đặt đã có bằng chứng tạo đơn, với trạng thái local `CREATED` hoặc `CREATED_REVIEW_REQUIRED`, được đưa vào danh sách. Lần đặt `SUBMITTING`, `UNKNOWN` hoặc `REJECTED` không được coi là đơn mua thành công. Dùng `myPendingOrderPlacement` và các thao tác đối chiếu trong [ORDER_PLACEMENT](#document-101) để xử lý lần đặt chưa có kết luận.
 
 Trạng thái, giá và thông tin sản phẩm được lấy từ dữ liệu đơn đã lưu, không lấy giá sản phẩm hiện tại. `observedAt` cho biết thời điểm quan sát Saleor gần nhất. `myOrders` không tự gọi Saleor, làm mới dữ liệu, ghi activity, gửi thông báo hoặc thay đổi đơn. Dùng `refreshMyOrder` khi cần đọc lại thông tin mới từ Saleor. Không có kết nối Saleor vẫn có thể đọc lịch sử đã lưu nếu database của nền tảng còn hoạt động.
 
@@ -40301,7 +41204,7 @@ Các trường của `filter`:
 | `placedFrom: DateTime` | Không bắt buộc; phải có múi giờ | Bao gồm bản ghi có `createdAt` local bằng hoặc sau mốc này. |
 | `placedUntil: DateTime` | Không bắt buộc; phải có múi giờ | Chỉ lấy bản ghi có `createdAt` local trước mốc này. Nếu có cả hai mốc, `placedUntil` phải sau `placedFrom`. Dùng mốc đầu ngày kế tiếp để lọc hết một ngày. |
 
-`BuyerOrderStatus` chấp nhận `DRAFT`, `UNCONFIRMED`, `UNFULFILLED`, `PARTIALLY_FULFILLED`, `PARTIALLY_RETURNED`, `RETURNED`, `FULFILLED`, `CANCELED`, `EXPIRED`. Đây là trạng thái native trong dữ liệu đơn đã lưu. Không tự chuyển `FULFILLED` thành “khách đã nhận hàng”, hoặc coi `CANCELED` là đã hoàn tiền. Các bước nhận hàng, vận chuyển và hủy đơn có hợp đồng riêng trong [ORDER_DELIVERY](#document-098) và [ORDER_CANCELLATIONS](#document-097).
+`BuyerOrderStatus` chấp nhận `DRAFT`, `UNCONFIRMED`, `UNFULFILLED`, `PARTIALLY_FULFILLED`, `PARTIALLY_RETURNED`, `RETURNED`, `FULFILLED`, `CANCELED`, `EXPIRED`. Đây là trạng thái native trong dữ liệu đơn đã lưu. Không tự chuyển `FULFILLED` thành “khách đã nhận hàng”, hoặc coi `CANCELED` là đã hoàn tiền. Các bước nhận hàng, vận chuyển và hủy đơn có hợp đồng riêng trong [ORDER_DELIVERY](#document-099) và [ORDER_CANCELLATIONS](#document-098).
 
 #### Kết quả và cách chuyển trang
 
@@ -40546,7 +41449,7 @@ Source: `documents/modules/BUYING_MESSAGE_REPORTS.md`
 
 Người dùng có thể gửi phản ánh về bài tìm mua đang công khai. Chủ bài tìm mua còn có thể chủ động
 chia sẻ một đề nghị riêng tư đã nhận để admin có quyền xử lý. Hồ sơ thuộc module moderation, dùng
-chung hàng đợi, quyết định và ngân sách chống spam của [VIOLATION_REPORTS](#document-120).
+chung hàng đợi, quyết định và ngân sách chống spam của [VIOLATION_REPORTS](#document-121).
 Đây là thao tác chính thức; không yêu cầu nhà cung cấp bên ngoài và không gửi tin nhắn ra ngoài.
 
 #### Điều kiện và phạm vi
@@ -40670,7 +41573,7 @@ không tự sửa/xóa nội dung, cấm tài khoản, gửi thông báo hoặc 
 
 publicConfig.reporting.proposalReportsEnabled chỉ true khi cả ba cổng bật. Biến boolean nhận đúng
 định dạng policy của dự án; client không override được cổng hoặc giới hạn. Khởi tạo env/migration
-theo [VIOLATION_REPORTS](#document-120); không sửa giá trị env đang có hoặc tự bật private intake.
+theo [VIOLATION_REPORTS](#document-121); không sửa giá trị env đang có hoặc tự bật private intake.
 
 Private expiry áp dụng mọi trạng thái. Thay retention policy sau đó không kéo dài/rút ngắn deadline
 đã chụp, không khôi phục consent hết hạn. Case/history hết hạn không đọc được trước khi cleanup.
@@ -40719,7 +41622,7 @@ Source: `documents/modules/BUYING_REQUESTS.md`
 
 ### Buying requests and seller proposals
 
-API cộng đồng công khai mới được mô tả tại [PUBLIC_COMMUNITY_AND_REVIEWS](#document-110). Luồng SellerProposal và trao đổi riêng tư trong tài liệu này vẫn giữ nguyên phạm vi; không tự đưa dữ liệu cũ lên trang cộng đồng.
+API cộng đồng công khai mới được mô tả tại [PUBLIC_COMMUNITY_AND_REVIEWS](#document-111). Luồng SellerProposal và trao đổi riêng tư trong tài liệu này vẫn giữ nguyên phạm vi; không tự đưa dữ liệu cũ lên trang cộng đồng.
 
 
 Module `apps.buying_requests` phục vụ F047 và các thao tác cần để hình thành luồng: CUSTOMER đăng bài tìm mua; SELLER có gian hàng gửi đề nghị; chủ bài xem danh sách phản hồi. Tất cả API dưới đây dùng GraphQL `POST /graphql/`, session fuzzy-pancake và CSRF như [ACCOUNTS](#document-049). Không cần Saleor để thực hiện luồng này.
@@ -40915,7 +41818,7 @@ Người bán không được tự thay hãng mà người mua đã chọn. Khi 
 
 Điều kiện vận chuyển lúc đặt đơn giữ nguyên trong `OrderPlacement.terms_snapshot`. Phương án được chấp nhận sau đó nằm ở bản ghi riêng của phần đơn thuộc gian hàng. `deliveryRevision` bắt đầu từ 0 và tăng một khi một thay đổi được chấp nhận. Lịch sử ghi lại phương án trước, phương án đề nghị, lý do, display name và thời điểm từng thao tác. Sửa hoặc ẩn cấu hình giao hàng của shop không sửa lịch sử này.
 
-Trong lúc chờ, người bán vẫn có thể xác nhận và chuẩn bị hàng. Khi đến bước sẵn sàng bàn giao, đề nghị đang chờ chặn bàn giao. Trả lời hoặc rút đề nghị không tự tạo vận đơn, bàn giao, đổi giá đơn hoặc thanh toán. Bàn giao thuộc [SELLER_ORDERS](#document-114); cấu hình phương án thuộc [SELLER_DELIVERY](#document-112).
+Trong lúc chờ, người bán vẫn có thể xác nhận và chuẩn bị hàng. Khi đến bước sẵn sàng bàn giao, đề nghị đang chờ chặn bàn giao. Trả lời hoặc rút đề nghị không tự tạo vận đơn, bàn giao, đổi giá đơn hoặc thanh toán. Bàn giao thuộc [SELLER_ORDERS](#document-115); cấu hình phương án thuộc [SELLER_DELIVERY](#document-113).
 
 #### Quyền và điều kiện sử dụng
 
@@ -41159,7 +42062,7 @@ checkout. Dòng có ManagedProduct bị chặn trả CART_PRODUCT_UNAVAILABLE tr
 hoặc gọi native order create. Native merchant product không có local owner giữ luồng native.
 Đơn đã tạo và các thao tác giao hàng/receipt/lịch sử không bị hủy khi shop tạm nghỉ; gate chỉ áp cho
 ý định mua mới. Retry order intent đã lưu tiếp tục theo idempotency/reconciliation của
-[ORDER_PLACEMENT](#document-100), không tạo lại vì trạng thái shop đã đổi.
+[ORDER_PLACEMENT](#document-101), không tạo lại vì trạng thái shop đã đổi.
 
 Shop mở lại chỉ loại bỏ cờ pause khỏi predicate; các điều kiện khác và native validation vẫn phải đạt.
 Đọc giỏ re-evaluate local state mỗi lần, không dùng cache cho trạng thái này. Không thêm policy gate
@@ -41169,7 +42072,7 @@ Shop mở lại chỉ loại bỏ cờ pause khỏi predicate; các điều ki�
 
 Session và server-bound CartLink vẫn giới hạn dữ liệu về đúng chủ giỏ. Mutation re-read active account
 dưới khóa user trước khi ghi; một request mang User object active cũ không vượt kiểm tra account đã
-bị khóa. Guard pending/unknown order vẫn chặn mọi cart write theo [ORDER_PLACEMENT](#document-100),
+bị khóa. Guard pending/unknown order vẫn chặn mọi cart write theo [ORDER_PLACEMENT](#document-101),
 kể cả thao tác giảm/xóa trong lúc chưa rõ kết quả đặt đơn.
 
 Assessment dùng một query join ownership/store/owner cho các product ID trong snapshot, không query
@@ -41178,7 +42081,7 @@ reason vào warning. Native Saleor tiếp tục quyết định stock, giá và 
 
 #### Thay đổi trạng thái shop
 
-[STORE_STATUS](#document-119) cung cấp owner availability và admin suspension có shared revision/audit. Cart local gate đọc hai cờ hiện tại; history cleanup hoặc update gate tắt không xóa hiệu lực pause/suspension, và không tự cập nhật native publication.
+[STORE_STATUS](#document-120) cung cấp owner availability và admin suspension có shared revision/audit. Cart local gate đọc hai cờ hiện tại; history cleanup hoặc update gate tắt không xóa hiệu lực pause/suspension, và không tự cập nhật native publication.
 
 
 
@@ -41279,7 +42182,7 @@ Source: `documents/modules/CHECKOUT_PREPARATION.md`
 
 ### Checkout contact, address and delivery preparation
 
-Module commerce bổ sung bước chuẩn bị checkout sau [SHOPPING_CART](#document-116): email nhận thông tin, địa chỉ nhận hàng/hóa đơn và lựa chọn giao hàng. Saleor giữ giá, thuế, khả dụng và địa chỉ checkout. API này **không tạo đơn, không charge/thanh toán, không xác nhận COD hoặc giữ hàng bằng cơ chế local**. detailsComplete chỉ là trạng thái hoàn thiện thông tin theo snapshot, không phải quyền hoàn tất đơn.
+Module commerce bổ sung bước chuẩn bị checkout sau [SHOPPING_CART](#document-117): email nhận thông tin, địa chỉ nhận hàng/hóa đơn và lựa chọn giao hàng. Saleor giữ giá, thuế, khả dụng và địa chỉ checkout. API này **không tạo đơn, không charge/thanh toán, không xác nhận COD hoặc giữ hàng bằng cơ chế local**. detailsComplete chỉ là trạng thái hoàn thiện thông tin theo snapshot, không phải quyền hoàn tất đơn.
 
 #### Khởi tạo và điều kiện
 
@@ -41437,7 +42340,7 @@ Nếu mất response sau native write, user có thể nhận UPSTREAM_NETWORK d�
 
 Operator đăng nhập Saleor Dashboard bằng staff, kiểm tra channel active/currency đúng; tạo shipping zone bao gồm quốc gia địa chỉ, liên kết channel/warehouse phù hợp, thêm shipping method và channel price đúng currency. Kiểm tra điều kiện min/max giá/weight và provider/app shipping nếu dùng. Dùng địa chỉ đúng format country/region/postal native; countryArea là giá trị hợp lệ theo quy tắc quốc gia, không luôn là tên hiển thị tự do.
 
-Sau đó dùng setCartLine → myCheckout → email → SHIPPING address nếu cần → BILLING address → calculate options → select option → đọc lại snapshot/tổng tiền. Không có option có thể do merchant chưa cấu hình hoặc không khớp điều kiện; đây không phải lỗi token catalog hoặc lý do destroy database. Đặt đơn COD và customer history ở [ORDER_PLACEMENT](#document-100); shipment tracking/thu tiền vẫn là nghiệp vụ riêng. Khi có intent SUBMITTING/UNKNOWN, guard chung chặn mutation checkout cho đến khi đối chiếu được kết quả.
+Sau đó dùng setCartLine → myCheckout → email → SHIPPING address nếu cần → BILLING address → calculate options → select option → đọc lại snapshot/tổng tiền. Không có option có thể do merchant chưa cấu hình hoặc không khớp điều kiện; đây không phải lỗi token catalog hoặc lý do destroy database. Đặt đơn COD và customer history ở [ORDER_PLACEMENT](#document-101); shipment tracking/thu tiền vẫn là nghiệp vụ riêng. Khi có intent SUBMITTING/UNKNOWN, guard chung chặn mutation checkout cho đến khi đối chiếu được kết quả.
 
 #### Mã lỗi
 
@@ -41479,11 +42382,11 @@ Bước Review your order hiển thị sản phẩm, biến thể, ảnh thu nh�
 Nếu không có payment method, giao diện giải thích đặt hàng hiện chưa khả dụng và đề nghị liên hệ operator; không tự bật policy từ tài khoản customer. Các điều kiện thiếu khác có thông báo cạnh action summary. Builtin-setup đã được xác nhận bật COD/history cùng hướng dẫn cần thiết; template triển khai chung vẫn tắt COD mặc định và standalone frontend không sửa policy.
 
 
-Khi có pending order, nút Check order status vẫn hiển thị nếu checkout không còn hoặc Saleor đang lỗi đọc checkout. Client chỉ bỏ reference lưu ở trình duyệt sau xác nhận server ORDER_REQUEST_NOT_SUBMITTED, REJECTED hoặc CREATED có order ID. Network/provider failure không mở khóa yêu cầu chưa rõ kết quả. Xem [ORDER_PLACEMENT](#document-100) về signed totalBalance và quy trình đối soát.
+Khi có pending order, nút Check order status vẫn hiển thị nếu checkout không còn hoặc Saleor đang lỗi đọc checkout. Client chỉ bỏ reference lưu ở trình duyệt sau xác nhận server ORDER_REQUEST_NOT_SUBMITTED, REJECTED hoặc CREATED có order ID. Network/provider failure không mở khóa yêu cầu chưa rõ kết quả. Xem [ORDER_PLACEMENT](#document-101) về signed totalBalance và quy trình đối soát.
 
 #### Checkout của offer đấu giá
 
-Các operation đọc, email, địa chỉ, tính/chọn delivery nhận auctionOfferId tùy chọn. Khi có ID, capability được lấy từ offer PAYMENT_DUE thuộc Buyer và có consent giá READY. Không nhận checkout ID native. Khi bỏ qua, giữ nguyên CartLink thường. Buyer chuẩn bị offer qua prepareMarketplaceCheckout trước khi dùng các operation này. Kết quả chưa rõ dùng reconcileMarketplaceCheckout, không tự gửi lại lệnh sửa native. Xem [đấu giá và SCO](#document-095).
+Các operation đọc, email, địa chỉ, tính/chọn delivery nhận auctionOfferId tùy chọn. Khi có ID, capability được lấy từ offer PAYMENT_DUE thuộc Buyer và có consent giá READY. Không nhận checkout ID native. Khi bỏ qua, giữ nguyên CartLink thường. Buyer chuẩn bị offer qua prepareMarketplaceCheckout trước khi dùng các operation này. Kết quả chưa rõ dùng reconcileMarketplaceCheckout, không tự gửi lại lệnh sửa native. Xem [đấu giá và SCO](#document-096).
 
 
 
@@ -41496,7 +42399,7 @@ Source: `documents/modules/COD_COLLECTIONS.md`
 
 `apps.commerce.cod_collections` là sổ admin ghi nhận **đã thực sự thu đủ tiền mặt COD**, có bằng chứng tham chiếu, revision và lịch sử. Đây là workflow thực tế do admin thực hiện, không phải demo. Receipt của người mua và trạng thái giao hàng không tự tạo bút toán thu tiền; admin phải xác nhận việc thu tiền và nhập evidenceReference riêng.
 
-Sổ này tách biệt với trạng thái thanh toán native và [VNPAY sandbox](#document-121). Không gọi orderMarkAsPaid, transaction/payment/refund/PSP mutation, không giả isPaid=true và không khẳng định ngân hàng đã quyết toán. API luôn trả source=ADMIN_COD_CASH_RECORD, isDemo=false, nativePaymentUpdated=false. Giao diện cần ghi rõ “Admin ghi nhận đã thu COD”, không gộp với “Saleor/PSP đã xác nhận thanh toán”.
+Sổ này tách biệt với trạng thái thanh toán native và [VNPAY sandbox](#document-122). Không gọi orderMarkAsPaid, transaction/payment/refund/PSP mutation, không giả isPaid=true và không khẳng định ngân hàng đã quyết toán. API luôn trả source=ADMIN_COD_CASH_RECORD, isDemo=false, nativePaymentUpdated=false. Giao diện cần ghi rõ “Admin ghi nhận đã thu COD”, không gộp với “Saleor/PSP đã xác nhận thanh toán”.
 
 #### Quyền và cấu hình
 
@@ -41524,7 +42427,7 @@ Các quyền độc lập; permission ghi không tự cấp permission xem queue
 
 #### Điều kiện ghi nhận
 
-Order local phải CREATED, native ID lấy từ server mapping, không nhận native capability từ client. Đã có [OrderReceiptConfirmation](#document-098) của đúng owner customer, native mới đọc phải FULFILLED. Demo delivered hoặc ghi nhận admin giao hàng không thay cho customer receipt/native fulfillment. Do các ledger vận chuyển MANUAL không tự ghi native fulfillment, chỉ ledger DELIVERED vẫn chưa đủ điều kiện ghi thu tiền trong module này.
+Order local phải CREATED, native ID lấy từ server mapping, không nhận native capability từ client. Đã có [OrderReceiptConfirmation](#document-099) của đúng owner customer, native mới đọc phải FULFILLED. Demo delivered hoặc ghi nhận admin giao hàng không thay cho customer receipt/native fulfillment. Do các ledger vận chuyển MANUAL không tự ghi native fulfillment, chỉ ledger DELIVERED vẫn chưa đủ điều kiện ghi thu tiền trong module này.
 
 Chỉ COD có metadata native `cxtra.payment_method=COD`, isPaid=false, chargeStatus/authorizeStatus=NONE, totalCharged/totalAuthorized=0, transactions/payments/giftCards đều rỗng. Missing fields cũng từ chối. Không thu thêm qua sổ này khi native đã ghi tiền hoặc có giao dịch/ủy quyền pending. Không nhận order CANCELED/RETURNED/EXPIRED, state review-required, active cancellation inquiry hoặc native cancellation SUBMITTING/UNKNOWN/CONFIRMED.
 
@@ -41580,14 +42483,14 @@ Mỗi lần ghi/sửa tăng revision một đơn vị. Luôn dành slot event cu
 
 COD_COLLECTION_STATE: order/ledger chưa đủ điều kiện hoặc transition sai. COD_COLLECTION_LIMIT: hết slot audit. CONFLICT: revision/UUID/quote/amount không khớp. Các lỗi auth/input/gate/provider theo registry chung. Module không thực hiện chuyển tiền, native payment settlement, cash reconciliation với carrier hoặc seller payout.
 
-[PAYMENT_OVERVIEW](#document-102) cung cấp owner view gộp ba nguồn về mặt hiển thị: native snapshot, cash ledger và sandbox. Không cộng tiền, không suy balance hoặc tự sửa record khi có cờ đối chiếu.
+[PAYMENT_OVERVIEW](#document-103) cung cấp owner view gộp ba nguồn về mặt hiển thị: native snapshot, cash ledger và sandbox. Không cộng tiền, không suy balance hoặc tự sửa record khi có cờ đối chiếu.
 
 [COD_NATIVE_POSTING](#document-069) bổ sung thao tác riêng do admin thứ hai phê duyệt để ghi tiền cash đã thu vào Saleor qua transactionCreate, amount cố định theo record. Record/VOID API tại đây không tự gửi native payment; nativePaymentUpdated=false ở cash projection mô tả riêng thao tác ghi sổ cash. Khi đã có posting intent, VOID cash bị chặn và phải dùng quy trình tài chính riêng thay cho xóa dấu tiền đã ghi native.
 
 #### Payment-method isolation
 
 COD recording chỉ nhận OrderPlacement.paymentMethod=COD. HELD_TRANSFER dùng sổ custody riêng tại
-[HELD_TRANSFERS](#document-090); không ghi chuyển khoản tạm giữ thành tiền mặt COD hoặc cộng hai nguồn.
+[HELD_TRANSFERS](#document-091); không ghi chuyển khoản tạm giữ thành tiền mặt COD hoặc cộng hai nguồn.
 
 
 
@@ -41679,7 +42582,7 @@ Admin refresh cần commerce.view_cod_collections, chỉ query native; không g�
 
 `myOrderCodNativePosting(orderId)` trả metadata của owner; `adminOrderCodNativePosting(orderId)` cần view permission. Owner không nhận actor/evidence/internalNote/transactionReference/native IDs. Staff được xem mã đối chiếu server để điều tra ở Saleor; đó không phải credential hoặc cam kết native deduplication. Không tự thực hiện lại lệnh chỉ vì không tìm thấy transaction ngay; operator cần kiểm tra tiến trình/instance theo quy trình tài chính trước mọi thao tác ngoài hệ thống.
 
-[PAYMENT_OVERVIEW](#document-102) thêm codCash.postingState/postingConfirmedAt/postingMatchesObservation. Owner refresh dùng native read có transaction proof nếu order đã có intent, nên có thể xác nhận kết quả của **intent đã được admin phê duyệt** mà không có quyền ghi tiền. Owner không khởi tạo native payment hoặc tự phê duyệt record.
+[PAYMENT_OVERVIEW](#document-103) thêm codCash.postingState/postingConfirmedAt/postingMatchesObservation. Owner refresh dùng native read có transaction proof nếu order đã có intent, nên có thể xác nhận kết quả của **intent đã được admin phê duyệt** mà không có quyền ghi tiền. Owner không khởi tạo native payment hoặc tự phê duyệt record.
 
 Cash/native overlap chỉ được xem là đã liên kết khi **chính snapshot đang hiển thị** có cả nativeUpdatedAt và observedAt khớp observation đã được kiểm chứng, và cash revision không đổi. Refresh order bằng API không lấy proof, hoặc native tiền/refund thay đổi sau đó, làm link cần kiểm tra lại. Trạng thái CONFIRMED vẫn là lịch sử lần posting đã xảy ra, không bị sửa thành chưa từng thanh toán; postingMatchesObservation=false và review flag mới thể hiện bằng chứng hiện tại chưa khớp.
 
@@ -41703,7 +42606,7 @@ Source: `documents/modules/COMMENT_BLOCKING.md`
 Chặn tác giả bình luận bổ sung quyền kiểm soát tương tác cho phần thảo luận sản phẩm thuộc F091.
 Đây là preference riêng tư của tài khoản và điều kiện cho tương tác mới; không phải khóa tài khoản,
 quyết định kiểm duyệt hay chức năng chat riêng. Báo cáo nội dung vẫn qua
-[VIOLATION_REPORTS](#document-120), độc lập với chặn.
+[VIOLATION_REPORTS](#document-121), độc lập với chặn.
 
 Khi A chặn B:
 
@@ -41909,7 +42812,7 @@ Source: `documents/modules/CONTEXT_REPORTS.md`
 
 ### Báo cáo người dùng theo ngữ cảnh và nghi vấn chứng chỉ
 
-Phần mở rộng của [VIOLATION_REPORTS](#document-120) cho phép phản ánh hành vi tài khoản từ
+Phần mở rộng của [VIOLATION_REPORTS](#document-121) cho phép phản ánh hành vi tài khoản từ
 bình luận/gian hàng công khai và phản ánh chứng chỉ từ kết quả grading MANUAL thuộc chính người gửi.
 Đây là hồ sơ kiểm duyệt chính thức, do admin được phân quyền xử lý; không tự khóa account, ẩn content,
 đổi grade/custody/payment hoặc đánh dấu chứng chỉ đã xác minh. Case CONFIRMED là kết luận về phản
@@ -42077,11 +42980,11 @@ Public buying post và private seller proposal có API riêng trong [BUYING_MESS
 Source: `documents/modules/DEMO_SHIPPING.md`
 
 
-Luồng nghiệp vụ chính thức do admin/seller vận hành được mô tả ở [MANUAL_OPERATIONS](#document-094), có API canonical và nguồn MANUAL/isDemo=false riêng. Các API có tên/cờ demo trong tài liệu này là luồng thử tương thích, không nâng cấp dữ liệu cũ. Giới hạn, quyền sở hữu, state/revision và retention gốc tiếp tục áp dụng cho luồng chính thức.
+Luồng nghiệp vụ chính thức do admin/seller vận hành được mô tả ở [MANUAL_OPERATIONS](#document-095), có API canonical và nguồn MANUAL/isDemo=false riêng. Các API có tên/cờ demo trong tài liệu này là luồng thử tương thích, không nâng cấp dữ liệu cũ. Giới hạn, quyền sở hữu, state/revision và retention gốc tiếp tục áp dụng cho luồng chính thức.
 
 ### Admin demo shipment journeys
 
-Module `apps.commerce.demo_shipping` mô phỏng đơn vị vận chuyển bằng các cập nhật chủ động của admin. Admin-created shipment trả `source=ADMIN_DEMO`, `storeId=null`; parcel từ seller workbench trả `source=SELLER_DEMO`, đúng storeId. Tất cả `isDemo=true`. Không gọi carrier, không tạo/sửa fulfillment Saleor, không đổi payment, không tự ghi activity và không thay lời xác nhận nhận hàng của customer. Dữ liệu native tại [ORDER_DELIVERY](#document-098) được đọc bằng API riêng, không bị ghi đè bởi demo.
+Module `apps.commerce.demo_shipping` mô phỏng đơn vị vận chuyển bằng các cập nhật chủ động của admin. Admin-created shipment trả `source=ADMIN_DEMO`, `storeId=null`; parcel từ seller workbench trả `source=SELLER_DEMO`, đúng storeId. Tất cả `isDemo=true`. Không gọi carrier, không tạo/sửa fulfillment Saleor, không đổi payment, không tự ghi activity và không thay lời xác nhận nhận hàng của customer. Dữ liệu native tại [ORDER_DELIVERY](#document-099) được đọc bằng API riêng, không bị ghi đè bởi demo.
 
 #### Quyền và cách bật
 
@@ -42203,7 +43106,7 @@ Các khóa là transaction local, không phải Saleor/carrier CAS. Demo không 
 
 #### Seller-bound parcels
 
-[SELLER_ORDERS](#document-114) tạo đúng một parcel source SELLER_DEMO/storeId tại local handover. Admin có shipping permission tiếp tục hành trình; active customer inquiry hoặc inquiry đúng seller slice chặn linked parcel updates. Không suy delivery/payment/receipt native từ parcel demo, không gán lại generic admin parcel cho store.
+[SELLER_ORDERS](#document-115) tạo đúng một parcel source SELLER_DEMO/storeId tại local handover. Admin có shipping permission tiếp tục hành trình; active customer inquiry hoặc inquiry đúng seller slice chặn linked parcel updates. Không suy delivery/payment/receipt native từ parcel demo, không gán lại generic admin parcel cho store.
 
 #### Điều phối fuzcake Delivery
 
@@ -42432,7 +43335,7 @@ Source: `documents/modules/FUZCAKE_BRANDS.md`
 
 #### Purpose and source
 
-The public catalog describes fictional Fuzcake Universe identities. It reads brands.json (`fuzcake-data/catalog/brands.json`), with descriptions and specialties documented in [BRANDS](#document-128). One source serves both list and detail; no brand rows are seeded into the database. Data retains its CC BY 4.0 license (`fuzcake-data/LICENSE`) and [attribution](#document-127), separate from software licensing.
+The public catalog describes fictional Fuzcake Universe identities. It reads brands.json (`fuzcake-data/catalog/brands.json`), with descriptions and specialties documented in [BRANDS](#document-130). One source serves both list and detail; no brand rows are seeded into the database. Data retains its CC BY 4.0 license (`fuzcake-data/LICENSE`) and [attribution](#document-129), separate from software licensing.
 
 A description introduces the brand's intended audience, purpose and distinctive character. A specialty is a short identifying sentence. A tagline is a brand expression. The design brief concerns visual composition. Display descriptions as text, never trusted HTML. Fictional brand positioning does not configure payment features, prices, shipping terms or guarantees.
 
@@ -42552,9 +43455,9 @@ Source: `documents/modules/FUZCAKE_DELIVERY.md`
 
 #### Phạm vi sử dụng
 
-fuzcake Delivery là đơn vị vận chuyển thuộc dữ liệu fuzcake, được Admin fuzcake quản lý. Người bán yêu cầu lấy hàng sau khi đóng gói; hệ thống cấp mã vận đơn và dự tính phí. Admin xác nhận lúc đã lấy hàng, điều chỉnh phí và ghi nhận hành trình. Người bán không phải điền mã vận đơn hoặc khai giá cho hãng này. SweetLemon Delivery, UltraFazt Delivery và hãng khác tiếp tục theo luồng [chuẩn bị và bàn giao của người bán](#document-114).
+fuzcake Delivery là đơn vị vận chuyển thuộc dữ liệu fuzcake, được Admin fuzcake quản lý. Người bán yêu cầu lấy hàng sau khi đóng gói; hệ thống cấp mã vận đơn và dự tính phí. Admin xác nhận lúc đã lấy hàng, điều chỉnh phí và ghi nhận hành trình. Người bán không phải điền mã vận đơn hoặc khai giá cho hãng này. SweetLemon Delivery, UltraFazt Delivery và hãng khác tiếp tục theo luồng [chuẩn bị và bàn giao của người bán](#document-115).
 
-Đây là sổ điều phối của fuzcake. `source=FUZCAKE_DELIVERY`, `isFuzcake=true`, `carrierVerified=false`, `nativeFulfillmentCreated=false` giúp bên tích hợp hiểu nguồn ghi nhận. Không gọi API hãng vận chuyển, không mua nhãn, không tạo fulfillment trên Saleor hoặc thu phí vào checkout. Đã giao do Admin ghi nhận không thay việc [người mua xác nhận đã nhận](#document-098), không chứng minh đã thanh toán và không tự giải phóng tiền. Việc trả phí tuân theo phương án người mua đã chấp nhận: RECIPIENT trả trực tiếp cho hãng, SELLER trả hãng; cả hai đều nằm ngoài tiền hàng checkout.
+Đây là sổ điều phối của fuzcake. `source=FUZCAKE_DELIVERY`, `isFuzcake=true`, `carrierVerified=false`, `nativeFulfillmentCreated=false` giúp bên tích hợp hiểu nguồn ghi nhận. Không gọi API hãng vận chuyển, không mua nhãn, không tạo fulfillment trên Saleor hoặc thu phí vào checkout. Đã giao do Admin ghi nhận không thay việc [người mua xác nhận đã nhận](#document-099), không chứng minh đã thanh toán và không tự giải phóng tiền. Việc trả phí tuân theo phương án người mua đã chấp nhận: RECIPIENT trả trực tiếp cho hãng, SELLER trả hãng; cả hai đều nằm ngoài tiền hàng checkout.
 
 #### Từ đóng gói đến lấy hàng
 
@@ -42631,13 +43534,13 @@ PublicConfig.fuzcakeDelivery công bố cấu hình và enabled thực tế theo
 
 #### Thông báo
 
-Sự kiện ORDERS gửi riêng cho buyer/seller còn đúng quyền; không gửi cho chính người thao tác. Khi tạo lịch, Admin có permission quản lý cũng nhận yêu cầu điều phối. Thông báo không chứa địa chỉ hoặc nội dung ghi chú. Tôn trọng lựa chọn ORDERS và dùng worker/outbox hiện hành; xem [NOTIFICATIONS](#document-096). Không phát thêm thông báo shipment hoặc chuẩn bị trùng cho cùng lần cập nhật courier.
+Sự kiện ORDERS gửi riêng cho buyer/seller còn đúng quyền; không gửi cho chính người thao tác. Khi tạo lịch, Admin có permission quản lý cũng nhận yêu cầu điều phối. Thông báo không chứa địa chỉ hoặc nội dung ghi chú. Tôn trọng lựa chọn ORDERS và dùng worker/outbox hiện hành; xem [NOTIFICATIONS](#document-097). Không phát thêm thông báo shipment hoặc chuẩn bị trùng cho cùng lần cập nhật courier.
 
 #### Nâng cấp và khôi phục
 
 Bổ sung cấu hình bằng init hiện hành, đối chiếu `.env.template` và `.env.fuzcake.template`, giữ credential và lựa chọn runtime. Dừng các writer cũ trước khi đổi phiên bản vì chúng chưa biết khóa cập nhật kiện managed. Sao lưu database và cấu hình riêng, chạy migration `commerce.0025_fuzcake_delivery`, cấp quyền điều phối, rồi khởi động writer cùng phiên bản. Không cần xóa volume, chạy destroy, seed lại hoặc chỉnh dữ liệu cũ thành fuzcake.
 
-Migration chỉ tạo schema, permission và constraint; không tạo lịch lấy, nhận kiện hoặc phí cho đơn cũ. Reverse khi chưa có lịch có thể thực hiện; khi đã có lịch, migration từ chối hạ schema để bảo vệ địa chỉ chụp, phí và audit. Khi phải quay về source cũ, giữ bản schema tương thích hoặc khôi phục bản sao lưu phối hợp đã đối soát; không fake migration hay xóa courier history. Triển khai MANUAL/native/shipping provider thực tế cần adapter và quy trình riêng theo [MANUAL_OPERATIONS](#document-094).
+Migration chỉ tạo schema, permission và constraint; không tạo lịch lấy, nhận kiện hoặc phí cho đơn cũ. Reverse khi chưa có lịch có thể thực hiện; khi đã có lịch, migration từ chối hạ schema để bảo vệ địa chỉ chụp, phí và audit. Khi phải quay về source cũ, giữ bản schema tương thích hoặc khôi phục bản sao lưu phối hợp đã đối soát; không fake migration hay xóa courier history. Triển khai MANUAL/native/shipping provider thực tế cần adapter và quy trình riêng theo [MANUAL_OPERATIONS](#document-095).
 
 
 
@@ -42669,7 +43572,7 @@ Wallet.balance là tổng credit, Wallet.held_balance là phần đang giữ, s�
 
 Khoản opening-credit từ 10–50 triệu được tạo đúng một lần lúc tạo ví. Chạy setup lại giữ số dư và khoản giữ đã thay đổi. Một lần nạp hoàn thành tạo WalletEntry riêng với reference `topup:<UUID>` cùng WalletTopup chứa nguồn nạp, số tiền, thời điểm và số dư tổng sau nạp. Các writer hiện hành không sửa hoặc xóa các entry đã ghi. Giao dịch cùng một ví/tham chiếu chỉ có một entry.
 
-Tác vụ nạp không tạo khoản giữ, thanh toán đơn hàng/đấu giá, hoàn tiền hoặc giải ngân. Trường tổng khoản giữ không thay thế sổ nghĩa vụ cần thiết cho những tác vụ đó. Mua đơn một shop dùng sổ WalletOrderPayment trong [WALLET_ORDER_PAYMENTS](#document-122), với tham chiếu nghĩa vụ và writer giữ/chuyển/hoàn riêng. Những nghĩa vụ khác như đấu giá chưa được nối vào ví; không được chỉ sửa con số để giả rằng đã thu hoặc giải ngân.
+Tác vụ nạp không tạo khoản giữ, thanh toán đơn hàng/đấu giá, hoàn tiền hoặc giải ngân. Trường tổng khoản giữ không thay thế sổ nghĩa vụ cần thiết cho những tác vụ đó. Mua đơn một shop dùng sổ WalletOrderPayment trong [WALLET_ORDER_PAYMENTS](#document-123), với tham chiếu nghĩa vụ và writer giữ/chuyển/hoàn riêng. Đấu giá/SCO dùng sổ AuctionCreditHold, chuyển khoản giữ vào payment và ledger phí/bồi thường theo [MARKETPLACE_AUCTIONS](#document-096); không chỉ sửa con số để giả rằng đã thu hoặc giải ngân.
 
 #### Nguồn nạp
 
@@ -42726,7 +43629,7 @@ Tất cả response riêng tư có Cache-Control private/no-store. POST dùng se
 | source.id/kind/brandId/name/holder/ending/simulated | Chuỗi ID ổn định tối đa 64 ký tự; bank-card/wallet; ID brand; tên hãng; display name; chuỗi đúng bốn chữ số; true | Nguồn theo tài khoản. Snapshot trong biên nhận giữ nguyên các trường này. |
 | source.brand | Đối tượng brand công khai, bắt buộc trong danh sách chọn nguồn | Theo [FUZCAKE_BRANDS](#document-075); không chép artwork/brief vào snapshot biên nhận. |
 | topup.createdAt/completedAt/balanceAfter | ISO datetime; datetime/null; chuỗi VND/null | Hai trường cuối chỉ có khi hoàn thành. |
-| transaction.reference/amount/currency/createdAt/kind/topup | Chuỗi tham chiếu, VND nguyên, VND, ISO datetime, OPENING_CREDIT/TOPUP/ORDER_DEBIT/ORDER_CREDIT, topup/null | Phân loại bằng quan hệ entry với topup hoặc debit/credit của order payment, không đoán từ tiền tố reference. Opening entry không tự bị chuyển thành một biên nhận nạp; chuyển credit đơn không tạo topup. |
+| transaction.reference/amount/currency/createdAt/kind/topup | Chuỗi tham chiếu, VND nguyên, VND, ISO datetime, OPENING_CREDIT/TOPUP/ORDER_DEBIT/ORDER_CREDIT/AUCTION_COMPENSATION_DEBIT/AUCTION_COMPENSATION_CREDIT/UNCLASSIFIED, topup/null | Phân loại bằng quan hệ entry với topup hoặc debit/credit của order payment, không đoán từ tiền tố reference. Opening entry không tự bị chuyển thành một biên nhận nạp; chuyển credit đơn không tạo topup. |
 
 POST không nhận trường ngoài danh sách; bỏ trường bắt buộc hoặc null không có nghĩa dùng mặc định. Kết quả lỗi có message và error gồm code/severity/message/field/params. AUTH_REQUIRED 401; AUTH_FORBIDDEN hoặc FEATURE_DISABLED 403; NOT_FOUND 404; CONFLICT 409; RATE_LIMITED 429; PROVIDER_UNAVAILABLE 503; input không hợp lệ 400. Mất mạng hoặc lỗi đọc response sau POST là kết quả chưa rõ; kiểm yêu cầu trước khi tiếp tục, không suy từ lỗi transport rằng tiền chưa được cộng.
 
@@ -42742,25 +43645,283 @@ Migration `fuzcake.0007_wallet_topups` là thay đổi local database, không g�
 
 #### Mua hàng bằng credit fuzcake
 
-[WALLET_ORDER_PAYMENTS](#document-122) cung cấp luồng mua đơn một shop bằng credit: RESERVED/HELD, full refund trước bàn giao sau hủy đã xác nhận, và chuyển sang ví seller đủ điều kiện. Wallet.balance là tổng credit; held_balance làm giảm khả dụng. Statement thêm ORDER_DEBIT/ORDER_CREDIT theo liên kết thật. Điều khoản, waiting period và consent theo đơn riêng; nạp tiền không phải thanh toán cho đơn.
+[WALLET_ORDER_PAYMENTS](#document-123) cung cấp luồng mua đơn một shop bằng credit: RESERVED/HELD, full refund trước bàn giao sau hủy đã xác nhận, và chuyển sang ví seller đủ điều kiện. Wallet.balance là tổng credit; held_balance làm giảm khả dụng. Statement thêm ORDER_DEBIT/ORDER_CREDIT theo liên kết thật. Điều khoản, waiting period và consent theo đơn riêng; nạp tiền không phải thanh toán cho đơn.
+
+#### Tra cứu nghĩa vụ và đối soát
+
+[WALLET_STATEMENT](#document-124) mô tả phân trang giao dịch, chi tiết khoản giữ của đơn/đấu giá/SCO, lịch sử giải tỏa/hoàn và kiểm tổng sổ. Các đường đọc chỉ trả nguồn thuộc chính ví, không thực hiện chuyển tiền hoặc sửa sai lệch. Entry không có nguồn hợp lệ trả UNCLASSIFIED; không tự gọi là credit mở ví.
 
 
 
 ## document-079
+
+Source: `documents/modules/GRADESUBMIT.md`
+
+
+### GradeSubmit: hành trình grading do Admin vận hành
+
+GradeSubmit nối hồ sơ, thẻ, lô và kiện bằng các quan sát vận hành có nguồn. Backend giữ 22 số bước,
+trong đó bước 16 có hai nhánh thay thế 16A/16B, cùng nhánh lưu kho và hủy. Mỗi thẻ khai báo có trạng thái
+riêng; hồ sơ có trạng thái tổng hợp NOT_STARTED, ACTIVE, COMPLETED hoặc CANCELLED. Không tính phần trăm
+từ số bước. `Submission.status` tiếp tục mô tả nghiệp vụ nguồn, không được thay bằng trạng thái timeline.
+
+Đây là sổ OPERATOR_MANUAL, `providerVerified=false`. Operator phải thực hiện nghiệp vụ nguồn trước khi
+ghi mốc tương ứng. Ghi timeline không tạo biên bản kho, xác nhận owner, result, kiện, listing, native stock,
+payment hoặc activity. Giao diện GradeSubmit mới cần sử dụng các API dưới đây; timeline không tự thêm
+các nút vào frontend có sẵn. fuzcake là profile dựng sẵn, tên hiển thị của triển khai lấy từ PLATFORM_NAME.
+
+#### Nguồn và phạm vi từng mốc
+
+`SUBMISSION` áp dụng toàn bộ thẻ khai báo của một hồ sơ; `CARD` chọn đúng một reference khai báo của
+hồ sơ ấy. Mapping sang physical reference lấy từ biên bản nhận mới nhất, không nhận mapping từ client.
+`OUTBOUND_BATCH` áp dụng toàn bộ active manifest. `INTERNATIONAL_RETURN` giữ nguyên manifest kiện,
+nhưng chỉ cập nhật timeline của hồ sơ có latest MANUAL result được xác nhận với RETURN_DOMESTIC.
+Hồ sơ HOLD hoặc LIST_FOR_SALE trong cùng kiện vẫn giữ lựa chọn riêng. `OWNER_RETURN` chỉ nhận kiện MANUAL.
+
+| Số | Code | Scope | Căn cứ bắt buộc |
+|---|---|---|---|
+| 1 | REQUEST_RECEIVED | SUBMISSION | Submission tồn tại |
+| 2 | CARDS_RECEIVED | SUBMISSION | IntakeReceipt thực tế |
+| 3 | CHECKING_CARD_INFORMATION | CARD | Latest receipt ánh xạ đúng thẻ vật lý |
+| 4 | WAITING_FOR_BATCH | SUBMISSION | Latest receipt hết sai lệch, đã được owner xác nhận |
+| 5 | ADDED_TO_BATCH | SUBMISSION | Active BatchMember của toàn bộ hồ sơ |
+| 6 | PREPARING_DEPARTURE | OUTBOUND_BATCH | Lô đã tạo; thời điểm chuẩn bị không sau dispatch |
+| 7 | ARRIVED_DESTINATION_COUNTRY | OUTBOUND_BATCH | Lô đã dispatch |
+| 8 | MOVING_DESTINATION_WAREHOUSE | OUTBOUND_BATCH | Lô đã dispatch |
+| 9 | DESTINATION_WAREHOUSE_RECEIVING | OUTBOUND_BATCH | Lô đã dispatch; không tự xác thực thẻ |
+| 10 | VERIFYING_CARD_INFORMATION | CARD | Active batch và kiểm riêng từng thẻ |
+| 11 | PREPARING_DELIVERY_TO_GRADER | OUTBOUND_BATCH | Mọi thẻ đã qua bước 10 |
+| 12 | HANDING_OVER_TO_GRADER | OUTBOUND_BATCH | Active batch, sau bước 11 |
+| 13 | GRADING_IN_PROGRESS | OUTBOUND_BATCH | Outbound batch DELIVERED |
+| 14 | RECEIVING_GRADED_CARDS | OUTBOUND_BATCH | Outbound DELIVERED và quan sát thực tế của operator |
+| 15 | RESULTS_READY | SUBMISSION | Latest MANUAL GradingResult; owner review vẫn là thao tác riêng |
+| 16A | LISTING_HANDOFF | CARD | Latest confirmed LIST_FOR_SALE và request PENDING/APPROVED đúng physical card |
+| 16B | RETURNING_TO_COUNTRY | INTERNATIONAL_RETURN | Latest confirmed RETURN_DOMESTIC và kiện quốc tế đã dispatch |
+| 17 | ARRIVED_HOME_COUNTRY | INTERNATIONAL_RETURN | Kiện quốc tế đã dispatch |
+| 18 | MOVING_LOCAL_WAREHOUSE | INTERNATIONAL_RETURN | Kiện quốc tế đã dispatch |
+| 19 | RECEIVED_LOCAL_WAREHOUSE | INTERNATIONAL_RETURN | Kiện quốc tế RECEIVED |
+| 20 | ON_THE_WAY_TO_OWNER | OWNER_RETURN | Kiện nội địa MANUAL đúng decision, IN_TRANSIT |
+| 21 | DELIVERED_TO_OWNER | OWNER_RETURN | Kiện nội địa MANUAL DELIVERED; chưa là owner confirmation |
+| 22 | JOURNEY_COMPLETED | SUBMISSION | Tất cả thẻ đạt kết quả nhánh, không còn inspection hoặc case OPEN/IN_REVIEW |
+| — | STORAGE | SUBMISSION | Latest confirmed HOLD và Holding thực tế |
+| — | CANCELLED | SUBMISSION | Submission đã CANCELLED/REJECTED tại workflow nguồn |
+
+Mốc 1–15 đi tuần tự; tại 15 chọn LISTING_HANDOFF, RETURNING_TO_COUNTRY hoặc STORAGE. Nhánh hồi hương
+đi tiếp 17–21, rồi 22. Sau kiểm tra từng thẻ ở bước 3/10, bước hồ sơ/lô kế tiếp chỉ ghi khi mọi thẻ đã
+sẵn sàng. Trạng thái vận chuyển cấp lô không thay thế kết luận kiểm thông tin cấp thẻ.
+
+Trường hợp nguồn đã tiến xa hơn timeline, `kind=ADOPTED` cho tiếp nhận tại mốc tiến về phía trước có
+căn cứ, kèm lý do và evidence mới. Chỉ thêm quan sát được khai báo; không sinh các bước bị bỏ qua hoặc
+ngày giờ quá khứ giả. Không adopt cùng mốc, lùi mốc hoặc hồ sơ đã hoàn tất/hủy. Cần đánh dấu kiểm lại
+thì dùng sự kiện inspection riêng.
+
+#### Kết thúc từng nhánh
+
+- RETURN_DOMESTIC: cần MANUAL owner-return `OWNER_CONFIRMED`, không chỉ Admin báo DELIVERED.
+  Tombstone xác nhận cuối vẫn dùng được sau khi địa chỉ/tracking đã redacted; API không khôi phục PII.
+- LIST_FOR_SALE: hoàn tất phần grading khi request APPROVED đã chuyển thành local catalog draft đúng
+  thẻ. `REQUESTED` khác `DRAFT_CREATED`; hoàn tất grading không hứa sản phẩm đang công khai hoặc đã bán.
+  Quan sát công khai phải dùng mutation riêng, theo product revision và channel triển khai.
+- HOLD: cần Holding `RELEASED` sau quy trình nhận kho, yêu cầu rút, bàn giao thực và owner xác nhận.
+  Gia hạn vẫn cần offer/fee consent và review riêng. Lưu kho đang hoạt động chưa là hành trình hoàn tất.
+
+Case chậm/thất lạc tiếp tục dùng [GRADING_CASES](#document-081). Timeline không tự đóng case, bù tiền
+hoặc quyết định custody. Case đã mở sau một lần hoàn tất không xóa sự kiện hoàn tất cũ; lần ghi kết thúc
+mới vẫn kiểm case hiện hành. `hasOpenCase=null` khi gate đọc case tắt, khác với `false`.
+
+#### Quyền và đại diện fuzcake
+
+Mọi query riêng tư kiểm session, password/session version và tài khoản active. Gate gốc là
+`grading_submissions.enabled`. Owner endpoints chỉ chọn hồ sơ của caller, không nhận owner selector.
+Admin đọc cần role ADMIN và `grading.view_grading_journeys`; ghi cần `grading.manage_grading_journeys`.
+Permission của receipt/result/batch/return/storage/listing vẫn được kiểm tại workflow nguồn.
+
+Ngoại lệ tự xử lý hoặc thao tác owner thay tài khoản mẫu chỉ áp dụng khi FUZCAKE_ENABLED, gate
+`grading_journey.fuzcake_delegation_enabled` bật, actor là active ADMIN có
+`grading.operate_fuzcake_grading`, và cả actor lẫn chủ hồ sơ có Persona đã được provision.
+Các API ghi GradeSubmit còn cần grading_journey.enabled. Không suy Persona từ tên/email. Đường ghi nguồn áp dụng ngoại lệ self-processing khi profile và grant
+còn hiệu lực; các quyền, xác nhận và source guards riêng vẫn bắt buộc. Bootstrap hoặc dữ liệu ngoài
+namespace này giữ cấm self-processing. Không mở rộng ngoại lệ sang KYC, ví hoặc đồng thuận đối tác khác.
+
+Admin dùng API riêng; `request.user` luôn là actor thật. FK owner tiếp tục trỏ chủ hồ sơ, source event
+và GradeSubmitCommand trỏ Admin. `capacity=DELEGATED_OWNER` không giả chủ hồ sơ tự bấm xác nhận.
+Không tự cấp quyền cho staff có sẵn. Thu hồi quyền/profile được kiểm lại trước commit, kể cả sau native read.
+
+#### API đọc, hàng đợi và preview
+
+Tên field, type và nullability đầy đủ ở [GraphQL query](#document-024),
+[mutation](#document-023) và [types](#document-025).
+
+| Query | Input | Kết quả |
+|---|---|---|
+| gradeSubmitConfig | Không có | Catalog, limits, flags và allowlist owner operations; không phải permission grant |
+| myGradeSubmitJourney / adminGradeSubmitJourney | submissionId: ID! | Hồ sơ, source revision, journey revision, thẻ, nhánh, checks và completedAt nullable |
+| myGradeSubmitJourneys / adminGradeSubmitJourneys | Filters bên dưới | items, totalCount trước cursor, hasNextPage, nextCursor nullable |
+| myGradeSubmitHistory / adminGradeSubmitHistory | submissionId: ID!, first: Int, beforeId: ID | Lịch sử mới trước, totalCount trước cursor, endId nullable |
+| adminGradeSubmitPreview | scopeKind: String!, scopeId: ID!, milestone: String!, kind: String = MILESTONE, cardReferences: [String!] | Affected submissions/thẻ, revisions, canRecord, blockers và previewDigest |
+| adminGradeSubmitCommand | clientReference: UUID! | Receipt của chính actor, không sửa hoặc phát lại nghiệp vụ |
+| adminGradeSubmitOwnerOffer | submissionId: ID!, kind: String! | STORAGE/LISTING offer canonical trong phạm vi Persona được cấp quyền |
+
+ID là số nguyên dương signed-64-bit ASCII, không URL/email. `first` bỏ qua/null dùng page_size;
+giá trị tường minh phải 1..page_size. History `beforeId` là ID event cuối, không đổi submission scope.
+Queue filters đều optional/null bỏ qua: status nhận NOT_STARTED/ACTIVE/COMPLETED/CANCELLED;
+packageCode nonempty tối đa 64; cardQuery nonempty tối đa 150, tìm văn bản JSON khai báo không phân biệt
+hoa thường; milestone nhận catalog code hoặc NOT_RECORDED; checkRequired là Boolean;
+outboundBatchId/internationalReturnId/ownerReturnId là ID nguồn. Query không nhận owner filter.
+
+Queue `cursor` tối đa 2048 ký tự, signed và bind actor, loại owner/admin cùng toàn bộ filters; không dùng
+chung giữa tài khoản hoặc đổi filter. `nextCursor=null` khi hết trang. Chưa có Journey trả revision=0,
+NOT_STARTED, thẻ NOT_RECORDED, không tạo row trong query. Các đọc này không gọi Saleor hoặc activity.
+
+Preview chỉ kiểm trạng thái/source/scope và trả danh sách ảnh hưởng; không xác nhận thực tế thay operator.
+Ngày giờ, body, evidence còn được kiểm ở writer. Digest bind actor, milestone, event kind, nguồn/manifest,
+Submission revision, Journey revision và per-card state. Membership/revision đổi phải preview lại.
+Fanout giữ nguyên tập nguồn, khóa participants theo PK rồi batch/parcel/submission/journey, commit toàn bộ
+timeline/audit/outbox trong một transaction. Một hồ sơ thất bại thì không ghi một phần lô.
+
+#### Ghi mốc và kiểm lại
+
+`recordAdminGradeSubmitMilestone` trả `{ok, recorded, commandId, affected, errors}`. Khi lỗi, commandId
+và affected có thể null; `recorded=false`. Query lỗi theo GraphQL error envelope, không trả zero giả.
+
+| Argument | Mức / default | Ràng buộc |
+|---|---|---|
+| scopeKind / scopeId / milestone | req, không null | Scope đúng bảng và đúng nguồn còn được đọc |
+| previewDigest | req String! | Digest của preview cùng actor, kind, stage và tập ảnh hưởng |
+| cardReferences | optional [String!], default null | CARD bắt buộc đúng một declared reference; scope khác phải bỏ/null |
+| clientReference | req UUID! | Duy nhất theo actor cho mọi lệnh GradeSubmit |
+| occurredAt | req DateTime! | Có timezone, không tương lai, trong lookback_days, không trước hồ sơ hoặc quan sát trước của thẻ |
+| operationsConfirmed | req Boolean! | Chỉ true; không đồng nghĩa owner consent hoặc provider verification |
+| evidenceReference | req UUID! | Tham chiếu opaque riêng tư, không URL/file fetch hoặc bằng chứng do server tự tạo |
+| publicMessage | req String! | Nonempty, NFC/plain text, tối đa text_max_length |
+| internalNote | optional String, default chuỗi rỗng | Cùng giới hạn, chỉ staff đọc; null không hợp lệ |
+| kind | optional String, default MILESTONE | MILESTONE, ADOPTED, CHECK_REQUIRED hoặc CHECK_RESOLVED; null không hợp lệ |
+| reason | optional String, default chuỗi rỗng | Bắt buộc nonempty khi kind khác MILESTONE; null không hợp lệ |
+
+Ngày quan sát còn bị chặn bởi nguồn: receipt theo received_at; bước 5/6 sau batch.createdAt, bước 6 không
+sau dispatch; bước 7–12 sau dispatch và không sau actual delivery nếu lô đã DELIVERED; 13/14 không trước
+actual grader delivery; 15 không trước result.createdAt. Hồi hương 16B–18 sau dispatch và không sau actual
+receipt nếu kiện đã RECEIVED; 19 sau receipt. Owner-return/storage/listing dùng timestamp của source
+tương ứng. Ghi muộn được giữ `recordedAt` thật, không đổi `occurredAt` của sự kiện cũ.
+
+CHECK_REQUIRED/CHECK_RESOLVED chỉ nhận scope CARD tại bước 3 hoặc 10, có lý do, evidence và thời điểm
+thực tế mới. CHECK_REQUIRED giữ mốc vật lý trước, bật checkRequired và chặn bước kế tiếp/hoàn tất.
+CHECK_RESOLVED chỉ giải quyết đúng latch đang mở, không tự tiến mốc hoặc hoàn tất. Kiểm lại thẻ đã hoàn
+tất mở lại đúng nhánh của thẻ, giữ sự kiện 22 cũ; cần ghi 22 mới sau khi đủ căn cứ. Thẻ khác trong hồ sơ
+không bị xóa trạng thái hoàn tất. Chạm event cap vẫn cho resolve inspection và ghi terminal thật;
+không nhận thêm quan sát trung gian hoặc vòng kiểm tra mới để vượt cap.
+
+Không dùng nonce mới để ghi lại một mốc terminal đã có khi không có chuyển trạng thái.
+Retry cùng actor/clientReference và payload trả command gốc, `recorded=false`, không lùi trạng thái hoặc
+khôi phục private text đã hết hạn. Dùng nonce đó cho payload khác trả CONFLICT. Nếu source đã thay đổi
+khi mất response, tra adminGradeSubmitCommand trước; receipt là căn cứ lệnh đã commit, không phải lệnh
+gửi lại source operation. Không dùng timeout để suy thất bại.
+
+#### Owner actions qua Admin
+
+`submitAdminFuzcakeGrading` tạo intake cho Persona qua canonical submission service. Input req/không
+null: ownerId:ID, clientReference:UUID, operationsConfirmed:Boolean=true, packageCode:String,
+expectedPackageRevision:Int, cards:[SubmissionCardInput!], termsVersion:String, acceptedTerms:Boolean=true.
+Không có default ngầm cho các xác nhận; package/card/terms/fee/quota giữ hợp đồng
+[GRADING_SUBMISSIONS](#document-090). Snapshot có acceptance_capacity=DELEGATED_OWNER; source
+event ghi Admin thật. Chỉ tạo yêu cầu, không tự duyệt/nhận thẻ hoặc tạo mốc 1. Lệnh trả receipt như trên.
+
+`executeAdminGradeSubmitOwnerAction` cần submissionId:ID!, operation:String!, arguments:GenericScalar!,
+clientReference:UUID!, operationsConfirmed:Boolean! với true. `arguments` là object JSON không quá
+65536 bytes, chỉ nhận arguments của một field canonical trong allowlist; unknown field bị từ chối.
+Nếu field có clientReference, wrapper gắn cùng UUID; nếu client khai khác thì CONFLICT. Tài nguyên ID
+phải thuộc đúng submission/owner; return request phải MANUAL. Không nhận query hoặc token native tùy ý.
+
+Allowlist gồm cancelMyGradingSubmission, decideMyGradingReceipt, decideMyGradingResult,
+requestMyGradingReturn, cancelMyGradingReturn, confirmMyGradingReturn, requestMyStorageHolding,
+changeMyStorageHolding, requestMyStorageExtension, withdrawMyStorageExtension, requestMyGradingListing,
+withdrawMyGradingListingRequest, openMyGradingCase, openGradingShipmentCase, withdrawMyGradingCase và
+addMyGradingCaseMessage. Arguments required/optional/default/null của từng field giữ nguyên
+[mutation reference](#document-023) và module nguồn. Các consent resultReviewed,
+confirmAddress, accepted fee/offer/terms và revision không được wrapper tự điền.
+
+Mỗi owner action có source audit và OWNER_ACTION event cùng transaction; không tự sửa milestone.
+Ngữ cảnh đại diện chỉ tồn tại trong lời gọi và được xóa khi kết thúc/lỗi. Nghiệp vụ thất bại rollback cả
+wrapper/source/audit/outbox. Lệnh hủy/xác nhận/rút thật vẫn có đường kết thúc khi event cap đã đầy;
+no-op mới không được dùng để tăng lịch sử vô hạn.
+
+#### Quan sát công khai của listing
+
+`observeAdminGradeSubmitPublication(listingId:UUID!, clientReference:UUID!, expectedProductRevision:Int!,
+operationsConfirmed:Boolean!)` chỉ đọc product theo ID/channel của request APPROVED có linked draft.
+Expected revision dương phải khớp; true acknowledgment bắt buộc. Server dùng fixed anonymous Saleor
+query, không app-token write, publish/sync hoặc stock change. Sau I/O kiểm lại actor, request/product
+binding và revision dưới khóa; mismatch không ghi kết luận cũ.
+
+Native product đúng ID là PUBLICATION_OBSERVED; product=null là NOT_PUBLIC_AT_OBSERVATION. Lỗi transport
+không ghi false hoặc giữ nhãn mới. Owner thấy publicationObservedAt nullable; product revision đổi,
+observation hết hạn hoặc không có observation thì hiện REQUESTED/DRAFT_CREATED theo nguồn. Đây là
+quan sát tại thời điểm ghi, không bảo đảm công khai liên tục hoặc chứng chỉ grading đã xác thực.
+
+#### Cấu hình, thông báo và lưu giữ
+
+| grading_journey key | Env suffix sau POLICY_GRADING_JOURNEY_ | Default / miền |
+|---|---|---|
+| enabled | ENABLED | false; Boolean; chỉ chặn ghi mới, đọc lịch sử vẫn cần gate gốc |
+| fuzcake_delegation_enabled | FUZCAKE_DELEGATION_ENABLED | false; Boolean; không thay FUZCAKE_ENABLED/permission/Persona |
+| page_size | PAGE_SIZE | 20; 1..100 |
+| max_events | MAX_EVENTS | 500; 50..10000 mỗi Journey |
+| max_affected | MAX_AFFECTED | 50; 1..100 hồ sơ mỗi lệnh |
+| lookback_days | LOOKBACK_DAYS | 365; 1..3650 |
+| text_max_length | TEXT_MAX_LENGTH | 2000; 100..4000 |
+| detail_retention_days | DETAIL_RETENTION_DAYS | 365; 1..3650 |
+| cleanup_batch_size | CLEANUP_BATCH_SIZE | 100; 1..500 |
+
+Bootstrap không bật hai flags mới. Profile template fuzcake khai bật chúng; configure chỉ áp dụng giá
+trị được khai, validate toàn bộ trước atomic write và giữ giá trị runtime khác/credential. Không bật
+profile hoặc seed trên dữ liệu thật chỉ để kích hoạt GradeSubmit. Tra [CONFIGURATION](#document-017).
+
+Khi notifications.enabled bật, mỗi sự kiện đã commit tạo outbox category GRADING, kind GRADESUBMIT_<event kind>, dedupe theo journey/
+revision. Chỉ chủ hồ sơ nhận, loại actual actor; notification preferences áp dụng khi dispatch. Body là
+thông điệp tối thiểu cùng submission ID, không internal note/evidence/địa chỉ; target /grading là route
+grading hiện có. Đây là in-app notification, không email/SMS/web push, không phát từ activity. Việc
+thêm notification không cấp quyền đọc hồ sơ; xem [NOTIFICATIONS](#document-097).
+
+privateExpiresAt tính từ recordedAt thật, không đợi custody đóng hoặc dùng ngày quan sát lùi. Trước
+cleanup, owner/staff reader đã che publicMessage/internalNote/reason/evidence hết hạn. Bounded task
+`apps.core.tasks.prune_gradesubmit_events` và `python manage.py prune_gradesubmit_events` redact chúng,
+giữ minimal per-card state, timestamps, source IDs, revisions, command digest và actor audit. Không xóa
+inspection latch, kết quả, owner confirmation, custody hoặc financial obligation. History đọc của owner
+không có actorId/internalNote/reason/evidence/before/after/source payload; staff cần permission riêng.
+
+#### Nâng cấp và lỗi
+
+Sao lưu database/config theo quy trình vận hành; đồng bộ template/policy trước migrate. Chạy migration
+`grading.0012_gradesubmit_journeys` và `notifications.0004_grading_event_category`, rồi khởi động lại API,
+worker/beat. Không backfill timeline hoặc gán nhãn MANUAL cho hồ sơ DEMO. Cấp quyền có chủ đích; query
+hồ sơ cũ trả NOT_STARTED cho tới khi có quan sát mới hoặc ADOPTED có căn cứ. Migration đảo chiều từ
+0012 từ chối nếu đã có Journey/Command/Event, giữ audit; không xóa bảng để hạ phiên bản. Dùng backup
+được đối chứng nếu cần phục hồi, không destroy/reset deployment.
+
+GRADING_JOURNEY_STATE là sai bước/nhánh; GRADING_JOURNEY_SOURCE là thiếu căn cứ nguồn;
+GRADING_JOURNEY_REVIEW_REQUIRED là inspection/case chưa giải quyết; GRADING_JOURNEY_LIMIT là cap.
+AUTH_REQUIRED/AUTH_FORBIDDEN, FEATURE_DISABLED, NOT_FOUND, VALIDATION_INVALID, PARAMETER_UNKNOWN,
+OPERATION_ACK_REQUIRED, CONFLICT và PROVIDER_UNAVAILABLE giữ ngữ nghĩa chung ở
+[ERROR_REFERENCE](#document-020). Lỗi nghiệp vụ nguồn giữ mã nguồn, không đổi thành thành công
+chỉ vì đã tạo preview.
+
+
+
+## document-080
 
 Source: `documents/modules/GRADING_BATCHES.md`
 
 
 ### Outbound grading batches
 
-`apps.grading.batches` lập danh sách gửi tổ chức grading từ các hồ sơ đã được người gửi xác nhận ở [GRADING_RECEIPTS](#document-083). Kho gom **trọn hồ sơ** vào lô, lưu danh sách thẻ thực nhận, chứng từ bàn giao và mã vận chuyển. Người gửi tra cứu lô chứa thẻ của mình và các cập nhật tiến độ được nhân viên công bố.
+`apps.grading.batches` lập danh sách gửi tổ chức grading từ các hồ sơ đã được người gửi xác nhận ở [GRADING_RECEIPTS](#document-084). Kho gom **trọn hồ sơ** vào lô, lưu danh sách thẻ thực nhận, chứng từ bàn giao và mã vận chuyển. Người gửi tra cứu lô chứa thẻ của mình và các cập nhật tiến độ được nhân viên công bố.
 
-Bản API này ghi nhận việc bàn giao thực tế do nhân viên xác nhận, không đặt dịch vụ vận chuyển, mua nhãn hoặc tự gửi thông tin tới hãng. Mọi trạng thái vận chuyển có `source=OPERATOR`; không phải dữ liệu lấy tự động từ carrier. DELIVERED nghĩa nhân viên báo kiện đã đến điểm nhận grading, không phải đã chấm điểm hoặc đã nhận thẻ trả về. Hồ sơ hỗ trợ chậm/thất lạc riêng ở [GRADING_CASES](#document-080), không tự suy ra từ status DELAYED. Luồng outbound chưa có kết quả grading, nhận lại, tính phí vận chuyển, thanh toán hoặc hoàn tiền.
+Bản API này ghi nhận việc bàn giao thực tế do nhân viên xác nhận, không đặt dịch vụ vận chuyển, mua nhãn hoặc tự gửi thông tin tới hãng. Mọi trạng thái vận chuyển có `source=OPERATOR`; không phải dữ liệu lấy tự động từ carrier. DELIVERED nghĩa nhân viên báo kiện đã đến điểm nhận grading, không phải đã chấm điểm hoặc đã nhận thẻ trả về. Hồ sơ hỗ trợ chậm/thất lạc riêng ở [GRADING_CASES](#document-081), không tự suy ra từ status DELAYED. Luồng outbound chưa có kết quả grading, nhận lại, tính phí vận chuyển, thanh toán hoặc hoàn tiền.
 
 #### Điều kiện gom lô
 
 - Mỗi hồ sơ phải ở RECEIPT_CONFIRMED, có bản tiếp nhận mới nhất đã giải quyết hết sai lệch, có thẻ và có sự kiện OWNER_CONFIRMED liên kết đúng biên bản.
-- Owner còn hoạt động; nhân viên không tự lập/gửi lô chứa hồ sơ của chính mình.
+- Owner còn hoạt động; nhân viên không tự lập/gửi lô chứa hồ sơ của chính mình ngoài ngoại lệ fuzcake được cấp quyền ở mục GradeSubmit.
 - Các hồ sơ cùng package ID, package snapshot revision và currency. Không trộn tổ chức/cấp dịch vụ qua gói khác hoặc tự đổi gói.
 - Lấy toàn bộ thẻ của biên bản đã xác nhận, không lấy số lượng khai báo ban đầu. Không tách một hồ sơ qua nhiều lô trong API này.
 - Tổng thẻ phải đạt max(minimumCards cấu hình, minimumCards trong snapshot gói), không vượt maxCards; số hồ sơ không vượt maxSubmissions.
@@ -43028,15 +44189,19 @@ Mutation có ok/changed/batch hoặc proof/errors; query lỗi dùng top-level e
 
 #### Result reports after outbound delivery
 
-[GRADING_RESULTS](#document-084) cung cấp bước admin ghi nhận kết quả/thẻ thực nhận theo từng member qua nguồn OPERATOR_MANUAL và luồng demo OPERATOR_DEMO riêng. Batch DELIVERED không tự sinh kết quả; member allocation và shared outbound proof không bị đổi/chia sẻ khi ghi report. Owner xác nhận/ý định xử lý chỉ tác động submission của mình.
+[GRADING_RESULTS](#document-085) cung cấp bước admin ghi nhận kết quả/thẻ thực nhận theo từng member qua nguồn OPERATOR_MANUAL và luồng demo OPERATOR_DEMO riêng. Batch DELIVERED không tự sinh kết quả; member allocation và shared outbound proof không bị đổi/chia sẻ khi ghi report. Owner xác nhận/ý định xử lý chỉ tác động submission của mình.
 
 #### Hành trình từ grader trở về
 
-[GRADING_RETURN_BATCHES](#document-086) ghi actual whole-manifest return dispatch, progress và parcel receipt, có permission/evidence riêng. Ledger outbound cũ không bị đổi hoặc tự nhận kết quả grading; owner chỉ xem own manifest slice.
+[GRADING_RETURN_BATCHES](#document-087) ghi actual whole-manifest return dispatch, progress và parcel receipt, có permission/evidence riêng. Ledger outbound cũ không bị đổi hoặc tự nhận kết quả grading; owner chỉ xem own manifest slice.
+
+#### GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](#document-079) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 
 
-## document-080
+## document-081
 
 Source: `documents/modules/GRADING_CASES.md`
 
@@ -43049,7 +44214,7 @@ Hồ sơ hỗ trợ là **yêu cầu điều tra**, không tự chứng minh th�
 
 #### Phạm vi và quyền
 
-Chỉ mở yêu cầu cho hồ sơ của chính người gửi đã đạt RECEIPT_CONFIRMED, BATCHED, SENT_TO_GRADER hoặc AT_GRADER. Sai lệch ở bản tiếp nhận chưa xác nhận phải dùng luồng DISPUTE của [GRADING_RECEIPTS](#document-083); không bỏ qua bước đối soát bằng cách mở case này.
+Chỉ mở yêu cầu cho hồ sơ của chính người gửi đã đạt RECEIPT_CONFIRMED, BATCHED, SENT_TO_GRADER hoặc AT_GRADER. Sai lệch ở bản tiếp nhận chưa xác nhận phải dùng luồng DISPUTE của [GRADING_RECEIPTS](#document-084); không bỏ qua bước đối soát bằng cách mở case này.
 
 Mỗi submission có tối đa một case OPEN/IN_REVIEW. Khi case kết thúc, người gửi có thể mở case mới có tham chiếu mới nếu thực sự có vấn đề mới. Không cần tách một hồ sơ hỗ trợ theo từng thẻ; nội dung details/message dùng mã thẻ của hồ sơ để mô tả chính xác đối tượng cần kiểm tra.
 
@@ -43110,7 +44275,7 @@ Username là ví dụ, thay bằng nhân sự đã được phê duyệt. Accoun
 
 Summary gồm id, submissionId, kind, status, revision, nextUpdateAt, closedAt, createdAt, updatedAt. Không trả details/context trong trang summary. Chi tiết thêm details và context. Context JSON dùng snake_case, giữ trạng thái/revision hồ sơ, code/tổ chức grading, receipt_id và shipment nếu đã có active batch. Shipment snapshot chỉ có batch_id/code/status/carrier/tracking_number/source=OPERATOR, không sao chép manifest khách khác, destination hoặc handoverNote nội bộ.
 
-Context là dữ liệu đã biết **lúc mở yêu cầu**, không tự đổi theo shipment; đọc [GRADING_BATCHES](#document-079) nếu cần trạng thái lô hiện tại và quyền tương ứng. Case không tạo hoặc công bố chứng cứ mới từ thông tin client. Các ảnh/biên bản gốc vẫn do module tiếp nhận/lô kiểm tra quyền.
+Context là dữ liệu đã biết **lúc mở yêu cầu**, không tự đổi theo shipment; đọc [GRADING_BATCHES](#document-080) nếu cần trạng thái lô hiện tại và quyền tương ứng. Case không tạo hoặc công bố chứng cứ mới từ thông tin client. Các ảnh/biên bản gốc vẫn do module tiếp nhận/lô kiểm tra quyền.
 
 History owner gồm id, status, reason, message, revision, nextUpdateAt, createdAt. Admin detail/summary thêm ownerId; history admin thêm actorId và internalNote. Message của reviewer hiển thị cho owner, vì vậy không dùng message để lưu dữ liệu liên hệ/công việc nội bộ. internalNote không có trên schema owner và không được đưa vào context.
 
@@ -43309,11 +44474,15 @@ Mutation có ok/changed/case/errors, query lỗi dùng top-level errors và exte
 
 #### Chọn chặng vận chuyển
 
-[GRADING_SHIPMENT_CASES](#document-088) bổ sung openGradingShipmentCase và shipmentLeg summary/filter cho owned outbound, international return và MANUAL domestic return. Context cần explicit consent, không copy private proof/address và giữ theo case retention độc lập source. API general cũ giữ digest/context cũ và summary GENERAL.
+[GRADING_SHIPMENT_CASES](#document-089) bổ sung openGradingShipmentCase và shipmentLeg summary/filter cho owned outbound, international return và MANUAL domestic return. Context cần explicit consent, không copy private proof/address và giữ theo case retention độc lập source. API general cũ giữ digest/context cũ và summary GENERAL.
+
+#### GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](#document-079) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 
 
-## document-081
+## document-082
 
 Source: `documents/modules/GRADING_LISTINGS.md`
 
@@ -43323,12 +44492,12 @@ Source: `documents/modules/GRADING_LISTINGS.md`
 Luồng chính thức nối kết quả grading đã xác nhận LIST_FOR_SALE với yêu cầu đăng bán một thẻ và bản
 nháp catalog thuộc gian hàng của chủ thẻ. source=MANUAL_GRADING_LISTING_REQUEST, isDemo=false.
 APPROVED tạo ManagedProduct local có desiredPublished=false/syncStatus=PENDING, chưa có native ID.
-Owner dùng luồng [PRODUCT_MANAGEMENT](#document-107) hiện có để đồng bộ, cấu hình stock,
+Owner dùng luồng [PRODUCT_MANAGEMENT](#document-108) hiện có để đồng bộ, cấu hình stock,
 kiểm tra và công bố riêng. Không tự thu phí, chuyển custody, giữ stock hoặc xác thực chứng nhận.
 
 #### Điều kiện và nguồn dữ liệu
 
-Caller tạo request phải active SELLER và có Store active, không suspended của chính mình. Customer chưa
+Caller tạo request phải active SELLER và có Store active, không suspended của chính mình; Admin Persona có grant fuzcake ở mục GradeSubmit cũng được dùng shop của chính mình. Customer chưa
 có gian hàng cần hoàn tất onboarding seller hiện có; chọn LIST_FOR_SALE không tự nâng role hoặc tạo
 Store. Owner vẫn được xem/rút yêu cầu cũ khi role thay đổi, miễn account active và còn private retention.
 
@@ -43504,9 +44673,13 @@ channel currency hoặc downstream sync khác expectedCurrency. Các lỗi AUTH/
 VALIDATION_INVALID/FEATURE_DISABLED/OPERATION_ACK_REQUIRED và provider giữ registry chung.
 Quyết định listing không tự xác nhận custody, chứng nhận hoặc publication; đọc trạng thái native theo binding và hợp đồng đồng bộ sản phẩm.
 
+#### GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](#document-079) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 
-## document-082
+
+## document-083
 
 Source: `documents/modules/GRADING_PROGRESS.md`
 
@@ -43578,8 +44751,8 @@ theo GraphQL error envelope hiện có, không giả trả object rỗng. Không
 
 Các nhánh sau grading không phải chuỗi tuyến tính. CONFIRM/HOLD trong requestedAction chỉ là lựa chọn
 của owner; STORAGE có thể NOT_STARTED nếu chưa có holding thực tế. LISTING=APPROVED là quyết định
-tạo draft theo [GRADING_LISTINGS](#document-081), không xác nhận product đã sync/publish native.
-RECEIVED của parcel không phải xác nhận đủ từng thẻ; xem [GRADING_RETURN_BATCHES](#document-086).
+tạo draft theo [GRADING_LISTINGS](#document-082), không xác nhận product đã sync/publish native.
+RECEIVED của parcel không phải xác nhận đủ từng thẻ; xem [GRADING_RETURN_BATCHES](#document-087).
 
 #### Availability, coverage và số lượng
 
@@ -43637,18 +44810,22 @@ Lỗi AUTH_REQUIRED cho session/account không active, FEATURE_DISABLED khi root
 tắt, NOT_FOUND cho hồ sơ ngoài ownership hoặc source binding không phù hợp, VALIDATION_INVALID cho
 submissionId. Lỗi hạ tầng vẫn là lỗi, không đổi thành NOT_STARTED. Progress chỉ tổng hợp nguồn đã có, không tạo xác nhận giao nhận hoặc thay quyết định của operator.
 
+#### Timeline GradeSubmit
+
+Root có thêm `journey: GradeSubmitJourney` nullable. Khi grading_journey.enabled bật, field dùng projection GradeSubmit của đúng owner; khi tắt trả null. Query GradeSubmit riêng vẫn cho đọc lịch sử đã có khi tắt creation gate. `journey` có declared reference, milestone/currentMilestone/checkRequired, completion và trạng thái bàn giao listing; không chứa grade, certificate, địa chỉ hoặc internal note. Tám component nguồn và root Submission.status giữ ý nghĩa riêng; xem [GRADESUBMIT](#document-079).
 
 
-## document-083
+
+## document-084
 
 Source: `documents/modules/GRADING_RECEIPTS.md`
 
 
 ### Grading physical receipts and owner confirmation
 
-Module `apps.grading.receipts` nối tiếp [GRADING_SUBMISSIONS](#document-089): kho nhận thẻ vật lý, ghi nhận kiện hàng/chứng từ, đối chiếu từng thẻ và gửi bản ghi cho người gửi xác nhận. Có đường bàn giao qua vận chuyển và trực tiếp. Người gửi xem ảnh/thông tin thực nhận, xác nhận hoặc phản đối; kho sửa bằng một phiên bản mới, không ghi đè chứng cứ cũ.
+Module `apps.grading.receipts` nối tiếp [GRADING_SUBMISSIONS](#document-090): kho nhận thẻ vật lý, ghi nhận kiện hàng/chứng từ, đối chiếu từng thẻ và gửi bản ghi cho người gửi xác nhận. Có đường bàn giao qua vận chuyển và trực tiếp. Người gửi xem ảnh/thông tin thực nhận, xác nhận hoặc phản đối; kho sửa bằng một phiên bản mới, không ghi đè chứng cứ cũ.
 
-`READY_TO_SEND` vẫn chỉ là duyệt gửi. `RECEIPT_REVIEW` mới thể hiện nhân viên đã ghi nhận tiếp nhận. `RECEIPT_CONFIRMED` yêu cầu chính owner xác nhận bản ghi mới nhất, có ít nhất một thẻ và không còn sai lệch chưa giải quyết. Đây không phải xác nhận điểm grading, thanh toán, quyền sở hữu pháp lý hoặc việc đã gửi tổ chức grading. Gom lô/bàn giao outbound được xử lý riêng ở [GRADING_BATCHES](#document-079); luồng tiếp nhận không thực hiện trả hàng hay thu tiền.
+`READY_TO_SEND` vẫn chỉ là duyệt gửi. `RECEIPT_REVIEW` mới thể hiện nhân viên đã ghi nhận tiếp nhận. `RECEIPT_CONFIRMED` yêu cầu chính owner xác nhận bản ghi mới nhất, có ít nhất một thẻ và không còn sai lệch chưa giải quyết. Đây không phải xác nhận điểm grading, thanh toán, quyền sở hữu pháp lý hoặc việc đã gửi tổ chức grading. Gom lô/bàn giao outbound được xử lý riêng ở [GRADING_BATCHES](#document-080); luồng tiếp nhận không thực hiện trả hàng hay thu tiền.
 
 #### Bật và cấp quyền
 
@@ -43667,7 +44844,7 @@ POLICY_GRADING_RECEIPTS_ENABLED=true
 
 Sau khi sửa env, chạy up để service nhận cấu hình. Chỉ bật khi nhân viên có thể thực hiện tiếp nhận thực và hướng dẫn người gửi xem/xác nhận qua API; không seed biên bản hoặc ảnh thật giả lập.
 
-Nhân viên kho cần account đang hoạt động, role ADMIN và permission **`grading.receive_grading_cards`**. Quyền reviewer hồ sơ hoặc quản lý gói không thay thế quyền này. Nhân viên không được tự ghi nhận hồ sơ của chính mình. Operator cấp qua group hoặc Django shell, không qua public API:
+Nhân viên kho cần account đang hoạt động, role ADMIN và permission **`grading.receive_grading_cards`**. Quyền reviewer hồ sơ hoặc quản lý gói không thay thế quyền này. Ngoài ngoại lệ Persona/grant ở mục GradeSubmit, nhân viên không được tự ghi nhận hồ sơ của chính mình. Operator cấp qua group hoặc Django shell, không qua public API:
 
 ```powershell
 docker compose --project-directory backend --env-file .env -f backend/compose.yaml exec api python manage.py shell
@@ -43884,7 +45061,7 @@ Sau mất response, retry cùng UUID/payload hoặc đọc lại bản mới nh�
 
 | Code | Xử lý |
 |---|---|
-| AUTH_REQUIRED / AUTH_FORBIDDEN | Đăng nhập đúng owner/nhân viên có quyền kho; cấm self-receipt |
+| AUTH_REQUIRED / AUTH_FORBIDDEN | Đăng nhập đúng owner/nhân viên có quyền kho; cấm self-receipt ngoài phạm vi fuzcake được cấp quyền |
 | FEATURE_DISABLED | Bật cổng receipts/submissions theo cấu hình vận hành |
 | NOT_FOUND | Hồ sơ/ảnh ngoài quyền hoặc không tồn tại; không dò ID của người khác |
 | VALIDATION_INVALID | Sửa ngày, role/reference ảnh, mapping thẻ, resolution hoặc input theo bảng |
@@ -43897,22 +45074,26 @@ Sau mất response, retry cùng UUID/payload hoặc đọc lại bản mới nh�
 
 Mutation trả ok/changed/receipt hoặc image/errors; query dùng top-level errors với extensions.code. HTTP 200 không đủ kết luận thành công. Lỗi mạng có thể xảy ra sau commit và không thể bảo đảm trả JSON tới client. Xem [ERRORS](#document-019).
 
+#### GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](#document-079) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 
-## document-084
+
+## document-085
 
 Source: `documents/modules/GRADING_RESULTS.md`
 
 
 ### Kết quả grading do admin tiếp nhận và chủ hồ sơ xác nhận
 
-`apps.grading.results` nối [GRADING_BATCHES](#document-079) với nghiệp vụ admin ghi nhận kết quả/thẻ nhận về và chủ hồ sơ xác nhận hoặc tranh chấp. Luồng **chính thức do admin thực hiện** trả source=OPERATOR_MANUAL, isDemo=false. Admin phải trực tiếp kiểm tra báo cáo và nội dung thẻ thực nhận, xác nhận recordsChecked=true, đồng thời cung cấp mã bằng chứng riêng tư. Đây là biên bản vận hành của nền tảng, không phải kết quả giả lập.
+`apps.grading.results` nối [GRADING_BATCHES](#document-080) với nghiệp vụ admin ghi nhận kết quả/thẻ nhận về và chủ hồ sơ xác nhận hoặc tranh chấp. Luồng **chính thức do admin thực hiện** trả source=OPERATOR_MANUAL, isDemo=false. Admin phải trực tiếp kiểm tra báo cáo và nội dung thẻ thực nhận, xác nhận recordsChecked=true, đồng thời cung cấp mã bằng chứng riêng tư. Đây là biên bản vận hành của nền tảng, không phải kết quả giả lập.
 
 Luồng cũ vẫn trả OPERATOR_DEMO/isDemo=true. Dữ liệu demo không tự đổi thành dữ liệu thật. Hai luồng dùng API ghi/quyết định riêng và không trộn version trên cùng submission. Cả hai đều giữ certificateVerified=false ở report và từng thẻ: ghi nhận kết quả do admin kiểm tra không đồng nghĩa hệ thống đã xác thực chứng nhận trực tiếp với tổ chức grading. Không gọi API bên thứ ba, tự tạo vận đơn, thu phí, đăng sản phẩm hoặc hợp đồng lưu kho.
 
 #### Quyền và điều kiện
 
-Bật POLICY_GRADING_RESULTS_ENABLED qua env; ghi chính thức cần thêm POLICY_GRADING_RESULTS_MANUAL_ENABLED=true và migration grading 0008. Luồng chính thức không phụ thuộc local/DEBUG, có thể vận hành trong production khi các cổng và quyền cho phép. Admin phải active, role ADMIN và có permission riêng `grading.record_grading_results`; ghi chính thức cần thêm `grading.record_manual_grading_results`. Quyền guide, receipt, batch hoặc review submission không thay thế các quyền này; migration không tự cấp quyền cho tài khoản đang có. Không tự cấp quyền hoặc cho admin ghi/xem staff result của hồ sơ chính mình. Customer active chỉ đọc/quyết định trên submission của mình, không truyền owner ID.
+Bật POLICY_GRADING_RESULTS_ENABLED qua env; ghi chính thức cần thêm POLICY_GRADING_RESULTS_MANUAL_ENABLED=true và migration grading 0008. Luồng chính thức không phụ thuộc local/DEBUG, có thể vận hành trong production khi các cổng và quyền cho phép. Admin phải active, role ADMIN và có permission riêng `grading.record_grading_results`; ghi chính thức cần thêm `grading.record_manual_grading_results`. Quyền guide, receipt, batch hoặc review submission không thay thế các quyền này; migration không tự cấp quyền cho tài khoản đang có. Không tự cấp quyền; ghi/xem staff result của hồ sơ chính mình chỉ có ngoại lệ fuzcake có grant tường minh ở mục GradeSubmit. Customer active chỉ đọc/quyết định trên submission của mình, không truyền owner ID.
 
 Cổng results độc lập với guide/submissions/receipts/batches/cases; dữ liệu lịch sử vẫn đọc được khi các cổng kia tắt. Muốn tạo dữ liệu đầu vào, dùng luồng đăng ký → physical receipt → owner confirm → outbound batch hiện có. Result chỉ được ghi cho active BatchMember có batch DELIVERED và submission AT_GRADER/RESULT_REVIEW/RESULT_DISPUTED. Batch DELIVERED vẫn chỉ là parcel đến grader; **không tự tạo result**. Admin chủ động ghi nhận thông tin trả về ở bước này.
 
@@ -43976,7 +45157,7 @@ Text trim/NFC, không null, cấm control/surrogate ngoại trừ newline/tab th
 
 Report mới đưa submission về RESULT_REVIEW. Owner có thể DISPUTE để chuyển RESULT_DISPUTED; muốn xác nhận phải có report version mới do admin ghi. Report đã dispute không được sửa quyết định thành CONFIRM tại chỗ. Owner CONFIRM chỉ khi không còn unresolved issue và chuyển RESULT_CONFIRMED. Sau xác nhận, module từ chối report mới; không âm thầm sửa kết quả mà owner đã chấp nhận.
 
-RETURN_DOMESTIC là ý định yêu cầu trả trong nước, LIST_FOR_SALE là ý định đăng bán, HOLD là ý định giữ thẻ. Decision trả actionExecuted=false. [MANUAL_OPERATIONS](#document-094) cung cấp requestMyGradingReturn và hành trình chính thức từ report OPERATOR_MANUAL đã xác nhận RETURN_DOMESTIC. API demo của [GRADING_RETURNS](#document-085) chỉ nhận OPERATOR_DEMO; hai nguồn không trộn nhau. Decision này vẫn chỉ ghi ý định; owner phải tạo yêu cầu trả tường minh và admin ghi từng bước thực hiện, không tự booking carrier. Đăng bán dùng request/draft review ở [GRADING_LISTINGS](#document-081), còn lưu kho dùng offer/consent/receive ở [WAREHOUSE](#document-123); quyết định kết quả này không tự thực hiện các bước đó. Không coi owner chọn HOLD là đã phát sinh phí kho hoặc LIST_FOR_SALE là sản phẩm đã được đăng.
+RETURN_DOMESTIC là ý định yêu cầu trả trong nước, LIST_FOR_SALE là ý định đăng bán, HOLD là ý định giữ thẻ. Decision trả actionExecuted=false. [MANUAL_OPERATIONS](#document-095) cung cấp requestMyGradingReturn và hành trình chính thức từ report OPERATOR_MANUAL đã xác nhận RETURN_DOMESTIC. API demo của [GRADING_RETURNS](#document-086) chỉ nhận OPERATOR_DEMO; hai nguồn không trộn nhau. Decision này vẫn chỉ ghi ý định; owner phải tạo yêu cầu trả tường minh và admin ghi từng bước thực hiện, không tự booking carrier. Đăng bán dùng request/draft review ở [GRADING_LISTINGS](#document-082), còn lưu kho dùng offer/consent/receive ở [WAREHOUSE](#document-125); quyết định kết quả này không tự thực hiện các bước đó. Không coi owner chọn HOLD là đã phát sinh phí kho hoặc LIST_FOR_SALE là sản phẩm đã được đăng.
 
 #### Ví dụ
 
@@ -44075,11 +45256,11 @@ Owner/staff history queries trả đúng nguồn của report; không chuyển l
 
 #### Lựa chọn lưu kho
 
-Sau khi owner xác nhận kết quả MANUAL và chọn HOLD, [WAREHOUSE](#document-123) cung cấp offer/đồng ý lưu kho, admin tiếp nhận thực tế, phí kỳ đã thỏa thuận, xin gia hạn và bàn giao/rút thẻ. Result decision vẫn actionExecuted=false vì lựa chọn HOLD không tự tạo custody hoặc thu phí; cần request và RECEIVE riêng.
+Sau khi owner xác nhận kết quả MANUAL và chọn HOLD, [WAREHOUSE](#document-125) cung cấp offer/đồng ý lưu kho, admin tiếp nhận thực tế, phí kỳ đã thỏa thuận, xin gia hạn và bàn giao/rút thẻ. Result decision vẫn actionExecuted=false vì lựa chọn HOLD không tự tạo custody hoặc thu phí; cần request và RECEIVE riêng.
 
 #### Lựa chọn đăng bán
 
-Sau CONFIRM kết quả MANUAL với LIST_FOR_SALE, owner đã có quyền seller/Store dùng [GRADING_LISTINGS](#document-081) để yêu cầu từng thẻ với giá/currency tường minh. Admin đủ quyền grading và catalog duyệt tạo local draft; sync/stock/publication cần bước catalog riêng. Result decision vẫn chỉ là intent và không tự tạo sản phẩm hoặc đổi custody.
+Sau CONFIRM kết quả MANUAL với LIST_FOR_SALE, owner đã có quyền seller/Store dùng [GRADING_LISTINGS](#document-082) để yêu cầu từng thẻ với giá/currency tường minh. Admin đủ quyền grading và catalog duyệt tạo local draft; sync/stock/publication cần bước catalog riêng. Result decision vẫn chỉ là intent và không tự tạo sản phẩm hoặc đổi custody.
 
 #### Phản ánh nghi vấn chứng chỉ
 
@@ -44087,16 +45268,20 @@ Owner có thể dùng [CONTEXT_REPORTS](#document-071) để chia sẻ đúng m�
 
 #### Ràng buộc khi có international return ledger
 
-[GRADING_RETURN_BATCHES](#document-086) là luồng parcel độc lập. Khi outbound đã gắn actual return parcel, report mới phải MANUAL, parcel đã RECEIVED và receivedAt không trước parcel receipt; DEMO bị chặn. Receipt không tự tạo report hoặc xác nhận đủ thẻ, và nguồn cũ không có ledger vẫn giữ luồng nhập kết quả cũ.
+[GRADING_RETURN_BATCHES](#document-087) là luồng parcel độc lập. Khi outbound đã gắn actual return parcel, report mới phải MANUAL, parcel đã RECEIVED và receivedAt không trước parcel receipt; DEMO bị chặn. Receipt không tự tạo report hoặc xác nhận đủ thẻ, và nguồn cũ không có ledger vẫn giữ luồng nhập kết quả cũ.
+
+#### GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](#document-079) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 
 
-## document-085
+## document-086
 
 Source: `documents/modules/GRADING_RETURNS.md`
 
 
-Luồng nghiệp vụ chính thức do admin/seller vận hành được mô tả ở [MANUAL_OPERATIONS](#document-094), có API canonical và nguồn MANUAL/isDemo=false riêng. Các API có tên/cờ demo trong tài liệu này là luồng thử tương thích, không nâng cấp dữ liệu cũ. Giới hạn, quyền sở hữu, state/revision và retention gốc tiếp tục áp dụng cho luồng chính thức.
+Luồng nghiệp vụ chính thức do admin/seller vận hành được mô tả ở [MANUAL_OPERATIONS](#document-095), có API canonical và nguồn MANUAL/isDemo=false riêng. Các API có tên/cờ demo trong tài liệu này là luồng thử tương thích, không nâng cấp dữ liệu cũ. Giới hạn, quyền sở hữu, state/revision và retention gốc tiếp tục áp dụng cho luồng chính thức.
 
 ### Grading return demonstration
 
@@ -44120,7 +45305,7 @@ Quyết định HOLD/LIST_FOR_SALE không đủ điều kiện. Luồng demo kh�
 Admin cần role ADMIN đang hoạt động và permission riêng `grading.manage_grading_returns` để xem
 địa chỉ riêng và cập nhật hành trình. Quyền review intake, receive, outbound batch hoặc record result
 không cấp quyền này. Staff flag hoặc permission gán cho customer không đủ. Admin không được tự cập nhật
-hành trình của hồ sơ mình, kể cả superuser; owner endpoint không có admin bypass.
+hành trình của hồ sơ mình ngoài ngoại lệ Persona fuzcake có grant ở mục GradeSubmit; owner endpoint không có admin bypass.
 
 Cổng `grading_returns` độc lập với các cổng grading khác. Khi đã có dữ liệu đầu vào, có thể đọc/thao tác
 return demo mà không bật lại module upstream. Owner bị khóa không được dùng owner API; operator được
@@ -44204,7 +45389,7 @@ lần quan sát trước, không đảo lại timeline. Owner không gửi locat
 DELIVERED là admin mô phỏng giao đến, chưa phải owner xác nhận. OWNER_CONFIRMED chỉ đặt
 ownerConfirmedDemo=true; physicalReceiptConfirmed và realShipmentCreated vẫn false. Không sửa trạng thái,
 revision, event hoặc tiền trên Submission; Submission vẫn RESULT_CONFIRMED. Đọc tiến trình trả riêng qua
-API này. [GRADING_RESULTS](#document-084) vẫn trả actionExecuted=false, vì quyết định không tự
+API này. [GRADING_RESULTS](#document-085) vẫn trả actionExecuted=false, vì quyết định không tự
 thực thi chuyển phát thật. Kết quả grading, chứng nhận, seller listing và hợp đồng kho không thay đổi.
 
 #### Projection và lỗi
@@ -44324,11 +45509,19 @@ Owner dùng `myDemoGradingReturn(id)` để đọc hành trình và sau DELIVERE
 
 #### Hỗ trợ theo chặng trả owner
 
-[GRADING_SHIPMENT_CASES](#document-088) hỗ trợ RETURN_TO_OWNER từ request MANUAL còn hạn của chính owner. Không copy địa chỉ/phone/evidence, không dùng DEMO hoặc request CANCELLED/OWNER_CONFIRMED cho inquiry vận chuyển mới. Quyết định case không đổi carrier/status hoặc owner receipt.
+[GRADING_SHIPMENT_CASES](#document-089) hỗ trợ RETURN_TO_OWNER từ request MANUAL còn hạn của chính owner. Không copy địa chỉ/phone/evidence, không dùng DEMO hoặc request CANCELLED/OWNER_CONFIRMED cho inquiry vận chuyển mới. Quyết định case không đổi carrier/status hoặc owner receipt.
+
+#### GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](#document-079) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
+
+#### Liên kết hành trình quốc tế
+
+Với hồ sơ đã theo dõi GradeSubmit, chuyển kiện MANUAL sang IN_TRANSIT cần actual international-return parcel RECEIVED của đúng active outbound batch. PACKED hoặc owner chọn RETURN_DOMESTIC chưa đủ căn cứ bàn giao nội địa. Timeline bước 20/21 không tự cập nhật kiện hoặc xác nhận owner; bước 22 cần OWNER_CONFIRMED. Tombstone terminal sau private redaction giữ căn cứ xác nhận mà không trả lại địa chỉ.
 
 
 
-## document-086
+## document-087
 
 Source: `documents/modules/GRADING_RETURN_BATCHES.md`
 
@@ -44342,8 +45535,11 @@ tự động hoặc xác minh chứng chỉ. Không thay thế kết quả gradi
 #### Phạm vi và nguồn
 
 Một outbound GradingBatch được gắn tối đa một return parcel cho **toàn bộ manifest**. Nguồn phải
-DELIVERED, mọi member active, mọi submission AT_GRADER, chưa có GradingResult bất kỳ mode, tổng
-card references khớp cardCount và không chứa hồ sơ của admin đang thao tác. Source count/submission
+DELIVERED, mọi member active, tổng card references khớp cardCount. Nhánh nhận kết quả sau hồi hương cần mọi submission
+AT_GRADER và chưa có GradingResult bất kỳ mode. Nhánh gửi về sau khi nhập kết quả cần mọi member có
+latest MANUAL result đã owner CONFIRM, không sai lệch và có GradeSubmitJourney; lựa chọn RETURN_DOMESTIC,
+HOLD hoặc LIST_FOR_SALE có thể khác nhau. Không nhận manifest trộn hồ sơ thiếu xác nhận/DEMO. Self scope
+chỉ có ngoại lệ fuzcake được cấp quyền theo [GradeSubmit](#document-079). Source count/submission
 caps lấy grading_batches policy. Không chia lẻ, gộp nhiều outbound batch hoặc nhập manifest từ client.
 
 Server đóng băng member/submission/owner IDs và physical card references; không copy tên thẻ,
@@ -44363,7 +45559,7 @@ trong kiện, đúng identity, đã grading hoặc được owner xác nhận. N
 tương lai; ngày dispatch không trước lần outbound đến grader hoặc vượt lookback của grading_batches.
 
 Tracking giữ revision riêng, không sửa Submission/status/revision, outbound batch, custody, listing,
-stock, payment hoặc certificateVerified. Admin tiếp nhận kết quả/thẻ bằng [GRADING_RESULTS](#document-084).
+stock, payment hoặc certificateVerified. Admin tiếp nhận kết quả/thẻ bằng [GRADING_RESULTS](#document-085).
 Nếu có return ledger này, report mới phải MANUAL và chỉ được ghi khi return status=RECEIVED;
 receivedAt của result không trước thời điểm nhận kiện. DEMO result bị chặn bằng GRADING_RESULT_MODE.
 Những nguồn cũ chưa có ledger tiếp tục workflow grading result trước đó; không tự tạo tracking từ report.
@@ -44372,7 +45568,7 @@ Những nguồn cũ chưa có ledger tiếp tục workflow grading result trư�
 
 Write và admin read cần session active, role ADMIN và grading.manage_grading_return_batches,
 độc lập manage_grading_batches/record_grading_results. Admin không xử lý lô chứa submission của chính
-mình. Không tự cấp quyền cho staff có sẵn. Dispatch/progress mới cần manual_operations.enabled và
+mình ngoài ngoại lệ fuzcake/Persona/grant ở GradeSubmit. Không tự cấp quyền cho staff có sẵn. Dispatch/progress mới cần manual_operations.enabled và
 grading_return_batches.enabled; retained history/read và replay đã hoàn tất vẫn được đọc khi intake tắt.
 
 Owner chỉ đọc các parcel có hồ sơ của mình. Detail members chỉ chứa submission_id/card_references
@@ -44505,11 +45701,15 @@ CONFLICT và lỗi parse/type GraphQL giữ envelope hiện có. Lỗi mạng c�
 
 #### Báo chậm/thất lạc theo parcel
 
-Owner dùng [GRADING_SHIPMENT_CASES](#document-088) với RETURN_TO_PLATFORM để chia sẻ minimum context của own submission/parcel cho support. Case không đổi parcel status hoặc copy shared manifest/evidence; owner đồng ý case retention riêng có thể dài hơn private parcel deadline.
+Owner dùng [GRADING_SHIPMENT_CASES](#document-089) với RETURN_TO_PLATFORM để chia sẻ minimum context của own submission/parcel cho support. Case không đổi parcel status hoặc copy shared manifest/evidence; owner đồng ý case retention riêng có thể dài hơn private parcel deadline.
+
+#### Kết quả trước hồi hương và timeline
+
+Nhánh dispatch sau kết quả đã xác nhận vẫn chuyển toàn manifest, không đổi owner choice. dispatchedAt không trước report.receivedAt và decision.createdAt của bất kỳ member. Quan sát GradeSubmit 16B–19 chỉ áp dụng các owner chọn RETURN_DOMESTIC; HOLD/LIST giữ timeline riêng. Ngược lại, nếu kiện đã được tạo trước report thì report mới vẫn phải chờ RECEIVED như hợp đồng nguồn. Không tự tạo chuyến vận chuyển từ một lựa chọn owner. [GRADESUBMIT](#document-079) quy định scope, ngày giờ, preview và quyền self-processing có giới hạn.
 
 
 
-## document-087
+## document-088
 
 Source: `documents/modules/GRADING_SERVICE_GUIDE.md`
 
@@ -44722,7 +45922,7 @@ Query lỗi dùng top-level errors với extensions.code; mutation lỗi dùng o
 
 
 
-## document-088
+## document-089
 
 Source: `documents/modules/GRADING_SHIPMENT_CASES.md`
 
@@ -44730,7 +45930,7 @@ Source: `documents/modules/GRADING_SHIPMENT_CASES.md`
 ### Hỗ trợ grading theo chặng vận chuyển
 
 Chủ hồ sơ có thể mở yêu cầu hỗ trợ chậm/thất lạc cho đúng chặng vận chuyển của mình. Case dùng
-quy trình review, trao đổi, rút yêu cầu và retention của [GRADING_CASES](#document-080); không tạo
+quy trình review, trao đổi, rút yêu cầu và retention của [GRADING_CASES](#document-081); không tạo
 shipment, đổi tracking/status, kết quả grading, custody, payment hoặc kết luận thẻ đã mất/tìm thấy.
 
 #### Chặng và nguồn hợp lệ
@@ -44852,7 +46052,7 @@ có thể withdraw theo revision hiện tại; withdraw đóng inquiry, không x
 closed retention. Client cần nêu phạm vi/thời hạn này trước khi gửi consent.
 
 Không thêm env/model/migration hoặc retention job riêng. Dùng limits, quotas và command
-prune_grading_cases theo [GRADING_CASES](#document-080). Không gửi thông báo bên ngoài hoặc
+prune_grading_cases theo [GRADING_CASES](#document-081). Không gửi thông báo bên ngoài hoặc
 ghi activity khi tạo/đọc/đóng inquiry.
 
 #### Mã lỗi
@@ -44868,7 +46068,7 @@ warning thành công riêng; nếu mất response, đọc lại hoặc retry đ�
 
 
 
-## document-089
+## document-090
 
 Source: `documents/modules/GRADING_SUBMISSIONS.md`
 
@@ -44877,7 +46077,7 @@ Source: `documents/modules/GRADING_SUBMISSIONS.md`
 
 Module `apps.grading.submissions` tiếp nhận **hồ sơ đăng ký** gửi thẻ tới nền tảng trung gian. Người dùng khai từng thẻ, chọn gói đang hiệu lực, xác nhận trách nhiệm và gửi hồ sơ. Reviewer xét duyệt trước khi hướng dẫn người dùng gửi thẻ. Tiến độ và chi tiết chỉ owner hoặc reviewer có quyền đọc.
 
-Đây là luồng đăng ký trước bàn giao vật lý. `READY_TO_SEND` chỉ là được phép gửi, **không phải kho đã nhận thẻ**. Ảnh/chứng từ tiếp nhận và xác nhận thẻ thực nhận được xử lý riêng ở [GRADING_RECEIPTS](#document-083), không qua thao tác review hồ sơ. Luồng đăng ký không gom lô, gửi shipment quốc tế, cấp điểm/chứng chỉ, thanh toán hoặc hoàn tiền. Các thông tin đó không được báo thành công giả. Hủy qua API chỉ được thực hiện trước READY_TO_SEND; sau mốc này phải liên hệ operator theo chính sách đã công bố.
+Đây là luồng đăng ký trước bàn giao vật lý. `READY_TO_SEND` chỉ là được phép gửi, **không phải kho đã nhận thẻ**. Ảnh/chứng từ tiếp nhận và xác nhận thẻ thực nhận được xử lý riêng ở [GRADING_RECEIPTS](#document-084), không qua thao tác review hồ sơ. Luồng đăng ký không gom lô, gửi shipment quốc tế, cấp điểm/chứng chỉ, thanh toán hoặc hoàn tiền. Các thông tin đó không được báo thành công giả. Hủy qua API chỉ được thực hiện trước READY_TO_SEND; sau mốc này phải liên hệ operator theo chính sách đã công bố.
 
 #### Chuẩn bị vận hành
 
@@ -44888,7 +46088,7 @@ API mặc định tắt. Giữ env và dữ liệu, cập nhật source rồi ch
 .\scripts\devctl.cmd up
 ```
 
-Trước khi bật, operator phải chuẩn bị gói đang hiệu lực bằng [GRADING_SERVICE_GUIDE](#document-087), điểm tiếp nhận có thật và điều khoản về đóng gói, thời gian gửi, vận chuyển, lưu giữ, xử lý sau mốc không thể hủy và liên hệ hỗ trợ. Không dùng địa chỉ hoặc giá minh họa làm thông tin vận hành. Các giá trị env dưới đây là ví dụ cấu trúc, cần thay nội dung bằng chính sách thực:
+Trước khi bật, operator phải chuẩn bị gói đang hiệu lực bằng [GRADING_SERVICE_GUIDE](#document-088), điểm tiếp nhận có thật và điều khoản về đóng gói, thời gian gửi, vận chuyển, lưu giữ, xử lý sau mốc không thể hủy và liên hệ hỗ trợ. Không dùng địa chỉ hoặc giá minh họa làm thông tin vận hành. Các giá trị env dưới đây là ví dụ cấu trúc, cần thay nội dung bằng chính sách thực:
 
 ```dotenv
 POLICY_GRADING_SUBMISSIONS_ENABLED=true
@@ -44908,7 +46108,7 @@ Hướng dẫn thực phải có địa chỉ/điểm tiếp nhận và liên h�
 | myGradingSubmissions / myGradingSubmission / myGradingSubmissionHistory | Owner đang hoạt động, chỉ dữ liệu của mình |
 | cancelMyGradingSubmission | Owner, đúng revision, trước mốc được phép gửi |
 | adminGradingSubmissions / adminGradingSubmission / adminGradingSubmissionHistory | ADMIN đang hoạt động và `grading.review_grading_submissions` |
-| reviewGradingSubmission | Quyền reviewer như trên; không tự duyệt hồ sơ mình |
+| reviewGradingSubmission | Quyền reviewer như trên; self-review chỉ trong ngoại lệ Persona fuzcake/grant ở mục GradeSubmit |
 
 Không nhận ownerId/actorId/role từ client. Permission quản lý gói `grading.manage_service_packages` không cấp quyền đọc hồ sơ. Staff/role ADMIN riêng lẻ không đủ. Không có public lookup bằng clientReference hoặc ID thẻ. Admin local là superuser theo Django nhưng vẫn tuân thủ local-only authentication.
 
@@ -45129,15 +46329,19 @@ Mutation dùng ok/changed/submission/errors; query lỗi có top-level errors v�
 
 #### Return progress after results
 
-Sau RESULT_CONFIRMED và quyết định RETURN_DOMESTIC, owner có thể tạo yêu cầu trả với địa chỉ xác nhận và theo dõi admin demo qua [GRADING_RETURNS](#document-085). Workflow này có revision/status riêng; Submission vẫn RESULT_CONFIRMED, không biến demo thành custody/shipment thật.
+Sau RESULT_CONFIRMED và quyết định RETURN_DOMESTIC, owner có thể tạo yêu cầu trả với địa chỉ xác nhận và theo dõi admin demo qua [GRADING_RETURNS](#document-086). Workflow này có revision/status riêng; Submission vẫn RESULT_CONFIRMED, không biến demo thành custody/shipment thật.
 
 #### Tổng quan các workflow liên quan
 
-[GRADING_PROGRESS](#document-082) bổ sung myGradingSubmissionProgress cho đúng owner, gồm receipts, outbound, international return, results, domestic return, storage, listing và support. Status root vẫn là Submission status, không kết luận mọi nhánh hoàn tất; source gates/retention và DEMO/MANUAL được giữ riêng.
+[GRADING_PROGRESS](#document-083) bổ sung myGradingSubmissionProgress cho đúng owner, gồm receipts, outbound, international return, results, domestic return, storage, listing và support. Status root vẫn là Submission status, không kết luận mọi nhánh hoàn tất; source gates/retention và DEMO/MANUAL được giữ riêng.
+
+#### GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](#document-079) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 
 
-## document-090
+## document-091
 
 Source: `documents/modules/HELD_TRANSFERS.md`
 
@@ -45153,7 +46357,7 @@ module này luôn trả pspHoldVerified=false, bankTransferPerformed=false.
 #### Đặt đơn và thanh toán trước
 
 Dùng cùng checkout server-bound, fresh total/updatedAt và acceptedTerms như
-[ORDER_PLACEMENT](#document-100). Args placeMyHeldTransferOrder: clientReference:UUID!,
+[ORDER_PLACEMENT](#document-101). Args placeMyHeldTransferOrder: clientReference:UUID!,
 expectedUpdatedAt:DateTime!, expectedTotal:Decimal!, currency:String!, termsVersion:String!,
 acceptedTerms:Boolean!. Không mặc định cho trường req; acceptedTerms phải true. Đọc orderGovernancePolicy
 để hiển thị transferInstructions và publicConfig.orders để lấy termsVersion. Phải tăng termsVersion khi
@@ -45266,18 +46470,18 @@ trước retry. Error JSON không bảo đảm đến client nếu mạng đứt
 
 #### Phân biệt credit fuzcake
 
-[WALLET_ORDER_PAYMENTS](#document-122) dùng FUZCAKE_WALLET và chuyển credit giữa hai ví hư cấu bằng debit/credit local. Module HELD_TRANSFER này tiếp tục là tiền operator xác minh, custody/disposition và chứng cứ theo hợp đồng riêng; không tạo OrderFunds từ số dư fuzcake, không chuyển nhãn ledger cũ và không dùng ngoại lệ quyền Admin fuzcake để bỏ kiểm người thứ hai trong luồng chuyển khoản này.
+[WALLET_ORDER_PAYMENTS](#document-123) dùng FUZCAKE_WALLET và chuyển credit giữa hai ví hư cấu bằng debit/credit local. Module HELD_TRANSFER này tiếp tục là tiền operator xác minh, custody/disposition và chứng cứ theo hợp đồng riêng; không tạo OrderFunds từ số dư fuzcake, không chuyển nhãn ledger cũ và không dùng ngoại lệ quyền Admin fuzcake để bỏ kiểm người thứ hai trong luồng chuyển khoản này.
 
 
 
-## document-091
+## document-092
 
 Source: `documents/modules/IDENTITY_EVIDENCE.md`
 
 
 ### Private identity evidence images
 
-Ảnh bằng chứng bổ sung cho quy trình [IDENTITY_REVIEW](#document-092). Owner chủ động tải ảnh FRONT/BACK
+Ảnh bằng chứng bổ sung cho quy trình [IDENTITY_REVIEW](#document-093). Owner chủ động tải ảnh FRONT/BACK
 vào hồ sơ đã gửi, admin có quyền xem riêng đọc ảnh trong hệ thống rồi ghi quyết định thủ công.
 Không có OCR, nhận diện khuôn mặt, selfie/liveness, tra cứu cơ quan cấp hoặc nhà cung cấp eKYC.
 `officialIdentityVerified=false` ở mọi trạng thái; ảnh hợp lệ về định dạng không chứng minh tài liệu/danh tính thật.
@@ -45447,7 +46651,7 @@ HTTP không công khai mã nghiệp vụ cho các lỗi auth/resource; chỉ tr�
 
 
 
-## document-092
+## document-093
 
 Source: `documents/modules/IDENTITY_REVIEW.md`
 
@@ -45459,13 +46663,13 @@ Hồ sơ định danh riêng tư cho customer/seller và hàng đợi kiểm duy
 APPROVED có nghĩa nhân sự đã ghi quyết định sau khi kiểm tra bằng chứng trong hệ thống hoặc qua kênh riêng;
 không phải chứng thực của cơ quan nhà nước hoặc kết quả eKYC tự động.
 
-API submit/resubmit nhận tên khai báo, mã quốc gia và UUID tham chiếu bằng chứng. Ảnh FRONT/BACK tùy chọn được tải riêng qua [IDENTITY_EVIDENCE](#document-091), có revision, consent, permission và retention của hồ sơ. Không nhận trường số giấy tờ, selfie, đường dẫn file hoặc URL; không tải nội dung từ UUID và không tích hợp nhà cung cấp định danh.
+API submit/resubmit nhận tên khai báo, mã quốc gia và UUID tham chiếu bằng chứng. Ảnh FRONT/BACK tùy chọn được tải riêng qua [IDENTITY_EVIDENCE](#document-092), có revision, consent, permission và retention của hồ sơ. Không nhận trường số giấy tờ, selfie, đường dẫn file hoặc URL; không tải nội dung từ UUID và không tích hợp nhà cung cấp định danh.
 Operator phải có quy trình đối chiếu đúng bằng chứng với chủ hồ sơ trước khi duyệt; ảnh định dạng hợp lệ không tự chứng minh danh tính.
 Một UUID hợp lệ về cú pháp không chứng minh danh tính hay quyền truy cập bằng chứng bên ngoài.
 Không dùng kết quả thủ công này làm bảo đảm định danh chính thức.
 
 Không sửa `emailVerified`, `phoneVerified`, password, role, session hoặc hồ sơ seller.
-Hồ sơ xin quyền bán hàng vẫn theo [SELLER_ONBOARDING](#document-113).
+Hồ sơ xin quyền bán hàng vẫn theo [SELLER_ONBOARDING](#document-114).
 Không phát activity event, gửi email/SMS, gọi Saleor hoặc nhắn bên ngoài.
 
 #### Quyền và phạm vi
@@ -45653,7 +46857,7 @@ Quyết định review không thay xác nhận của nhà cung cấp định dan
 
 
 
-## document-093
+## document-094
 
 Source: `documents/modules/LEGAL_POLICIES.md`
 
@@ -45762,7 +46966,7 @@ Khi tạo tài khoản, khóa registry được giữ đến lúc User và biên
 
 Đây là thay đổi không tương thích của mutation đăng ký: client cũ chỉ gửi hai boolean sẽ nhận lỗi thiếu argument. Cập nhật client để hiển thị bộ chính sách, lấy ID sau khi đọc và cho chọn rõ hai ô; không lấy ID mới nhất rồi tự đính vào boolean cũ. Các operation/schema/reference đã được sinh lại. Frontend builtin cũ chưa được chuyển sang luồng này và không được coi là giao diện đăng ký được hỗ trợ cho hợp đồng mới.
 
-Frontend mới dùng `/register`, `/sign-in`, `/policies`, `/policies/<slug>`, `/policies/<slug>/<version>` và `/account/policies/{terms|privacy}`. Chạy bằng lệnh phát triển trong [BRAND_LIBRARY](#document-125). Khi phục vụ build, route trang cần fallback `index.html`; `/api/`, `/auth/`, `/graphql/` phải proxy tới backend cùng origin, giữ cookie/CSRF và không fallback thành HTML. Không đặt credential vào client hoặc biến VITE. Module mới chưa có đầy đủ marketplace; `marketplaceReady=false` và launcher vẫn chưa chuyển sang cây mới.
+Frontend mới dùng `/register`, `/sign-in`, `/policies`, `/policies/<slug>`, `/policies/<slug>/<version>` và `/account/policies/{terms|privacy}`. Chạy bằng lệnh phát triển trong [BRAND_LIBRARY](#document-127). Khi phục vụ build, route trang cần fallback `index.html`; `/api/`, `/auth/`, `/graphql/` phải proxy tới backend cùng origin, giữ cookie/CSRF và không fallback thành HTML. Không đặt credential vào client hoặc biến VITE. Module mới chưa có đầy đủ marketplace; `marketplaceReady=false` và launcher vẫn chưa chuyển sang cây mới.
 
 #### Kiểm tra khi bảo trì
 
@@ -45770,7 +46974,7 @@ Frontend mới dùng `/register`, `/sign-in`, `/policies`, `/policies/<slug>`, `
 
 
 
-## document-094
+## document-095
 
 Source: `documents/modules/MANUAL_OPERATIONS.md`
 
@@ -45820,7 +47024,7 @@ kiểm duyệt nội dung vốn là tác nghiệp chính thức, không phụ th
 `.env.template` → `backend/config/modules/manual_operations.toml` → core.policy là nguồn cấu hình.
 POLICY_MANUAL_OPERATIONS_ENABLED=false mặc định; bật true để cho phép tạo/cập nhật nghiệp vụ MANUAL.
 Cổng module gốc cũng phải bật. Grading results có cổng ghi riêng POLICY_GRADING_RESULTS_MANUAL_ENABLED
-và POLICY_GRADING_RESULTS_ENABLED theo [GRADING_RESULTS](#document-084).
+và POLICY_GRADING_RESULTS_ENABLED theo [GRADING_RESULTS](#document-085).
 
 Tắt cổng tạo MANUAL không xóa/chuyển nguồn dữ liệu đã có. Query lịch sử tiếp tục theo cổng module/quyền;
 owner có thể hủy plan/publication, unfollow hoặc kết thúc yêu cầu trả đã tồn tại. Admin progress, seller
@@ -45938,20 +47142,20 @@ chữ DEMO_SHIPMENT vẫn dùng cho state/quota chung để giữ tương thích
 Khóa, unique constraints và audit áp dụng trong transaction local, không là transaction xuyên Saleor. Chỉ ghi trạng thái MANUAL khi operator có căn cứ đúng hành động; dữ liệu demo không xác nhận giao hàng, chuyển tiền hoặc chứng nhận thật.
 
 Tài liệu liên quan: [AUCTION_PLANS](#document-056), [AUCTION_PREVIEWS](#document-057),
-[SELLER_ORDERS](#document-114), [DEMO_SHIPPING](#document-072),
-[GRADING_RESULTS](#document-084), [GRADING_RETURNS](#document-085).
+[SELLER_ORDERS](#document-115), [DEMO_SHIPPING](#document-072),
+[GRADING_RESULTS](#document-085), [GRADING_RETURNS](#document-086).
 
 #### Lưu kho và bàn giao thẻ
 
-[WAREHOUSE](#document-123) là nghiệp vụ chính thức từ kết quả MANUAL/HOLD: owner đồng ý phí/thời hạn trước admin RECEIVE, review gia hạn và thực hiện bàn giao có bằng chứng; owner xác nhận nhận lại. Không mô phỏng custody hoặc tự thu phí, tính late fee, tạo stock/listing/carrier shipment.
+[WAREHOUSE](#document-125) là nghiệp vụ chính thức từ kết quả MANUAL/HOLD: owner đồng ý phí/thời hạn trước admin RECEIVE, review gia hạn và thực hiện bàn giao có bằng chứng; owner xác nhận nhận lại. Không mô phỏng custody hoặc tự thu phí, tính late fee, tạo stock/listing/carrier shipment.
 
 #### Yêu cầu đăng bán sau grading
 
-[GRADING_LISTINGS](#document-081) cung cấp owner intent và admin review chính thức tạo draft thuộc Store nguồn; cần quyền review grading và catalog.manage_all_products khi APPROVED. Grade/certificate chỉ là report chưa xác minh, không tự stock/publication/payment.
+[GRADING_LISTINGS](#document-082) cung cấp owner intent và admin review chính thức tạo draft thuộc Store nguồn; cần quyền review grading và catalog.manage_all_products khi APPROVED. Grade/certificate chỉ là report chưa xác minh, không tự stock/publication/payment.
 
 #### International grading return parcels
 
-[GRADING_RETURN_BATCHES](#document-086) bổ sung actual dispatch/progress với dedicated permission, operationsConfirmed và private evidence UUID. Không tạo shipment với carrier hoặc xác minh cert; package receipt riêng content/result review.
+[GRADING_RETURN_BATCHES](#document-087) bổ sung actual dispatch/progress với dedicated permission, operationsConfirmed và private evidence UUID. Không tạo shipment với carrier hoặc xác minh cert; package receipt riêng content/result review.
 
 #### COD cash collection records
 
@@ -45962,17 +47166,21 @@ Tài liệu liên quan: [AUCTION_PLANS](#document-056), [AUCTION_PREVIEWS](#docu
 #### Handover, complaints and held funds
 
 Canonical seller handover cần shippingFee/shippingCurrency, trackingNumber không rỗng và bằng chứng.
-[ORDER_GOVERNANCE](#document-099) bổ sung counterparty cancellation consent, complaint/thread
-và displayStatus tự suy. [HELD_TRANSFERS](#document-090) ghi custody đã được operator xác minh,
+[ORDER_GOVERNANCE](#document-100) bổ sung counterparty cancellation consent, complaint/thread
+và displayStatus tự suy. [HELD_TRANSFERS](#document-091) ghi custody đã được operator xác minh,
 confirmation hai bên và điều kiện authorize disposition, không PSP authorization hoặc bank transfer tự động.
 
 #### Điều phối fuzcake Delivery
 
 [FUZCAKE_DELIVERY](#document-077) có quyền điều phối riêng, profile fuzcake và nguồn ghi nhận riêng. Admin quản lý hãng có thể ghi nhận kiện của đơn mình mua; đây không phải xác nhận nhận hàng, đồng thuận tài chính hoặc quyền ký thay buyer. API MANUAL chung từ chối sửa kiện courier đã liên kết.
 
+#### GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](#document-079) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 
-## document-095
+
+## document-096
 
 Source: `documents/modules/MARKETPLACE_AUCTIONS.md`
 
@@ -46063,7 +47271,7 @@ Buyer gửi placeMyWalletOrder cùng auctionOfferId, tổng và timestamp native
 | CREATED, proof thiếu hoặc cần review | Giữ tiền và binding, không suy đã đủ điều kiện quyết toán | Refresh/proof read của đơn |
 | CREATED với proof đúng | Offer và phiên ORDERED, stock CONVERTED, bảo đảm dư được giải tỏa | Vòng đời wallet order |
 
-Offer ORDERED không là xác nhận native paid. Credit của đơn tiếp tục được giữ tới điều kiện nhận hàng hoặc giải ngân theo hợp đồng ví. Khi quyết toán, debit Buyer bằng credit Seller cộng phí nền tảng. Phí có ledger riêng gắn payment và tài khoản credit của nền tảng. Tài khoản cá nhân Admin không nhận khoản phí này. Hủy native đã có quyết định và đồng thuận đúng cho phép hoàn toàn bộ khoản giữ, không thu phí chưa quyết toán. Order có giá hoặc trạng thái khác dự kiến vẫn giữ khoản RESERVED. Với native order chưa thu tiền, chưa bàn giao và có đúng binding, Buyer/Seller có thể đồng thuận hủy qua quy trình chuẩn. Sau xác nhận CANCELED, hoàn khoản credit gốc và giải tỏa cả phần hạn mức dư, đóng phiên UNSOLD. Không giải ngân giá chưa được Buyer chấp thuận. Xem [wallet orders](#document-122).
+Offer ORDERED không là xác nhận native paid. Credit của đơn tiếp tục được giữ tới điều kiện nhận hàng hoặc giải ngân theo hợp đồng ví. Khi quyết toán, debit Buyer bằng credit Seller cộng phí nền tảng. Phí có ledger riêng gắn payment và tài khoản credit của nền tảng. Tài khoản cá nhân Admin không nhận khoản phí này. Hủy native đã có quyết định và đồng thuận đúng cho phép hoàn toàn bộ khoản giữ, không thu phí chưa quyết toán. Order có giá hoặc trạng thái khác dự kiến vẫn giữ khoản RESERVED. Với native order chưa thu tiền, chưa bàn giao và có đúng binding, Buyer/Seller có thể đồng thuận hủy qua quy trình chuẩn. Sau xác nhận CANCELED, hoàn khoản credit gốc và giải tỏa cả phần hạn mức dư, đóng phiên UNSOLD. Không giải ngân giá chưa được Buyer chấp thuận. Xem [wallet orders](#document-123).
 
 Giá chuẩn bị có trạng thái SUBMITTING, UNKNOWN, READY, CONSUMED hoặc NEEDS_CONSENT. Reconcile giá chỉ đọc native, kiểm cả context người nhận và giá. Đổi hạn trả qua quyết định RESUME làm mất hiệu lực xác nhận cũ, Buyer phải chấp thuận lại. Một request mất phản hồi không được thay nonce để bỏ qua binding đơn đang chờ.
 
@@ -46130,11 +47338,11 @@ Backup và restore phối hợp database ứng dụng, database Saleor và các 
 
 AUTH_REQUIRED/AUTH_FORBIDDEN kiểm identity và permission hiện hành. NOT_FOUND che tài nguyên ngoài phạm vi. VALIDATION_REQUIRED/VALIDATION_INVALID áp dụng điều khoản, số, hạn và bằng chứng. CONFLICT áp dụng revision, nonce hoặc digest khác. WALLET_INSUFFICIENT_FUNDS không ghi bid/intent mới. INTEGRATION_NOT_CONFIGURED và ORDER_CHANNEL_UNSAFE yêu cầu operator sửa cấu hình. UPSTREAM_NETWORK, PROVIDER_UNAVAILABLE và ORDER_OUTCOME_UNKNOWN yêu cầu đối chiếu cùng tham chiếu, không tự gửi lại native write.
 
-createMarketplaceAuction, PAY_SIMULATED và các fixture mô phỏng giữ nhãn và hành vi cũ. Người dùng phải xác nhận simulationAccepted trên đường đó. Marketplace auction khác local simulator và auction plan/preview. Phê duyệt plan hoặc xem preview không tự cấp credit, reserve hoặc tạo bid. Xem [FUZCAKE](#document-022), [checkout](#document-067), [wallet orders](#document-122) và [hướng dẫn vận hành](#document-009).
+createMarketplaceAuction, PAY_SIMULATED và các fixture mô phỏng giữ nhãn và hành vi cũ. Người dùng phải xác nhận simulationAccepted trên đường đó. Marketplace auction khác local simulator và auction plan/preview. Phê duyệt plan hoặc xem preview không tự cấp credit, reserve hoặc tạo bid. Xem [FUZCAKE](#document-022), [checkout](#document-067), [wallet orders](#document-123) và [hướng dẫn vận hành](#document-009).
 
 
 
-## document-096
+## document-097
 
 Source: `documents/modules/NOTIFICATIONS.md`
 
@@ -46158,6 +47366,7 @@ chi tiết do server tạo. Thứ tự danh mục giữ ổn định; thứ tự
 | `SELLER_NEWS` | Shop news | Người theo dõi shop tại lúc phát sinh tin; loại tài khoản không hạn chế |
 | `AUCTIONS` | Auctions | Chủ phiên, tài khoản đã bid, người follow; người thắng/người nhận SCO và chủ phiên nhận thêm thông báo offer riêng |
 | `PRODUCTS` | Products | Chủ favorite hoặc subscription sản phẩm; một người chỉ nhận một bản cho cùng sự kiện dù dùng cả hai |
+| `GRADING` | Grading | Chủ hồ sơ GradeSubmit, loại actual actor; sự kiện milestone, inspection, owner action và quan sát công khai |
 | `ACCOUNT` | Account & operations | Người gửi hồ sơ seller/chủ shop; admin có quyền `stores.review_sellerapplication` nhận hồ sơ cần duyệt |
 
 Danh mục có cả nhóm chưa có thông báo. API danh mục cần đăng nhập vì số lượng và tùy chọn là dữ liệu riêng.
@@ -46195,7 +47404,7 @@ riêng của shop này tới seller khác trong đơn nhiều shop.
 | Public product thay đổi sau baseline | `PRODUCT_UPDATED` hoặc `PRODUCT_UNAVAILABLE`; so sánh giá/thông tin/media/availability công khai |
 | Seller application / shop status audit | `SELLER_APPLICATION_UPDATED`, `STORE_STATUS_CHANGED` |
 
-Thanh toán auction vẫn **mô phỏng** theo [Marketplace auctions](#document-095). Thông báo không
+Thanh toán auction vẫn **mô phỏng** theo [Marketplace auctions](#document-096). Thông báo không
 biến `PAID_SIMULATED` thành tiền thật hoặc tạo order Saleor. SKU/giá/tồn thay đổi trực tiếp ở Saleor chỉ
 được biết khi lượt đọc công khai tiếp theo quan sát thấy; API catalog hiện không cung cấp đầy đủ inventory,
 nên không hứa thông báo chính xác từng mức tồn kho. Lỗi provider không được coi là sản phẩm ngừng bán.
@@ -46325,20 +47534,24 @@ fuzcake Delivery ghi sự kiện ORDERS khi tạo/hủy lịch, đổi hãng, c�
 
 #### Đánh giá sản phẩm sau mua
 
-[Product review](#document-109) ghi outbox ORDERS cùng transaction khi tạo, phản hồi hoặc thay hiển thị. Chỉ buyer/seller còn đúng scope nhận tin, loại actor và tôn trọng preference; không đưa body, reason, receipt hoặc contact vào thông báo.
+[Product review](#document-110) ghi outbox ORDERS cùng transaction khi tạo, phản hồi hoặc thay hiển thị. Chỉ buyer/seller còn đúng scope nhận tin, loại actor và tôn trọng preference; không đưa body, reason, receipt hoặc contact vào thông báo.
 
 #### Mua hàng bằng credit fuzcake
 
-WalletPaymentEvent ghi ORDERS outbox cùng trạng thái credit, đúng buyer/seller lịch sử hiện còn sở hữu shop, không body balance/contact. RESERVED/VOIDED không broadcast ý định mua cho seller. Worker auto có actor hệ thống rõ; receipt muộn chỉ báo nhận hàng, không báo chuyển tiền lần nữa. Xem [WALLET_ORDER_PAYMENTS](#document-122).
+WalletPaymentEvent ghi ORDERS outbox cùng trạng thái credit, đúng buyer/seller lịch sử hiện còn sở hữu shop, không body balance/contact. RESERVED/VOIDED không broadcast ý định mua cho seller. Worker auto có actor hệ thống rõ; receipt muộn chỉ báo nhận hàng, không báo chuyển tiền lần nữa. Xem [WALLET_ORDER_PAYMENTS](#document-123).
 
 
 #### Thông báo tin nhắn riêng
 
 Category MESSAGES có preference riêng cho tin mới trong [DIRECT_MESSAGES](#document-073). Outbox chỉ có lời nhắc chung và link hội thoại, không có body/tệp/filename/contact; chỉ SEND phát sự kiện, replay và thao tác đọc/sửa/gỡ/chặn không gửi lại. Admin không được đọc chat từ link nếu không là thành viên.
 
+#### GradeSubmit outbox
+
+Sự kiện GradeSubmit tạo category GRADING, kind GRADESUBMIT_<event kind> trong transaction nghiệp vụ, key theo journey/revision. Body tối thiểu không mang internal note/evidence hoặc PII; target /grading. Dispatch áp dụng preference/dedupe/retention hiện có, không gửi email/SMS hoặc tạo activity. Không backfill các quan sát chưa xảy ra. [GRADESUBMIT](#document-079) mô tả quyền đọc và private retention độc lập.
 
 
-## document-097
+
+## document-098
 
 Source: `documents/modules/ORDER_CANCELLATIONS.md`
 
@@ -46357,7 +47570,7 @@ Customer và seller chỉ xem inquiry do **chính mình gửi**, kể cả cùng
 
 #### Điều kiện tạo
 
-Server lấy native order ID từ mapping server, dùng app order đọc theo [ORDER_PLACEMENT](#document-100), kiểm tra checkout/channel/order binding trước lưu. Client gửi expectedOrderUpdatedAt từ snapshot vừa xem, phải khớp native timestamp mới đọc. Tài khoản/store/owner và policy được kiểm tra lại trong transaction sau network read.
+Server lấy native order ID từ mapping server, dùng app order đọc theo [ORDER_PLACEMENT](#document-101), kiểm tra checkout/channel/order binding trước lưu. Client gửi expectedOrderUpdatedAt từ snapshot vừa xem, phải khớp native timestamp mới đọc. Tài khoản/store/owner và policy được kiểm tra lại trong transaction sau network read.
 
 Chỉ nhận native status UNCONFIRMED/UNFULFILLED, isPaid=false, chargeStatus=NONE, totalCharged=0 và chưa có customer receipt confirmation. Đơn đã giao/một phần/đã nhận/đã thanh toán không vào luồng pre-fulfillment này; không biến yêu cầu thành refund hoặc return. Nếu native thay đổi, CONFLICT yêu cầu refresh lại order rồi xem xét thao tác mới. UNKNOWN/PENDING placement không thể được hủy bằng cách xóa intent hoặc giải phóng giỏ qua module này.
 
@@ -46532,7 +47745,7 @@ CANCELLATION_STATE: order/inquiry chưa đủ điều kiện hoặc transition k
 
 #### Preparation holds
 
-[SELLER_ORDERS](#document-114) kiểm tra active inquiry dưới order lock trước chuyển bước/bàn giao demo. Customer inquiry giữ mọi slice, seller inquiry chỉ giữ entitlement tương ứng; không tiết lộ chi tiết inquiry khác. Đối chiếu native cancellation vẫn độc lập, không tạo cancel/refund từ workflow demo.
+[SELLER_ORDERS](#document-115) kiểm tra active inquiry dưới order lock trước chuyển bước/bàn giao demo. Customer inquiry giữ mọi slice, seller inquiry chỉ giữ entitlement tương ứng; không tiết lộ chi tiết inquiry khác. Đối chiếu native cancellation vẫn độc lập, không tạo cancel/refund từ workflow demo.
 
 #### Counterparty agreement and held transfers
 
@@ -46542,12 +47755,12 @@ requester có thể nhập counterpartyMessage và shareWithCounterparties=true 
 Requester đồng ý qua request; từng counterparty dùng decideMyOrderCancellation một lần trên request đó.
 Rejection đóng request; đủ agreement không tự gửi lệnh hủy. Mỗi native execution đều kiểm đủ consent và không
 OPEN complaint dưới order lock; admin không bỏ qua được bước này. Seller request nhiều shop vẫn không thực thi
-whole-order cancel. Chi tiết ở [ORDER_GOVERNANCE](#document-099).
+whole-order cancel. Chi tiết ở [ORDER_GOVERNANCE](#document-100).
 
 Native cancellation HELD_TRANSFER cần thêm `commerce.execute_held_transfer_cancellations`; không tự cấp quyền này.
 Native cancellation nhận COD hoặc HELD_TRANSFER server-bound chưa có payment/fulfillment, metadata phải
 khớp paymentMethod đã lưu. Với HELD_TRANSFER, tiền custody không được tự chuyển/hoàn bằng native cancel;
-[HELD_TRANSFERS](#document-090) yêu cầu native CANCELED, completed inquiry/consent và operator kiểm tra
+[HELD_TRANSFERS](#document-091) yêu cầu native CANCELED, completed inquiry/consent và operator kiểm tra
 riêng trước refund disposition. Cleanup không xóa inquiry/consent trong lúc ledger HELD/RELEASE_READY/REFUND_READY.
 
 #### Lưu trọn lịch sử và dọn yêu cầu trên PostgreSQL
@@ -46560,18 +47773,18 @@ Lệnh dọn yêu cầu hết hạn khóa các hàng OrderCancellationRequest đ
 
 #### Mua hàng bằng credit fuzcake
 
-FUZCAKE_WALLET dùng cùng inquiry, party consent và native execution. Operator còn cần commerce.manage_wallet_payments. Admin fuzcake có quyền này được review/execute hồ sơ credit của mình, nhưng vẫn phải có toàn bộ consent và native proof; COD/HELD_TRANSFER giữ guard trước đó. Ledger hoàn credit độc lập: native CONFIRMED không tự báo ví đã hoàn. [WALLET_ORDER_PAYMENTS](#document-122) dùng execution latch vĩnh viễn để giữ bằng chứng hoàn khi inquiry hết retention.
+FUZCAKE_WALLET dùng cùng inquiry, party consent và native execution. Operator còn cần commerce.manage_wallet_payments. Admin fuzcake có quyền này được review/execute hồ sơ credit của mình, nhưng vẫn phải có toàn bộ consent và native proof; COD/HELD_TRANSFER giữ guard trước đó. Ledger hoàn credit độc lập: native CONFIRMED không tự báo ví đã hoàn. [WALLET_ORDER_PAYMENTS](#document-123) dùng execution latch vĩnh viễn để giữ bằng chứng hoàn khi inquiry hết retention.
 
 
 
-## document-098
+## document-099
 
 Source: `documents/modules/ORDER_DELIVERY.md`
 
 
 ### Order shipments and customer receipt confirmation
 
-`apps.commerce.delivery` cung cấp các kiện hàng, mã vận đơn và lời xác nhận đã nhận hàng của chính người mua cho đơn đã liên kết qua [ORDER_PLACEMENT](#document-100). Saleor là nguồn fulfillment; cxtra không tạo/sửa fulfillment, trạng thái tiền, thu COD, hoàn tiền, tự activity hoặc gọi hãng vận chuyển trong luồng này.
+`apps.commerce.delivery` cung cấp các kiện hàng, mã vận đơn và lời xác nhận đã nhận hàng của chính người mua cho đơn đã liên kết qua [ORDER_PLACEMENT](#document-101). Saleor là nguồn fulfillment; cxtra không tạo/sửa fulfillment, trạng thái tiền, thu COD, hoàn tiền, tự activity hoặc gọi hãng vận chuyển trong luồng này.
 
 #### Quyền và nguồn dữ liệu
 
@@ -46662,11 +47875,11 @@ Trước ghi nhận mới, server đọc native và commit snapshot mới ngoài
 
 #### Mua hàng bằng credit fuzcake
 
-[WALLET_ORDER_PAYMENTS](#document-122) có xác nhận nhận từ buyer sau ledger MANUAL DELIVERED và native proof. Receipt có source=FUZCAKE_WALLET_BUYER_RECEIPT; receipt native cũ đọc với source=BUYER_NATIVE_FULFILLMENT_RECEIPT. Chỉ buyer thật sự xác nhận tạo receipt; worker chuyển credit theo thời hạn không tạo receipt. Cả hai giữ review_window_days tại thời điểm xác nhận.
+[WALLET_ORDER_PAYMENTS](#document-123) có xác nhận nhận từ buyer sau ledger MANUAL DELIVERED và native proof. Receipt có source=FUZCAKE_WALLET_BUYER_RECEIPT; receipt native cũ đọc với source=BUYER_NATIVE_FULFILLMENT_RECEIPT. Chỉ buyer thật sự xác nhận tạo receipt; worker chuyển credit theo thời hạn không tạo receipt. Cả hai giữ review_window_days tại thời điểm xác nhận.
 
 
 
-## document-099
+## document-100
 
 Source: `documents/modules/ORDER_GOVERNANCE.md`
 
@@ -46700,7 +47913,7 @@ không suy phí cũ bằng 0. Work, shipment và audit commit chung. Customer th
 
 #### Hủy đơn với đồng ý giữa các bên
 
-Request hiện có ở [ORDER_CANCELLATIONS](#document-097). Người gửi đồng ý bằng hành động
+Request hiện có ở [ORDER_CANCELLATIONS](#document-098). Người gửi đồng ý bằng hành động
 gửi request. Mọi người bán có entitlement lịch sử trên **toàn đơn** và customer đều là bên liên quan; nếu
 customer gửi request, từng seller phải đồng ý, nếu seller gửi thì customer và những seller còn lại phải đồng ý.
 Cần ít nhất hai chủ thể khác nhau; thiếu mapping seller không đủ bằng chứng để thực thi.
@@ -46797,15 +48010,15 @@ mutation Decide($id: ID!, $nonce: UUID!, $revision: Int!) {
 ```
 
 Cấu trúc đầy đủ: [GRAPHQL_MUTATION_REFERENCE](#document-023),
-[GRAPHQL_TYPE_REFERENCE](#document-025). Tiền tạm giữ: [HELD_TRANSFERS](#document-090).
+[GRAPHQL_TYPE_REFERENCE](#document-025). Tiền tạm giữ: [HELD_TRANSFERS](#document-091).
 
 #### Mua hàng bằng credit fuzcake
 
-Với phương thức FUZCAKE_WALLET, [WALLET_ORDER_PAYMENTS](#document-122) giữ ledger riêng. Complaint mới tăng payment revision và chốt releaseReviewRequired; đóng hồ sơ không tự khởi động lại auto payout. Seller/Admin có đúng historical entitlement và shop được làm counterparty. Admin fuzcake có quyền wallet được xử lý hồ sơ của đơn credit mà mình là bên liên quan; không ký thay party consent/buyer receipt và không áp ngoại lệ này sang COD/HELD_TRANSFER.
+Với phương thức FUZCAKE_WALLET, [WALLET_ORDER_PAYMENTS](#document-123) giữ ledger riêng. Complaint mới tăng payment revision và chốt releaseReviewRequired; đóng hồ sơ không tự khởi động lại auto payout. Seller/Admin có đúng historical entitlement và shop được làm counterparty. Admin fuzcake có quyền wallet được xử lý hồ sơ của đơn credit mà mình là bên liên quan; không ký thay party consent/buyer receipt và không áp ngoại lệ này sang COD/HELD_TRANSFER.
 
 
 
-## document-100
+## document-101
 
 Source: `documents/modules/ORDER_PLACEMENT.md`
 
@@ -47075,29 +48288,29 @@ Không echo native messages/checkout IDs/token trong issue. Không trả warning
 
 #### Shipment visibility
 
-[ORDER_DELIVERY](#document-098) cung cấp explicit fulfillment refresh và lời xác nhận nhận đủ hàng của customer, dùng local order mapping tại đây. Không tạo/sửa native shipment hoặc trạng thái thanh toán.
+[ORDER_DELIVERY](#document-099) cung cấp explicit fulfillment refresh và lời xác nhận nhận đủ hàng của customer, dùng local order mapping tại đây. Không tạo/sửa native shipment hoặc trạng thái thanh toán.
 
 #### Payment demonstration
 
-[VNPAY_SANDBOX](#document-121) cho thử URL/IPN trên order đã liên kết. Kết quả sandbox không thanh toán/đổi paymentMethod của COD order tại đây và không ghi Saleor transaction.
+[VNPAY_SANDBOX](#document-122) cho thử URL/IPN trên order đã liên kết. Kết quả sandbox không thanh toán/đổi paymentMethod của COD order tại đây và không ghi Saleor transaction.
 
 #### Reputation entitlement snapshot
 
-Native order-line selection thêm variant/product IDs chỉ ở server để chứng minh historical seller snapshot được capture trước native create. Không trả seller_snapshot/native IDs cho client, không backfill theo SKU/current catalog. Nếu mapping thiếu/sai/variant bị xóa, order vẫn tồn tại nhưng không tự có entitlement đánh giá. Xem [SELLER_REVIEWS](#document-115).
+Native order-line selection thêm variant/product IDs chỉ ở server để chứng minh historical seller snapshot được capture trước native create. Không trả seller_snapshot/native IDs cho client, không backfill theo SKU/current catalog. Nếu mapping thiếu/sai/variant bị xóa, order vẫn tồn tại nhưng không tự có entitlement đánh giá. Xem [SELLER_REVIEWS](#document-116).
 
 #### Cancellation inquiries
 
-[ORDER_CANCELLATIONS](#document-097) thêm customer/seller inquiries, native read-only reconciliation và lệnh hủy COD chưa thanh toán, có quyền/cổng thực thi tách biệt và durable one-attempt latch. Không xóa pending/UNKNOWN placement intent, giải phóng giỏ hoặc gọi refund. Seller discovery chỉ dùng historical entitlement, không trả customer PII; seller inquiry chỉ được admin thực thi khi có quyền/cổng seller bổ sung và chứng minh toàn bộ đơn thuộc đúng shop, không cho phép hủy toàn order nhiều shop.
+[ORDER_CANCELLATIONS](#document-098) thêm customer/seller inquiries, native read-only reconciliation và lệnh hủy COD chưa thanh toán, có quyền/cổng thực thi tách biệt và durable one-attempt latch. Không xóa pending/UNKNOWN placement intent, giải phóng giỏ hoặc gọi refund. Seller discovery chỉ dùng historical entitlement, không trả customer PII; seller inquiry chỉ được admin thực thi khi có quyền/cổng seller bổ sung và chứng minh toàn bộ đơn thuộc đúng shop, không cho phép hủy toàn order nhiều shop.
 
 #### Reporting observations
 
-Native-proven entitlements giữ thêm nullable current line facts theo updatedAt để aggregate own-store values, không đổi historical seller/quantity binding. Nếu mapping native thay đổi, current line facts bị vô hiệu hóa; không xóa quyền sở hữu lịch sử hoặc tự thu tiền. [ORDER_REPORTING](#document-101) dùng cohort thời điểm tạo intent local, không thời điểm cash collection.
+Native-proven entitlements giữ thêm nullable current line facts theo updatedAt để aggregate own-store values, không đổi historical seller/quantity binding. Nếu mapping native thay đổi, current line facts bị vô hiệu hóa; không xóa quyền sở hữu lịch sử hoặc tự thu tiền. [ORDER_REPORTING](#document-102) dùng cohort thời điểm tạo intent local, không thời điểm cash collection.
 
 #### Predicate availability dùng chung
 
 [CART_AVAILABILITY](#document-065) mô tả shared local guard trước order intent: READY, desired publication, store active/unsuspended và owner active. Checkout có issue local chưa sẵn sàng; order preparation trả CART_PRODUCT_UNAVAILABLE trước tạo intent/native write. Mở lại shop không bỏ native stock/channel validation hoặc thay đơn đã tạo.
 
-[PAYMENT_OVERVIEW](#document-102) thêm owner view trạng thái native/cash/sandbox riêng, freshness, metadata và cờ đối chiếu. Chỉ mutation refresh tường minh đọc native; không tính balance hoặc tạo payment.
+[PAYMENT_OVERVIEW](#document-103) thêm owner view trạng thái native/cash/sandbox riêng, freshness, metadata và cờ đối chiếu. Chỉ mutation refresh tường minh đọc native; không tính balance hoặc tạo payment.
 
 [COD_NATIVE_POSTING](#document-069) đưa cash record thực tế đã được reviewer thứ hai xác nhận vào native transaction với số thực thu cố định, durable one-attempt intent và đối chiếu mã giao dịch riêng. Không thực hiện bank settlement hoặc seller payout.
 
@@ -47107,8 +48320,8 @@ Native-proven entitlements giữ thêm nullable current line facts theo updatedA
 metadata tương ứng và instructions từ order_governance policy. Chỉ một shop với full historical line mapping;
 intent và AWAITING_PAYMENT ledger lưu trước native create. COD digest/retry giữ tương thích.
 BuyerOrder/BuyerOrderSummary có paymentMethod. Không dùng lựa chọn phương thức làm bằng chứng đã thanh toán.
-Contract [HELD_TRANSFERS](#document-090), [COD_COLLECTIONS](#document-068),
-[COD_NATIVE_POSTING](#document-069) và [ORDER_GOVERNANCE](#document-099) chịu trách nhiệm
+Contract [HELD_TRANSFERS](#document-091), [COD_COLLECTIONS](#document-068),
+[COD_NATIVE_POSTING](#document-069) và [ORDER_GOVERNANCE](#document-100) chịu trách nhiệm
 về thu/ghi nhận/cancellation và obligations, khác luồng placement.
 
 
@@ -47124,7 +48337,7 @@ Log API ghi local placement ID, loại lỗi và operation/status hoặc allowli
 
 
 
-## document-101
+## document-102
 
 Source: `documents/modules/ORDER_REPORTING.md`
 
@@ -47174,7 +48387,7 @@ Native charged amount của canceled/returned order vẫn là quan sát do Saleo
 
 #### Store slice cache và thiếu dữ liệu
 
-Native order create/explicit refresh đã có trong [ORDER_PLACEMENT](#document-100) và các cache writer giữ một own-line observation trên entitlement, gồm lineSnapshot và lineSnapshotUpdatedAt private. Quan hệ historical store/seller/quantity vẫn không đổi. Chỉ ghi line facts khi product/variant/quantity khớp checkout snapshot; khi mapping native thay đổi hoặc mất variant thì bỏ current line facts, giữ entitlement lịch sử.
+Native order create/explicit refresh đã có trong [ORDER_PLACEMENT](#document-101) và các cache writer giữ một own-line observation trên entitlement, gồm lineSnapshot và lineSnapshotUpdatedAt private. Quan hệ historical store/seller/quantity vẫn không đổi. Chỉ ghi line facts khi product/variant/quantity khớp checkout snapshot; khi mapping native thay đổi hoặc mất variant thì bỏ current line facts, giữ entitlement lịch sử.
 
 Reports dùng line facts tại đúng native updatedAt của OrderPlacement.snapshot. Với dữ liệu cũ, có thể dùng SellerOrderWork snapshot đã prove nếu cùng version. Không có hoặc version lệch: missingLineSnapshotCount tăng, **observedGrossValue và lineQuantity của cả currency group thành null**, không cộng phần biết rồi gọi là tổng đầy đủ. Fully-paid gross chỉ thành null nếu thiếu line của một fully-paid order; nếu cohort không có fully-paid order, giá trị 0 vẫn là đúng.
 
@@ -47257,7 +48470,7 @@ Khi FUZCAKE_ENABLED bật, active ADMIN có bản ghi Persona do seed fuzcake t�
 
 
 
-## document-102
+## document-103
 
 Source: `documents/modules/PAYMENT_OVERVIEW.md`
 
@@ -47278,7 +48491,7 @@ Caller active, orders.history_enabled và payment_overview.enabled bật, order 
 
 Root có orderId/placementState/originalTotal/source=OWNER_PAYMENT_OVERVIEW/asOf và các cờ hướng dẫn. originalTotal là tổng COD gốc của placement, **không phải balanceDue**. Hai nguồn thực tế có isDemo=false nhưng thể hiện các quan sát độc lập, không bảo đảm chúng tương ứng hai lần thu tiền khác nhau.
 
-Owner view không có email/địa chỉ, native IDs, chứng từ UUID, actor, staff note, cash message, tracking, signed payment URL, merchant/bank/PSP transaction reference hoặc callback payload. Muốn xem message/history đã lược bỏ staff fields, dùng [COD_COLLECTIONS](#document-068) hoặc [VNPAY_SANDBOX](#document-121) với gate/scope riêng.
+Owner view không có email/địa chỉ, native IDs, chứng từ UUID, actor, staff note, cash message, tracking, signed payment URL, merchant/bank/PSP transaction reference hoặc callback payload. Muốn xem message/history đã lược bỏ staff fields, dùng [COD_COLLECTIONS](#document-068) hoặc [VNPAY_SANDBOX](#document-122) với gate/scope riêng.
 
 #### Availability và thời gian
 
@@ -47375,17 +48588,17 @@ Overview chỉ đọc và tổng hợp các nguồn được phép, không là s
 #### Held-transfer source
 
 Tổng hợp Saleor/COD/VNPAY sandbox không phải sổ custody chuyển khoản. Đọc myHeldOrderFunds và lịch sử theo
-[HELD_TRANSFERS](#document-090) để biết verified-by-operator custody/obligation/disposition; không cộng
+[HELD_TRANSFERS](#document-091) để biết verified-by-operator custody/obligation/disposition; không cộng
 ledger này vào native paid hoặc sandbox totals. paymentMethod trên order giúp chọn contract đúng nguồn.
 
 
 #### Nguồn credit trong ví fuzcake
 
-myOrderPaymentOverview và refreshMyOrderPaymentOverview thêm walletCredit: WalletOrderPaymentView hoặc null. Chỉ owner đơn có payment FUZCAKE_WALLET nhận trạng thái RESERVED/HELD/VOIDED/REFUNDED/RELEASED, số tiền, điều khoản, releaseAt, cờ hồ sơ và audit theo [WALLET_ORDER_PAYMENTS](#document-122). Null nghĩa không có nguồn wallet cho đơn, không là số dư 0 hoặc chứng nhận chưa trả tiền. Projection không trả số dư toàn ví hoặc wallet ID; đọc/refresh overview không giữ, chuyển, hoàn credit hoặc tạo buyer receipt. Các trường native paid, cash và sandbox giữ nguyên nguồn; một order native unpaid vẫn có thể đã chuyển credit nội bộ. Giới hạn freshness và reviewReasons native không thay nghĩa vụ trong ledger wallet.
+myOrderPaymentOverview và refreshMyOrderPaymentOverview thêm walletCredit: WalletOrderPaymentView hoặc null. Chỉ owner đơn có payment FUZCAKE_WALLET nhận trạng thái RESERVED/HELD/VOIDED/REFUNDED/RELEASED, số tiền, điều khoản, releaseAt, cờ hồ sơ và audit theo [WALLET_ORDER_PAYMENTS](#document-123). Null nghĩa không có nguồn wallet cho đơn, không là số dư 0 hoặc chứng nhận chưa trả tiền. Projection không trả số dư toàn ví hoặc wallet ID; đọc/refresh overview không giữ, chuyển, hoàn credit hoặc tạo buyer receipt. Các trường native paid, cash và sandbox giữ nguyên nguồn; một order native unpaid vẫn có thể đã chuyển credit nội bộ. Giới hạn freshness và reviewReasons native không thay nghĩa vụ trong ledger wallet.
 
 
 
-## document-103
+## document-104
 
 Source: `documents/modules/PHONE_VERIFICATION_DEMO.md`
 
@@ -47522,7 +48735,7 @@ Module chỉ gửi mã vào inbox giả lập, không gửi SMS hoặc xác nh�
 
 
 
-## document-104
+## document-105
 
 Source: `documents/modules/PLATFORM_ACCOUNT_IDENTITY.md`
 
@@ -47549,7 +48762,7 @@ Dữ liệu mô tả nằm trong account-types.json (`fuzcake-data/catalog/accou
 
 Fuzcake không được cấu hình tắt nhập email khi đăng ký; settings từ chối trường hợp đó. Setup fuzcake đã được xác nhận bật email field trước khi kiểm backend, giữ các yêu cầu xác minh và credential hiện có. Bootstrap giữ chính sách email/điện thoại hiện có, kể cả phone-only khi cấu hình cho phép. Một account fuzcake có username hoặc phone đã lưu vẫn có thể dùng identifier đó để đăng nhập theo các phương thức đang hỗ trợ; điều này không làm email trở thành tùy chọn khi đăng ký.
 
-Đăng ký cần [đúng bộ điều khoản đã hiển thị](#document-093), không tự đăng nhập hoặc xác minh liên hệ. Đường [xác minh/khôi phục](#document-050) giữ active/local/profile guard và quyền riêng. Không tạo shared session hoặc chuyển dữ liệu ví/gian hàng qua nền tảng khác. Tắt profile vẫn chặn Persona theo quy tắc hiện có; nhãn account không thay đổi người sở hữu dữ liệu hoặc coi mọi User thành persona.
+Đăng ký cần [đúng bộ điều khoản đã hiển thị](#document-094), không tự đăng nhập hoặc xác minh liên hệ. Đường [xác minh/khôi phục](#document-050) giữ active/local/profile guard và quyền riêng. Không tạo shared session hoặc chuyển dữ liệu ví/gian hàng qua nền tảng khác. Tắt profile vẫn chặn Persona theo quy tắc hiện có; nhãn account không thay đổi người sở hữu dữ liệu hoặc coi mọi User thành persona.
 
 #### Ranh giới cho việc dùng chung nhiều nền tảng
 
@@ -47565,18 +48778,18 @@ Khi triển khai adapter đăng nhập chung, dùng chuẩn có sẵn như OpenI
 6. Session cookie được giữ theo origin và policy riêng; không chia sẻ password hoặc cookie giữa các website. Token/refresh/revoke/logout và mất quyền ở một nền tảng cần được mô tả đúng phạm vi, không hứa đăng xuất toàn bộ chỉ vì một cookie đã bị xóa.
 7. Migration liên kết phải giữ ID, quyền sở hữu, lịch sử và bằng chứng đồng ý. Không tự đổi account có sẵn thành danh tính chung hoặc tự công bố dữ liệu sang dịch vụ tài khoản mới.
 
-Các điều trên là ranh giới thiết kế cho adapter, không phải danh sách tính năng SSO đã hoạt động. Source hiện tại chưa có nút đăng nhập provider, OAuth client, issuer hoặc `.env` key có thể bật SSO. Việc bổ sung chúng phải có triển khai, cấu hình và kiểm chứng riêng. [Bộ dữ liệu tái sử dụng](#document-126) ghi cùng cách hiểu để dự án khác không nhầm mô tả thương hiệu thành quyền truy cập.
+Các điều trên là ranh giới thiết kế cho adapter, không phải danh sách tính năng SSO đã hoạt động. Source hiện tại chưa có nút đăng nhập provider, OAuth client, issuer hoặc `.env` key có thể bật SSO. Việc bổ sung chúng phải có triển khai, cấu hình và kiểm chứng riêng. [Bộ dữ liệu tái sử dụng](#document-128) ghi cùng cách hiểu để dự án khác không nhầm mô tả thương hiệu thành quyền truy cập.
 
 
 
-## document-105
+## document-106
 
 Source: `documents/modules/PRODUCT_COMMENTS.md`
 
 
 ### Product comments and seller replies
 
-Module conversations cung cấp bình luận công khai trên sản phẩm (F090), seller trả lời bình luận thuộc sản phẩm gian hàng của mình (F092) và admin có quyền kiểm duyệt duyệt/ẩn/xóa nội dung (F096). Đây là trao đổi về sản phẩm; không phải đánh giá sau giao dịch, chat riêng hoặc thu thập hoạt động người dùng. Báo cáo vi phạm bình luận công khai nằm ở module [VIOLATION_REPORTS](#document-120), với permission và vòng đời hồ sơ riêng. Không tạo email, push notification, WebSocket hoặc RabbitMQ khi đăng nội dung.
+Module conversations cung cấp bình luận công khai trên sản phẩm (F090), seller trả lời bình luận thuộc sản phẩm gian hàng của mình (F092) và admin có quyền kiểm duyệt duyệt/ẩn/xóa nội dung (F096). Đây là trao đổi về sản phẩm; không phải đánh giá sau giao dịch, chat riêng hoặc thu thập hoạt động người dùng. Báo cáo vi phạm bình luận công khai nằm ở module [VIOLATION_REPORTS](#document-121), với permission và vòng đời hồ sơ riêng. Không tạo email, push notification, WebSocket hoặc RabbitMQ khi đăng nội dung.
 
 #### Cấu hình và dữ liệu
 
@@ -47753,7 +48966,7 @@ CSRF/session theo [API_GUIDE](#document-012). Rating sau giao dịch, block/repo
 
 
 
-## document-106
+## document-107
 
 Source: `documents/modules/PRODUCT_HIGHLIGHTS.md`
 
@@ -47804,7 +49017,7 @@ Hợp đồng query được kiểm tra với SDL Saleor 3.23.44 đi kèm source
 
 
 
-## document-107
+## document-108
 
 Source: `documents/modules/PRODUCT_MANAGEMENT.md`
 
@@ -47953,11 +49166,11 @@ Biến thể mới mặc định theo dõi inventory; chưa có stock không đ�
 
 AUTH_REQUIRED, AUTH_FORBIDDEN, NOT_FOUND, CONFLICT chỉ phạm vi phiên/quyền/owner/revision. VALIDATION_REQUIRED, VALIDATION_INVALID chỉ input/field hoặc preset. INTEGRATION_NOT_CONFIGURED chỉ app token thiếu; UPSTREAM_NETWORK và PROVIDER_UNAVAILABLE phân biệt kết nối và lỗi HTTP/schema. Không echo raw upstream message, credential hoặc SQL. FAILED chỉ được ghi sau khi record và revision đã được cấp quyền; truy cập trái phép không được làm thay trạng thái record khác.
 
-Xem [PRODUCT_PRESETS](#document-033), [STORES](#document-117), [BUILTIN_SETUP](#document-016), [SALEOR_INTEGRATION](#document-034) và [ERRORS](#document-019).
+Xem [PRODUCT_PRESETS](#document-033), [STORES](#document-118), [BUILTIN_SETUP](#document-016), [SALEOR_INTEGRATION](#document-034) và [ERRORS](#document-019).
 
 #### Currency guard cho post-grading drafts
 
-[GRADING_LISTINGS](#document-081) tạo local draft với expectedCurrency theo currency đã được owner chọn từ active channel offer. Field đọc được ở ManagedProductType, không có trong ProductInput. synchronize kiểm lại channel currency trước mutation đầu tiên; sai trả CATALOG_CURRENCY_MISMATCH, không đổi số tiền. Product cũ giữ field blank/null và behavior trước; migration không đoán currency hoặc đổi giá.
+[GRADING_LISTINGS](#document-082) tạo local draft với expectedCurrency theo currency đã được owner chọn từ active channel offer. Field đọc được ở ManagedProductType, không có trong ProductInput. synchronize kiểm lại channel currency trước mutation đầu tiên; sai trả CATALOG_CURRENCY_MISMATCH, không đổi số tiền. Product cũ giữ field blank/null và behavior trước; migration không đoán currency hoặc đổi giá.
 
 #### Ngưỡng tồn kho và không gian Seller
 
@@ -47969,17 +49182,17 @@ myManagedProducts trả sản phẩm thuộc gian hàng của chính người g�
 
 Cả Seller và Admin đi qua kiểm tra nghĩa vụ trên backend trước lệnh xóa Saleor. Sản phẩm còn phiên credit mở, đang chờ thanh toán, ở giai đoạn SCO hoặc còn khoản credit bị giữ trả `CONFLICT`. Khi nghĩa vụ đã kết thúc và khoản giữ bằng không, đường xóa tiếp tục theo revision và quyền hiện hành. Kiểm tra này áp dụng cho hai lệnh xóa của nền tảng. Saleor vẫn quản lý dữ liệu sản phẩm và tồn kho native.
 
-Kho tệp sản phẩm local, upload video, chia sẻ tham chiếu và đóng gian hàng vĩnh viễn theo [PRODUCT_MEDIA](#document-108).
+Kho tệp sản phẩm local, upload video, chia sẻ tham chiếu và đóng gian hàng vĩnh viễn theo [PRODUCT_MEDIA](#document-109).
 
 #### Nghĩa vụ đấu giá và tồn kho
 
 Mọi đường sửa có khóa và xóa sản phẩm kiểm nghĩa vụ credit đang hoạt động, kể cả Admin catalog. Không sửa stock, variant, giá hoặc nội dung sản phẩm để bỏ qua một khoản giữ. Chỉ tiếp tục khi nghĩa vụ đã được giải quyết qua luồng đấu giá hoặc đơn tương ứng.
 
-marketplaceProductInventory quan sát native onHand/allocated/reserved/available theo warehouse, có nguồn giữ, cursor và tổng số toàn phạm vi. marketplaceInventoryIntents cùng phần chi tiết cho biết intent local, kết quả chưa rõ và timeline có quyền. Các API này không cấp khả năng giải phóng hàng bằng một nút chung. Xem [đấu giá và SCO](#document-095).
+marketplaceProductInventory quan sát native onHand/allocated/reserved/available theo warehouse, có nguồn giữ, cursor và tổng số toàn phạm vi. marketplaceInventoryIntents cùng phần chi tiết cho biết intent local, kết quả chưa rõ và timeline có quyền. Các API này không cấp khả năng giải phóng hàng bằng một nút chung. Xem [đấu giá và SCO](#document-096).
 
 
 
-## document-108
+## document-109
 
 Source: `documents/modules/PRODUCT_MEDIA.md`
 
@@ -48036,7 +49249,7 @@ Nâng cấp theo thứ tự backup, dừng writer/worker, migrate backend, áp m
 
 
 
-## document-109
+## document-110
 
 Source: `documents/modules/PRODUCT_REVIEWS.md`
 
@@ -48045,7 +49258,7 @@ Source: `documents/modules/PRODUCT_REVIEWS.md`
 
 #### Phạm vi và dữ liệu mua hàng
 
-Người mua đánh giá một sản phẩm sau khi đã xác nhận nhận đơn. Mỗi sản phẩm trong mỗi đơn có một đánh giá; mua lại trong đơn khác được đánh giá riêng. Điểm và nội dung đã gửi không có API sửa. Đây là đánh giá sản phẩm, khác [đánh giá người bán](#document-115) và [bình luận sản phẩm](#document-105). Cả bootstrap và fuzcake dùng cùng backend; tên bảng lịch sử trong app fuzcake không giới hạn chức năng vào dữ liệu fuzcake.
+Người mua đánh giá một sản phẩm sau khi đã xác nhận nhận đơn. Mỗi sản phẩm trong mỗi đơn có một đánh giá; mua lại trong đơn khác được đánh giá riêng. Điểm và nội dung đã gửi không có API sửa. Đây là đánh giá sản phẩm, khác [đánh giá người bán](#document-116) và [bình luận sản phẩm](#document-106). Cả bootstrap và fuzcake dùng cùng backend; tên bảng lịch sử trong app fuzcake không giới hạn chức năng vào dữ liệu fuzcake.
 
 Backend nhận diện chủ đơn bằng session, không nhận tài khoản tác giả từ client. OrderPlacement phải đã tạo thành công, có OrderReceiptConfirmation do đúng người mua xác nhận. Hạn đánh giá tính từ confirmedAt cộng reviewWindowDays đã lưu trong receipt. PRODUCT_REVIEW_WINDOW_DAYS mặc định 14 chỉ áp cho receipt mới; đổi mặc định không kéo dài hạn của đơn cũ. Giới hạn này không phải thời hạn giải ngân hoặc hủy đơn.
 
@@ -48109,11 +49322,11 @@ max_events giới hạn lần ghi mới; Admin vẫn được ẩn ở trần đ
 
 #### Báo cáo vi phạm và thông báo
 
-Dùng `reportViolation` hiện có với targetKind=PRODUCT_REVIEW hoặc PRODUCT_REPLY, targetReference là ID review/reply đang công khai. Reason nhận SPAM/ABUSE/PERSONAL_DATA/MISLEADING/OTHER; details và clientReference theo [VIOLATION_REPORTS](#document-120). Backend kiểm nội dung và sản phẩm còn public trước ghi. Không sao chép order, receipt, body, địa chỉ hoặc thông tin riêng vào source_context. Không có URL/file tùy ý để fetch.
+Dùng `reportViolation` hiện có với targetKind=PRODUCT_REVIEW hoặc PRODUCT_REPLY, targetReference là ID review/reply đang công khai. Reason nhận SPAM/ABUSE/PERSONAL_DATA/MISLEADING/OTHER; details và clientReference theo [VIOLATION_REPORTS](#document-121). Backend kiểm nội dung và sản phẩm còn public trước ghi. Không sao chép order, receipt, body, địa chỉ hoặc thông tin riêng vào source_context. Không có URL/file tùy ý để fetch.
 
 Báo cáo là hồ sơ riêng có retention/quota, chỉ người báo cáo và Admin có quyền đọc theo hợp đồng moderation. Quyết định CONFIRMED không tự ẩn review hoặc phạt tài khoản; Admin dùng moderateProductReview riêng nếu cần. Tắt product reviews chặn báo cáo mới qua nguồn này, nhưng giữ hồ sơ hiện có theo retention. Sau native catalog read, kiểm lại session trước commit hồ sơ.
 
-Tạo review gửi ORDERS riêng cho seller gốc còn sở hữu shop. Seller phản hồi gửi ORDERS cho buyer; thay hiển thị gửi đúng người liên quan, loại actor. Tôn trọng preference ORDERS và dùng [notification outbox](#document-096); thông báo không chứa nội dung đánh giá, lý do, email hoặc địa chỉ. Worker chưa xử lý không được coi là đã giao thông báo. Lỗi outbox rollback cả thao tác review.
+Tạo review gửi ORDERS riêng cho seller gốc còn sở hữu shop. Seller phản hồi gửi ORDERS cho buyer; thay hiển thị gửi đúng người liên quan, loại actor. Tôn trọng preference ORDERS và dùng [notification outbox](#document-097); thông báo không chứa nội dung đánh giá, lý do, email hoặc địa chỉ. Worker chưa xử lý không được coi là đã giao thông báo. Lỗi outbox rollback cả thao tác review.
 
 #### HTTP tương thích
 
@@ -48141,7 +49354,7 @@ Reverse từ chối khi đã có reply, audit, binding review mới hoặc báo 
 
 
 
-## document-110
+## document-111
 
 Source: `documents/modules/PUBLIC_COMMUNITY_AND_REVIEWS.md`
 
@@ -48173,7 +49386,7 @@ Dữ liệu hidden hoặc tác giả inactive không được trả công khai; 
 
 #### Đánh giá một sản phẩm trong một lần mua
 
-API review HTTP hiện có và GraphQL dùng chung [PRODUCT_REVIEWS](#document-109). Hợp đồng này mô tả đầy đủ điều kiện receipt/hạn đánh giá, từng lần mua, bất biến sau gửi, seller phản hồi, Admin ẩn/hiện, báo cáo vi phạm, thống kê, phân quyền riêng, cấu hình và nâng cấp. GET `/api/purchases/ORDER/review-eligibility/` và GET/POST `/api/product-reviews/` giữ đường dẫn tương thích; không có PATCH sửa đánh giá. GIF/sticker và upload vào review không được mở từ các API này.
+API review HTTP hiện có và GraphQL dùng chung [PRODUCT_REVIEWS](#document-110). Hợp đồng này mô tả đầy đủ điều kiện receipt/hạn đánh giá, từng lần mua, bất biến sau gửi, seller phản hồi, Admin ẩn/hiện, báo cáo vi phạm, thống kê, phân quyền riêng, cấu hình và nâng cấp. GET `/api/purchases/ORDER/review-eligibility/` và GET/POST `/api/product-reviews/` giữ đường dẫn tương thích; không có PATCH sửa đánh giá. GIF/sticker và upload vào review không được mở từ các API này.
 
 #### Cấu hình và vận hành
 
@@ -48181,14 +49394,14 @@ Model và migration nằm trong apps.fuzcake; các API community/review dùng đ
 
 
 
-## document-111
+## document-112
 
 Source: `documents/modules/SELLER_APPLICATION_HISTORY.md`
 
 
 ### Hồ sơ người bán theo phiên bản và lịch sử riêng tư
 
-Luồng [SELLER_ONBOARDING](#document-113) có API gửi/duyệt theo revision và lịch sử xử lý riêng tư.
+Luồng [SELLER_ONBOARDING](#document-114) có API gửi/duyệt theo revision và lịch sử xử lý riêng tư.
 Reviewer phải duyệt đúng revision đã đọc; hồ sơ gửi lại không nhận quyết định dựa trên revision cũ.
 Approval là quyết định thủ công về hồ sơ người bán, không phải official KYC, xác thực contact hay
 cấp quyền staff Saleor. Không fetch evidenceReference, tự gửi thông báo hoặc phát activity.
@@ -48363,7 +49576,7 @@ thành công riêng hoặc thông báo bên ngoài ngầm.
 
 
 
-## document-112
+## document-113
 
 Source: `documents/modules/SELLER_DELIVERY.md`
 
@@ -48411,11 +49624,11 @@ Với FUZCAKE_DELIVERY, người bán không nhập tracking/fee; tạo lịch l
 
 #### Đồng thuận theo checkout
 
-myCheckoutSellerDelivery và selectMySellerDelivery nhận auctionOfferId tùy chọn để dùng checkout của offer thuộc Buyer. Đồng thuận được ràng buộc user, Store và checkout, nên lựa chọn cho offer đấu giá không ghi đè giỏ thường. Sau khi tạo đơn, snapshot được giữ theo cùng hợp đồng giao hàng đã chấp nhận. Xem [đấu giá và SCO](#document-095).
+myCheckoutSellerDelivery và selectMySellerDelivery nhận auctionOfferId tùy chọn để dùng checkout của offer thuộc Buyer. Đồng thuận được ràng buộc user, Store và checkout, nên lựa chọn cho offer đấu giá không ghi đè giỏ thường. Sau khi tạo đơn, snapshot được giữ theo cùng hợp đồng giao hàng đã chấp nhận. Xem [đấu giá và SCO](#document-096).
 
 
 
-## document-113
+## document-114
 
 Source: `documents/modules/SELLER_ONBOARDING.md`
 
@@ -48463,20 +49676,20 @@ mutation {
 }
 ```
 
-Lỗi: AUTH_REQUIRED, AUTH_FORBIDDEN, VALIDATION_REQUIRED, VALIDATION_INVALID, CONFLICT, NOT_FOUND, RATE_LIMITED. Approval tạo hồ sơ Store local cùng transaction, chỉ lấy storeName làm tên công khai; không sao chép legalName/evidence. Approval không tạo sản phẩm hoặc cấp quyền staff Saleor. Xem [STORES](#document-117) và [PRODUCT_MANAGEMENT](#document-107).
+Lỗi: AUTH_REQUIRED, AUTH_FORBIDDEN, VALIDATION_REQUIRED, VALIDATION_INVALID, CONFLICT, NOT_FOUND, RATE_LIMITED. Approval tạo hồ sơ Store local cùng transaction, chỉ lấy storeName làm tên công khai; không sao chép legalName/evidence. Approval không tạo sản phẩm hoặc cấp quyền staff Saleor. Xem [STORES](#document-118) và [PRODUCT_MANAGEMENT](#document-108).
 
 #### API theo phiên bản và lịch sử
 
-[SELLER_APPLICATION_HISTORY](#document-111) mô tả submitSellerApplicationVersion, reviewSellerApplicationVersion, queue/detail và owner/reviewer history. Hai bộ đếm revision/submissionVersion bảo vệ thao tác mới; legacy setters vẫn ghi audit nhưng không nhận revision/nonce nên không có guard stale-view của API mới.
+[SELLER_APPLICATION_HISTORY](#document-112) mô tả submitSellerApplicationVersion, reviewSellerApplicationVersion, queue/detail và owner/reviewer history. Hai bộ đếm revision/submissionVersion bảo vệ thao tác mới; legacy setters vẫn ghi audit nhưng không nhận revision/nonce nên không có guard stale-view của API mới.
 
 
 
-## document-114
+## document-115
 
 Source: `documents/modules/SELLER_ORDERS.md`
 
 
-Luồng nghiệp vụ chính thức do admin/seller vận hành được mô tả ở [MANUAL_OPERATIONS](#document-094), có API canonical và nguồn MANUAL/isDemo=false riêng. Các API có tên/cờ demo trong tài liệu này là luồng thử tương thích, không nâng cấp dữ liệu cũ. Giới hạn, quyền sở hữu, state/revision và retention gốc tiếp tục áp dụng cho luồng chính thức.
+Luồng nghiệp vụ chính thức do admin/seller vận hành được mô tả ở [MANUAL_OPERATIONS](#document-095), có API canonical và nguồn MANUAL/isDemo=false riêng. Các API có tên/cờ demo trong tài liệu này là luồng thử tương thích, không nâng cấp dữ liệu cũ. Giới hạn, quyền sở hữu, state/revision và retention gốc tiếp tục áp dụng cho luồng chính thức.
 
 ### Seller order slices and demo preparation
 
@@ -48484,7 +49697,7 @@ Luồng nghiệp vụ chính thức do admin/seller vận hành được mô t�
 
 #### Scope và bằng chứng
 
-Seller active cần role SELLER, OrderSellerEntitlement thuộc mình và đúng owner store hiện tại. Không dùng product SKU, metadata, email hoặc owner ID client để suy quyền. Entitlement đã được chứng minh từ snapshot checkout trước native create trong [SELLER_REVIEWS](#document-115); đơn cũ không có mapping không được gán lại theo catalog hiện tại.
+Seller active cần role SELLER, OrderSellerEntitlement thuộc mình và đúng owner store hiện tại. Không dùng product SKU, metadata, email hoặc owner ID client để suy quyền. Entitlement đã được chứng minh từ snapshot checkout trước native create trong [SELLER_REVIEWS](#document-116); đơn cũ không có mapping không được gán lại theo catalog hiện tại.
 
 Refresh query đúng native order đã server-bound, kiểm tra order/checkout/channel, rồi so product/variant/quantity với phần seller_snapshot của riêng store/seller. Phải có đúng toàn bộ quantities trong entitlement. Deleted/missing variant, quantity thay đổi hoặc không còn snapshot gây SELLER_ORDER_MAPPING_CHANGED; không trả nội dung của store khác hoặc tự sửa manifest. SKU chỉ là dữ liệu hiển thị, không là khóa quyền. Các query/variables được validate với SDL Saleor 3.23.44 (`backend/apps/catalog/tests/fixtures/saleor-3.23.44.graphql`).
 
@@ -48553,7 +49766,7 @@ Server kiểm tra snapshot/revision hiện có, query native ngoài locks, lưu 
 | NATIVE_STATE_REQUIRES_REVIEW | Native status không còn UNCONFIRMED/UNFULFILLED |
 | BUYER_RECEIPT_ALREADY_CONFIRMED | Order đã có receipt xác nhận |
 
-Customer inquiry chặn mọi store slice của order; seller inquiry chỉ chặn slice của chính store đó. Không trả lý do/người gửi/request ID của inquiry khác; seller chỉ thấy mã hold chung. Khi inquiry được rút/từ chối, hold tương ứng được bỏ; nếu native canceled thì native-state hold vẫn còn. [ORDER_CANCELLATIONS](#document-097) có luồng admin thực thi hủy COD bật riêng: seller inquiry chỉ đủ điều kiện khi chứng minh toàn bộ đơn thuộc shop đó. Execution SUBMITTING/UNKNOWN giữ toàn order, kể cả legacy shipment không có entitlement, không tự bỏ hold khi tắt API hoặc khi chưa có native proof.
+Customer inquiry chặn mọi store slice của order; seller inquiry chỉ chặn slice của chính store đó. Không trả lý do/người gửi/request ID của inquiry khác; seller chỉ thấy mã hold chung. Khi inquiry được rút/từ chối, hold tương ứng được bỏ; nếu native canceled thì native-state hold vẫn còn. [ORDER_CANCELLATIONS](#document-098) có luồng admin thực thi hủy COD bật riêng: seller inquiry chỉ đủ điều kiện khi chứng minh toàn bộ đơn thuộc shop đó. Execution SUBMITTING/UNKNOWN giữ toàn order, kể cả legacy shipment không có entitlement, không tự bỏ hold khi tắt API hoặc khi chưa có native proof.
 
 #### Bàn giao và hành trình demo
 
@@ -48620,7 +49833,7 @@ SELLER_ORDER_STATE: nhảy stage/terminal. SELLER_ORDER_HOLD: cần xử lý hol
 
 #### Aggregate store reports
 
-[ORDER_REPORTING](#document-101) đọc same-version entitlement line facts hoặc own work snapshot đã prove để tính own-store aggregates. Seller refresh vẫn là thao tác tường minh; report không query native ngầm. Demo handover count đứng riêng, không được tính là native payment hoặc tiền đã về.
+[ORDER_REPORTING](#document-102) đọc same-version entitlement line facts hoặc own work snapshot đã prove để tính own-store aggregates. Seller refresh vẫn là thao tác tường minh; report không query native ngầm. Demo handover count đứng riêng, không được tính là native payment hoặc tiền đã về.
 
 #### Official handover and participant holds
 
@@ -48629,8 +49842,8 @@ Các bước khác bỏ qua/null shippingFee và shippingCurrency rỗng. Seller
 shippingFee nullable và shippingCurrency; dữ liệu bàn giao cũ không có phí giữ null. ACCEPTED/PACKING tự trả
 CONFIRMED_PREPARING, HANDED_OVER trả HANDED_TO_CARRIER. Đây là trạng thái nội bộ, không native fulfillment.
 ORDER_COMPLAINT_OPEN giữ đúng slice; PAYMENT_HOLD_REQUIRED giữ đơn HELD_TRANSFER chưa có tiền HELD.
-Hold giữ hiệu lực dù governance write gate bị tắt. [ORDER_GOVERNANCE](#document-099) có contract chi tiết;
-[HELD_TRANSFERS](#document-090) mô tả payment gate.
+Hold giữ hiệu lực dù governance write gate bị tắt. [ORDER_GOVERNANCE](#document-100) có contract chi tiết;
+[HELD_TRANSFERS](#document-091) mô tả payment gate.
 
 
 #### Truy vấn proof và hộp đơn hàng trên builtin frontend
@@ -48662,11 +49875,11 @@ Reference, carrier và tracking tham gia binding cùng revision/snapshotRevision
 
 #### Mua hàng bằng credit fuzcake
 
-Đơn FUZCAKE_WALLET cần payment HELD hoặc RELEASED để đủ funding; RESERVED/VOIDED/REFUNDED không bỏ qua hold bằng cách tắt feature. Xem [WALLET_ORDER_PAYMENTS](#document-122) về native proof, credit riêng và complaint latch. Wallet credit không làm native isPaid thành true.
+Đơn FUZCAKE_WALLET cần payment HELD hoặc RELEASED để đủ funding; RESERVED/VOIDED/REFUNDED không bỏ qua hold bằng cách tắt feature. Xem [WALLET_ORDER_PAYMENTS](#document-123) về native proof, credit riêng và complaint latch. Wallet credit không làm native isPaid thành true.
 
 
 
-## document-115
+## document-116
 
 Source: `documents/modules/SELLER_REVIEWS.md`
 
@@ -48679,7 +49892,7 @@ Source: `documents/modules/SELLER_REVIEWS.md`
 
 Trước native create, OrderPlacement giữ `seller_snapshot` private theo ManagedProduct/Store, gồm product/variant ID, store/seller ID và quantity. Sau khi native order đã khớp checkout/channel, backend đối chiếu đúng product/variant/quantity để tạo OrderSellerEntitlement. Các native query dùng SDL Saleor 3.23.44 (`backend/apps/catalog/tests/fixtures/saleor-3.23.44.graphql`); variant null/xóa/sai mapping không được đoán theo SKU hoặc tên. Capture không phụ thuộc cổng review để đơn mới có thể sử dụng khi tính năng được bật sau đó.
 
-Để review, caller active phải sở hữu local order CREATED/CREATED_REVIEW_REQUIRED, có entitlement đúng store/seller và có OrderReceiptConfirmation từ [ORDER_DELIVERY](#document-098). Mỗi order/store chỉ có một review. Không cho self-review, order của người khác hoặc tái gán seller theo catalog hiện tại. Đơn cũ không có seller_snapshot **không được backfill suy đoán**; sản phẩm native không thuộc ManagedProduct không được gán seller tùy ý.
+Để review, caller active phải sở hữu local order CREATED/CREATED_REVIEW_REQUIRED, có entitlement đúng store/seller và có OrderReceiptConfirmation từ [ORDER_DELIVERY](#document-099). Mỗi order/store chỉ có một review. Không cho self-review, order của người khác hoặc tái gán seller theo catalog hiện tại. Đơn cũ không có seller_snapshot **không được backfill suy đoán**; sản phẩm native không thuộc ManagedProduct không được gán seller tùy ý.
 
 `verifiedPurchase=true` nghĩa đúng server-bound order/store và customer đã chủ động xác nhận nhận hàng sau native fulfillment guard. Không có nghĩa đã thu COD, đã xác minh KYC, chứng minh hãng vận chuyển giao thực tế hoặc đảm bảo chất lượng hàng. Demo shipment DELIVERED/VNPAY sandbox SUCCEEDED không thay customer receipt. Receipt là assertion lịch sử bất biến; thay đổi/hoàn tiền native về sau không tự xóa trải nghiệm đánh giá đã được ghi nhận.
 
@@ -48787,11 +50000,11 @@ REVIEW_INELIGIBLE: thiếu native-proven entitlement/receipt, self-review hoặc
 
 #### Đánh giá sản phẩm sau mua
 
-[Đánh giá sản phẩm](#document-109) độc lập với rating gian hàng ở tài liệu này. Một đơn có thể có các review sản phẩm riêng; seller reply và permission quản trị của hai loại không thay thế nhau.
+[Đánh giá sản phẩm](#document-110) độc lập với rating gian hàng ở tài liệu này. Một đơn có thể có các review sản phẩm riêng; seller reply và permission quản trị của hai loại không thay thế nhau.
 
 
 
-## document-116
+## document-117
 
 Source: `documents/modules/SHOPPING_CART.md`
 
@@ -48961,7 +50174,7 @@ Sau khi có cart/line, dùng [CHECKOUT_PREPARATION](#document-067) để nhập 
 
 #### Pending order guard
 
-Khi đã lưu intent đặt đơn SUBMITTING/UNKNOWN, setCartLine bị chặn để không sửa/đổi checkout trong lúc native có thể đang tạo đơn. Đọc intent và reconcile theo [ORDER_PLACEMENT](#document-100); không tự clear checkout hoặc dùng UUID mới để đặt lại.
+Khi đã lưu intent đặt đơn SUBMITTING/UNKNOWN, setCartLine bị chặn để không sửa/đổi checkout trong lúc native có thể đang tạo đơn. Đọc intent và reconcile theo [ORDER_PLACEMENT](#document-101); không tự clear checkout hoặc dùng UUID mới để đặt lại.
 
 #### Shop tạm nghỉ và availability local
 
@@ -48969,7 +50182,7 @@ Khi đã lưu intent đặt đơn SUBMITTING/UNKNOWN, setCartLine bị chặn đ
 
 
 
-## document-117
+## document-118
 
 Source: `documents/modules/STORES.md`
 
@@ -48989,7 +50202,7 @@ Store là ranh giới sở hữu catalog trong cxtra. Chỉ role SELLER hoặc p
 | country | String | opt | Rỗng hoặc code tối đa 2 ký tự |
 | isActive | Boolean | def/opt | true; owner có thể pause/khôi phục nếu không suspended |
 | isSuspended | Boolean | def | false; chỉ admin permission thay qua command riêng |
-| logoUrl/logoAlt/logoRevision | String/String/Int | def | URL ảnh hiện tại nullable, alt rỗng và revision 0 khi chưa upload; xem [STORE_LOGOS](#document-118) |
+| logoUrl/logoAlt/logoRevision | String/String/Int | def | URL ảnh hiện tại nullable, alt rỗng và revision 0 khi chưa upload; xem [STORE_LOGOS](#document-119) |
 | createdAt/updatedAt | DateTime | def | Server quản lý |
 
 Patch bỏ qua field giữ nguyên; null bị từ chối; text rỗng xóa nội dung optional. Một tài khoản có một Store. Owner bị khóa không được hiển thị trong public browsing. Không đưa email, điện thoại, legal identity hoặc evidence reference vào StoreType.
@@ -49010,7 +50223,7 @@ query {
 | API | Tham số | Scope và pagination |
 |---|---|---|
 | saveMyStore | input req | Seller/admin permitted chỉ hồ sơ của mình; name req lần đầu |
-| uploadMyStoreLogo / deleteMyStoreLogo | expectedRevision req; ảnh/alt theo mutation | Owner-only, chuẩn hóa ảnh, bytes/metadata atomic; xem [STORE_LOGOS](#document-118) |
+| uploadMyStoreLogo / deleteMyStoreLogo | expectedRevision req; ảnh/alt theo mutation | Owner-only, chuẩn hóa ảnh, bytes/metadata atomic; xem [STORE_LOGOS](#document-119) |
 | myStore | Không | Session; trả null nếu chưa có shop, gồm cả shop paused/suspended |
 | stores | first/search/afterId opt | Public, chỉ active và không suspended; id tăng dần |
 | store | slug req | Public, null khi ẩn/không có |
@@ -49022,7 +50235,7 @@ query {
 
 Suspension khóa mutation của seller và ẩn hồ sơ/shop listing trong cxtra. Nó không tự chạy bulk unpublish mọi sản phẩm trong Saleor. Admin muốn gỡ khỏi catalog Saleor cần đặt publication của từng sản phẩm hoặc dùng công cụ upstream có chủ đích. Không suy ra rằng một flag Store đã thay đổi mọi channel upstream.
 
-Lỗi: AUTH_REQUIRED, AUTH_FORBIDDEN, NOT_FOUND, VALIDATION_REQUIRED, VALIDATION_INVALID và lỗi upstream cho storeProducts. Thao tác hồ sơ dùng envelope Result; lỗi query dùng GraphQL errors. Xem [SELLER_ONBOARDING](#document-113), [PRODUCT_MANAGEMENT](#document-107) và [PRODUCT_PRESETS](#document-033).
+Lỗi: AUTH_REQUIRED, AUTH_FORBIDDEN, NOT_FOUND, VALIDATION_REQUIRED, VALIDATION_INVALID và lỗi upstream cho storeProducts. Thao tác hồ sơ dùng envelope Result; lỗi query dùng GraphQL errors. Xem [SELLER_ONBOARDING](#document-114), [PRODUCT_MANAGEMENT](#document-108) và [PRODUCT_PRESETS](#document-033).
 
 Manifest `stores.toml` đọc POLICY_STORES_NAME_MAX_LENGTH (template 150) và POLICY_STORES_TEXT_MAX_LENGTH (template 10000) từ `.env`. Đây là giới hạn riêng của profile Store, không tự thay đổi giới hạn sản phẩm.
 
@@ -49032,7 +50245,7 @@ Manifest `stores.toml` đọc POLICY_STORES_NAME_MAX_LENGTH (template 150) và P
 
 #### Trạng thái có revision và audit
 
-[STORE_STATUS](#document-119) mô tả setMyStoreAvailability, setStoreModerationStatus và owner/admin status history. StoreType có statusRevision; saveMyStore isActive và setStoreSuspended cũ cũng ghi audit khi đổi cờ, giữ quyền legacy được nêu riêng. Admin mở khóa giữ nguyên lựa chọn tạm nghỉ của owner.
+[STORE_STATUS](#document-120) mô tả setMyStoreAvailability, setStoreModerationStatus và owner/admin status history. StoreType có statusRevision; saveMyStore isActive và setStoreSuspended cũ cũng ghi audit khi đổi cờ, giữ quyền legacy được nêu riêng. Admin mở khóa giữ nguyên lựa chọn tạm nghỉ của owner.
 
 #### Phân trang thư mục công khai
 
@@ -49055,7 +50268,7 @@ Danh sách giữ visibility với stores cũ: store mở, không suspended, owne
 
 
 
-## document-118
+## document-119
 
 Source: `documents/modules/STORE_LOGOS.md`
 
@@ -49180,11 +50393,11 @@ Logo nằm trong database cxtra: backup/restore database bao gồm ảnh, không
 | PARAMETER_UNKNOWN / PARAMETER_TYPE / VALIDATION_REQUIRED | Input ngoài schema, sai kiểu/null hoặc thiếu bắt buộc |
 | INTERNAL_ERROR | DB/logic ngoài dự kiến; tra request ID, ảnh cũ giữ nguyên khi transaction rollback |
 
-Xem [STORES](#document-117) cho tên/mô tả/chính sách gian hàng và giới hạn pause/suspension với Saleor.
+Xem [STORES](#document-118) cho tên/mô tả/chính sách gian hàng và giới hạn pause/suspension với Saleor.
 
 
 
-## document-119
+## document-120
 
 Source: `documents/modules/STORE_STATUS.md`
 
@@ -49347,7 +50560,7 @@ VALIDATION_REQUIRED theo hợp đồng. Không có warning thành công riêng. 
 
 
 
-## document-120
+## document-121
 
 Source: `documents/modules/VIOLATION_REPORTS.md`
 
@@ -49530,11 +50743,11 @@ Case finding độc lập thao tác source. [BUYING_MESSAGE_MODERATION](#documen
 
 #### Đánh giá sản phẩm sau mua
 
-targetKind PRODUCT_REVIEW và PRODUCT_REPLY nhận ID nội dung đang công khai, với reason SPAM/ABUSE/PERSONAL_DATA/MISLEADING/OTHER. Không sao chép body/order/receipt/contact vào source_context. Quyết định hồ sơ không tự ẩn đánh giá; [PRODUCT_REVIEWS](#document-109) mô tả thao tác quản trị riêng. Actor/session/profile được kiểm lại sau public source read trước commit hồ sơ.
+targetKind PRODUCT_REVIEW và PRODUCT_REPLY nhận ID nội dung đang công khai, với reason SPAM/ABUSE/PERSONAL_DATA/MISLEADING/OTHER. Không sao chép body/order/receipt/contact vào source_context. Quyết định hồ sơ không tự ẩn đánh giá; [PRODUCT_REVIEWS](#document-110) mô tả thao tác quản trị riêng. Actor/session/profile được kiểm lại sau public source read trước commit hồ sơ.
 
 
 
-## document-121
+## document-122
 
 Source: `documents/modules/VNPAY_SANDBOX.md`
 
@@ -49644,11 +50857,11 @@ Module sandbox lưu attempt và xác thực callback, không thực hiện settl
 
 [COD_COLLECTIONS](#document-068) là sổ admin ghi nhận tiền mặt thực tế riêng. Sandbox SUCCEEDED không tạo bút toán thu tiền mặt hoặc xác minh collection; hai nguồn không được tự hợp nhất thành native paid.
 
-[PAYMENT_OVERVIEW](#document-102) hiển thị metadata/counts sandbox cạnh native/cash với isDemo=true và source availability riêng; không trả signed URL hoặc biến sandbox SUCCEEDED thành paid thật.
+[PAYMENT_OVERVIEW](#document-103) hiển thị metadata/counts sandbox cạnh native/cash với isDemo=true và source availability riêng; không trả signed URL hoặc biến sandbox SUCCEEDED thành paid thật.
 
 
 
-## document-122
+## document-123
 
 Source: `documents/modules/WALLET_ORDER_PAYMENTS.md`
 
@@ -49699,7 +50912,7 @@ Sau RELEASED, một complaint mới không tự đảo các entry hoặc trừ l
 
 #### Hủy và hoàn credit
 
-Hủy đơn dùng [ORDER_CANCELLATIONS](#document-097) và [ORDER_GOVERNANCE](#document-099), gồm đồng thuận buyer/seller và explicit native execution trước bàn giao. Operator thực thi đơn wallet cần thêm commerce.manage_wallet_payments bên cạnh quyền native cancellation hiện hành. Native metadata phải khớp FUZCAKE_WALLET; native charge, authorization, gift card, payment hoặc thông tin không đủ sẽ chặn xử lý.
+Hủy đơn dùng [ORDER_CANCELLATIONS](#document-098) và [ORDER_GOVERNANCE](#document-100), gồm đồng thuận buyer/seller và explicit native execution trước bàn giao. Operator thực thi đơn wallet cần thêm commerce.manage_wallet_payments bên cạnh quyền native cancellation hiện hành. Native metadata phải khớp FUZCAKE_WALLET; native charge, authorization, gift card, payment hoặc thông tin không đủ sẽ chặn xử lý.
 
 Sau native cancellation CONFIRMED, buyer dùng refundMyCanceledWalletOrder hoặc Admin dùng REFUND. Backend đọc lại native CANCELED và kiểm bản ghi OrderCancellationExecution vĩnh viễn của chính đơn đó. Bản ghi này chỉ được tạo sau kiểm đồng thuận và giữ riêng khi inquiry đã hết retention; xóa nội dung trao đổi không làm mất bằng chứng để trả credit. Chỉ có inquiry, Admin approval hoặc native CANCELED quan sát từ bên ngoài mà không có execution được xác nhận không đủ để tự hoàn.
 
@@ -49743,7 +50956,7 @@ Các writer khóa actor/participants theo ID trước order/payment và wallet t
 
 Task apps.core.tasks.settle_fuzcake_wallet_orders chạy trong queue cxtra theo lịch 60 giây. Một lượt quét tối đa batch_size; cursor có mốc cuối của lượt để đơn mới đến liên tục không khiến các khoản cũ bị bỏ qua. Khoản chưa giao hoặc cần xem xét không chặn việc quét các khoản sau. Không có thông báo thành công khi một khoản còn bị chặn.
 
-Có thể gọi một batch bằng management command settle_fuzcake_wallet_orders trong backend đã cấu hình, ví dụ `python manage.py settle_fuzcake_wallet_orders` từ thư mục backend. Command trả số scanned/released/blocked, không in tài khoản, balance hoặc nội dung riêng. Không chạy lệnh này trên deployment để thử một thay đổi source; kiểm bằng database thử riêng theo TESTING.
+Có thể gọi một batch bằng management command settle_fuzcake_wallet_orders trong backend đã cấu hình, ví dụ `python manage.py settle_fuzcake_wallet_orders` từ thư mục backend. Command trả số scanned/released/blocked, không in tài khoản, balance hoặc nội dung riêng. Không chạy lệnh này trên deployment để thử một thay đổi source; dùng database thử riêng.
 
 AUTO_RELEASE_ENABLED=false tắt quét tự động. ENABLED=false chặn checkout wallet mới, nhưng không bỏ khoản giữ hoặc chặn owner/Admin hoàn tất khoản cũ đủ điều kiện; read/replay vẫn dùng được khi profile fuzcake còn bật. FUZCAKE_ENABLED=false tắt dịch vụ credit fuzcake và chặn persona theo quy tắc danh tính; dữ liệu được giữ để đối soát khi bật lại, không đổi thành bank funds hoặc xóa số dư.
 
@@ -49783,11 +50996,94 @@ placeMyWalletOrder nhận auctionOfferId tùy chọn. Bỏ qua dùng giỏ thư�
 
 Trong durable intent, phần bảo đảm đấu giá chuyển sang khoản giữ của đơn. Nếu chưa rõ kết quả native, phần dư hạn mức tiếp tục được bảo toàn. Khi từ chối đã biết, khôi phục đúng bảo đảm cũ. Khi đã chứng minh order và seller slice, giải tỏa phần dư, giữ tổng tiền đơn. Kết quả không được suy từ timeout hoặc paid flag chung.
 
-Projection payment có platformFee và sellerAmount mô tả số tiền đã thỏa thuận, đều là Money có currency. platformFeeCollected chỉ true khi ledger đã ghi thu phí tại quyết toán. Đơn thường có platformFee=0. Hoàn toàn bộ đơn đấu giá đã hủy không thu phí chưa quyết toán. Tranh chấp từ offer còn chặn giải ngân sau khi order được tìm lại. Xem [đấu giá và SCO](#document-095) về policy, bằng chứng, consent và đối chiếu native stock.
+Projection payment có platformFee và sellerAmount mô tả số tiền đã thỏa thuận, đều là Money có currency. platformFeeCollected chỉ true khi ledger đã ghi thu phí tại quyết toán. Đơn thường có platformFee=0. Hoàn toàn bộ đơn đấu giá đã hủy không thu phí chưa quyết toán. Tranh chấp từ offer còn chặn giải ngân sau khi order được tìm lại. Xem [đấu giá và SCO](#document-096) về policy, bằng chứng, consent và đối chiếu native stock.
+
+[WALLET_STATEMENT](#document-124) cung cấp lịch sử credit và các khoản giữ theo ví, gồm liên kết order/auction/offer/SCO và đối soát local chỉ đọc; quyền xem sổ tiền không cấp quyền quản lý shop hoặc thực hiện quyết định thanh toán.
 
 
 
-## document-123
+## document-124
+
+Source: `documents/modules/WALLET_STATEMENT.md`
+
+
+### Sổ giao dịch, nghĩa vụ và đối soát credit
+
+Các API này đọc ví credit fuzcake của tài khoản đang đăng nhập. Seller và Admin cũng có ví Customer riêng; role Admin không mở ví của người khác qua đường owner. Credit là dữ liệu thử nghiệm VND, không đổi ra tiền thật. Nạp dùng [FUZCAKE_WALLET](#document-078), thanh toán dùng [WALLET_ORDER_PAYMENTS](#document-123), bảo đảm và SCO dùng [MARKETPLACE_AUCTIONS](#document-096).
+
+GET không tạo entry, consent, receipt, activity hoặc notification; không gọi Saleor, chuyển tiền, tự hoàn khoản giữ hay sửa sai lệch. Backend khóa danh tính hiện hành rồi Wallet, cùng thứ tự với các writer. Các SELECT trong một request được bảo vệ bởi khóa Wallet; chúng không là snapshot toàn bộ marketplace hoặc chứng nhận trạng thái ngân hàng/native.
+
+#### Đường truy cập và tham số
+
+Tiền tố là `/api/fuzcake/wallet/`. Mọi response riêng tư dùng Cache-Control private/no-store và có ownerScope của ví hiện tại. Không nhận user, wallet, role hoặc native order ID để chọn tài khoản. Mọi query parameter phải thuộc bảng và chỉ xuất hiện một lần; chuỗi trống, `null` dạng chuỗi hoặc tên không hỗ trợ bị từ chối.
+
+| Đường GET | Tham số tùy chọn | Kết quả |
+|---|---|---|
+| `transactions/` | first, cursor, kind | items, totalCount, hasNextPage, nextCursor. |
+| `transactions/<entryId>/` | Không | Một giao dịch thuộc chính ví. |
+| `obligations/` | first, cursor, kind, side, status | Danh sách nghĩa vụ và metadata phân trang. |
+| `obligations/<kind>/<id>/` | first, cursor, side | obligation và events có items/totalCount/hasNextPage/nextCursor riêng. |
+| `reconciliation/` | Không | Số dư, tổng sổ, tổng nghĩa vụ, sai lệch và kết luận local. |
+
+| Trường | Kiểu, mặc định và giới hạn |
+|---|---|
+| first | Số nguyên dương dạng chữ số ASCII; bỏ qua dùng FUZCAKE_WALLET_STATEMENT_PAGE_SIZE. Không vượt giá trị cấu hình. |
+| cursor | Chuỗi ký số do server trả, 1..2048 ký tự. Bỏ qua bắt đầu trang đầu. Bind ownerScope, endpoint, nguồn chi tiết và toàn bộ bộ lọc. Không tự tạo hoặc dùng lại khi đổi tài khoản/bộ lọc. |
+| entryId/id | ID nguyên local của entry/payment/hold tương ứng; không phải UUID offer hoặc native ID. ID không thuộc ví trả NOT_FOUND. |
+| kind của transactions | OPENING_CREDIT, TOPUP, ORDER_DEBIT, ORDER_CREDIT, AUCTION_COMPENSATION_DEBIT, AUCTION_COMPENSATION_CREDIT, UNCLASSIFIED; bỏ qua đọc tất cả. |
+| kind của obligations | ORDER mặc định hoặc AUCTION. Trong URL chi tiết là bắt buộc. |
+| side | BUYER mặc định hoặc SELLER. AUCTION chỉ nhận BUYER: đây là phần giữ trong ví bidder. SELLER đọc các payment có ví nhận lịch sử là chính ví của mình. |
+| status | Với ORDER: RESERVED, HELD, VOIDED, REFUNDED, RELEASED. Với AUCTION: HELD khi amount lớn hơn 0, RELEASED khi bằng 0. Bỏ qua đọc tất cả. |
+
+Mới nhất theo ID trước; count tính trên toàn bộ scope/bộ lọc trước cursor, không là số dòng của trang. Metadata cuối trang không đồng nghĩa dữ liệu bị khóa qua nhiều request; có giao dịch mới thì count có thể đổi. Cursor trang chi tiết không được dùng cho nghĩa vụ khác. Tiền là chuỗi Decimal VND, có dấu đối với entry; không dùng float.
+
+Ví dụ: `GET /api/fuzcake/wallet/obligations/?kind=AUCTION&status=HELD&first=20` giải thích khoản đang giữ cho đấu giá. Dùng id trả về với `GET /api/fuzcake/wallet/obligations/AUCTION/12/` để đọc các lần thay đổi. Không dùng `first=0`, `side=SELLER` với AUCTION hoặc cursor từ ví khác.
+
+#### Giao dịch và nguồn
+
+Mỗi entry có id/reference/amount/currency/createdAt/kind/topup/source. Chỉ TOPUP trả topup với snapshot biên nhận đã lưu. source là null cho opening hoặc entry chưa phân loại; với nguồn hợp lệ chỉ trả các tham chiếu local thuộc nghĩa vụ của ví.
+
+| Loại | Ý nghĩa và source |
+|---|---|
+| OPENING_CREDIT | Entry không có binding nghiệp vụ, reference canonical chính xác opening-credit, tiền không âm; không suy từ mọi entry dương. |
+| TOPUP | Quan hệ WalletTopup COMPLETED cùng ví và đúng amount; source.type=TOPUP cùng reference UUID. |
+| ORDER_DEBIT / ORDER_CREDIT | Quan hệ payment RELEASED đúng ví buyer/seller và đúng amount. Credit Seller trừ phí platform đã có ledger. source.type=ORDER, paymentId/orderId; auctionId/offerId/offerKind nếu đơn có binding đấu giá. |
+| AUCTION_COMPENSATION_DEBIT / AUCTION_COMPENSATION_CREDIT | Quan hệ quyết định COMPENSATE đúng bên, đúng amount; source.type=AUCTION cùng auctionId/offerId/offerKind/decisionId. Không trả nội dung evidence hoặc lý do riêng tư của quyết định. |
+| UNCLASSIFIED | Entry không có nguồn được chứng minh, binding nhiều nguồn hoặc binding/amount/chủ ví không khớp. Không đổi nhãn thành opening/topup/payment để che thiếu chứng cứ. |
+
+Không phân loại bằng tiền tố wallet-order hoặc auction-review. Một reference trông giống payment nhưng thiếu quan hệ vẫn là UNCLASSIFIED. Đường GET ví gốc tiếp tục có transactions/nextBefore và giới hạn 50 dòng để tương thích; entry được phân loại bằng cùng logic, thêm id/source. Mở chi tiết từng nghĩa vụ dùng API này; không suy quyền điều khiển đơn hoặc gian hàng từ quyền xem lịch sử tiền.
+
+#### Khoản giữ và lịch sử xử lý
+
+ORDER trả id/kind/side/status/amount/heldAmount/currency/orderId, liên kết auction/offer nếu có, revision, releaseReviewRequired và createdAt/updatedAt/completedAt. completedAt là null khi chưa kết thúc. platformFee/sellerAmount thể hiện khoản phí và phần Seller theo đơn; platformFeeCollected chỉ true khi có ledger thu phí. RESERVED/HELD giữ amount trong ví buyer; SELLER có heldAmount=0 vì khoản đó chưa vào ví Seller. VOIDED/REFUNDED/RELEASED có heldAmount=0. Event chỉ trả id/revision/status/kind/createdAt, không trả số dư kiểm toán của bên khác hoặc actor riêng tư.
+
+AUCTION trả id/kind/side/status/amount/heldAmount/currency/auctionId/auctionStatus/creditPolicy, createdAt/updatedAt của event đầu/cuối hoặc null nếu thiếu, cùng offerId/offerKind/offerStatus nếu có offer của chính bidder. releaseReviewRequired phản ánh cờ review/dispute của offer. Event trả id/previousAmount/amount/createdAt của phần giữ này, không trả aggregate walletHeld. Amount bằng 0 giữ lịch sử giải tỏa; không xóa nghĩa vụ để làm số dư trông khớp.
+
+Khi khoản bảo đảm chuyển sang đơn, phần giữ của auction giảm và payment tăng trong cùng giao dịch. Với hạn mức dư và native UNKNOWN, phần dư vẫn ở auction còn tiền đơn ở RESERVED; tổng đối soát cộng cả hai, không tính nguyên hạn mức cũ lần nữa. GET không gọi native reconcile hoặc kết luận UNKNOWN thất bại. Hoàn đơn chưa giải ngân giải tỏa phần giữ và có event REFUNDED; không cộng một entry dương lần hai vì balance chưa bị trừ. Xem hợp đồng thanh toán để thực hiện hủy/hoàn/giải ngân đúng quyền và căn cứ.
+
+#### Đối soát local
+
+reconciliation trả status MATCHED hoặc REVIEW_REQUIRED, issues, currency=VND, testCredit=true, nativeVerified=false và observedAt. Các trường tiền balance/ledgerBalance/balanceDifference, heldBalance/obligationHeldBalance/heldDifference, orderHeldBalance/auctionHeldBalance đều là chuỗi Decimal. Có transactionCount/unclassifiedCount và activeOrderCount/activeAuctionCount.
+
+- ledgerBalance là tổng toàn bộ WalletEntry, không chỉ trang đang xem. balanceDifference bằng balance trừ tổng sổ.
+- orderHeldBalance là tổng payment của ví buyer ở RESERVED/HELD; auctionHeldBalance là tổng AuctionCreditHold dương của ví. heldDifference bằng heldBalance trừ hai tổng này.
+- BALANCE_MISMATCH, HELD_MISMATCH hoặc UNCLASSIFIED_ENTRIES yêu cầu đối chiếu nguồn/binding và bản backup tương ứng. Không tự cộng bù, sửa balance hoặc giải phóng khoản UNKNOWN.
+
+MATCHED chỉ có nghĩa các phép đối chiếu local trên khớp và entry có nguồn hợp lệ. Nó không xác nhận stock, việc giao hàng, native payment hoặc tiền thật. Không dựa vào kết quả này để bỏ consent, dispute latch hoặc điều kiện giải ngân. Phép tính đọc toàn bộ sổ/nghĩa vụ của một ví; chi phí tăng theo lịch sử, không dựa vào trang đầu để giảm sai lệch giả.
+
+Operator có thể chạy `python manage.py check_fuzcake_wallets --batch-size 50 --after-id 0` từ backend đã cấu hình. Command chỉ đọc từng batch, khóa User rồi Wallet; không seed, sửa hoặc gọi provider. JSON chỉ có scanned/matched/reviewRequired/hasNextPage/nextAfterId/source/nativeVerified. Dùng nextAfterId làm --after-id cho batch tiếp; một ví lệch không làm bỏ qua các ví khác. batch-size 1..100, mặc định theo page size; after-id 0..2^63-1. Không có ví tiếp thì nextAfterId=null. Đây là quyền operator có môi trường backend, không phải Admin bypass qua HTTP. Command vẫn đọc được khi profile tắt để phục vụ đối soát dữ liệu đã có; HTTP giữ gate fuzcake.
+
+#### Cấu hình, lỗi và nâng cấp
+
+FUZCAKE_WALLET_STATEMENT_PAGE_SIZE mặc định 50, từ 1 đến 100, khai báo ở hai template. Backend từ chối cấu hình sai lúc nạp. Setup chỉ áp giá trị profile được khai báo, giữ override runtime khi bỏ qua và từ chối giá trị sai trước thay file; thay page size cần backend nạp lại cấu hình. Không sửa env thật hoặc chạy setup chỉ để xem sổ.
+
+Tắt top-up/checkout mới không chặn đọc nghĩa vụ cũ khi profile còn bật. FUZCAKE_ENABLED=false chặn HTTP ví; identity/session/active được kiểm lại theo backend chung. AUTH_REQUIRED trả 401, NOT_FOUND 404, VALIDATION_INVALID 400. Phương thức ghi trả 405. POST nạp vẫn có CSRF và walletScope theo hợp đồng riêng; GET statement không cấp capability ghi.
+
+Cập nhật source, cấu hình bổ sung và khởi động process cùng phiên bản. Không có migration hoặc backfill tài chính, không dựng event quá khứ hoặc đổi tên reference cũ. Giữ database/activity/media theo [DATABASE_GUIDE](#document-018). Giao diện và provider khác tích hợp những API này theo scope riêng; các route đọc credit không thực hiện thanh toán nhiều shop, hoàn một phần, đổi/trả sau giải ngân hoặc đổi credit ra tiền thật.
+
+
+
+## document-125
 
 Source: `documents/modules/WAREHOUSE.md`
 
@@ -49833,7 +51129,7 @@ lại phí theo ngày đã dùng. Kho hết hạn vẫn giữ thẻ, không tự
 | Actor | Quyền |
 |---|---|
 | Active owner | Offer, own holdings/history, đồng ý lưu kho, xin/hủy gia hạn, yêu cầu rút và xác nhận nhận lại |
-| Active ADMIN + warehouse.view_storage | Đọc danh sách/chi tiết/audit riêng; không truy cập hồ sơ của chính mình qua staff API |
+| Active ADMIN + warehouse.view_storage | Đọc danh sách/chi tiết/audit riêng; self scope chỉ theo ngoại lệ fuzcake/grant ở mục GradeSubmit |
 | Active ADMIN + warehouse.manage_storage | RECEIVE/REJECT_INTAKE/READY_FOR_RELEASE/HAND_OVER và duyệt/từ chối extension của người khác |
 
 Role/staff/quyền grading hoặc shipment không thay hai permission kho. Migration không tự cấp quyền.
@@ -49998,9 +51294,13 @@ OPERATION_ACK_REQUIRED, VALIDATION_INVALID và CONFLICT giữ registry chung. Tr
 
 Bootstrap đã xác nhận bật toàn bộ dependency grading/manual storage và tạo gói grading mẫu. Người dùng tạo grading submission, hoàn tất nhận/kết quả qua operator thực tế, chọn HOLD rồi request storage từ submission RESULT_CONFIRMED. Storage là safekeeping sau grading, theo dõi điều khoản/intake/custody/release; UI có mô tả và link đến Grading. Không tự tạo physical custody.
 
+#### GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](#document-079) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 
-## document-124
+
+## document-126
 
 Source: `documents/references/SOURCE_REQUIREMENTS.md`
 
@@ -50604,7 +51904,7 @@ Tiêu chí lựa chọn: Theo trạng thái: Thực hiện = Đã tích; FE = Kh
 
 
 
-## document-125
+## document-127
 
 Source: `frontend-fuzcake-v1/BRAND_LIBRARY.md`
 
@@ -50643,7 +51943,7 @@ Do not point the page at a static fixture to hide backend errors. Loading, unava
 
 #### Additional modules
 
-`/wallet` provides the Fuzcake wallet module. `/policies` provides public versioned policy documents; `/register` and `/sign-in` provide Customer registration and account access. Read [LEGAL_POLICIES](#document-093) before upgrading an existing deployment: publication is required before new registrations, and older registration clients need the mandatory publication ID. Account security routes `/verify-email`, `/forgot-password`, `/reset-password` and `/account/security` use the [account access contract](#document-050). They do not start email or password writes on page load. The new routes do not change the package marketplace-readiness gate.
+`/wallet` provides the Fuzcake wallet module. `/policies` provides public versioned policy documents; `/register` and `/sign-in` provide Customer registration and account access. Read [LEGAL_POLICIES](#document-094) before upgrading an existing deployment: publication is required before new registrations, and older registration clients need the mandatory publication ID. Account security routes `/verify-email`, `/forgot-password`, `/reset-password` and `/account/security` use the [account access contract](#document-050). They do not start email or password writes on page load. The new routes do not change the package marketplace-readiness gate.
 
 `BRAND_UI_SCREENSHOTS`, `POLICY_UI_SCREENSHOTS` and `WALLET_UI_SCREENSHOTS` select alternate screenshot directories for browser regressions, so historical visual evidence need not be overwritten. The wallet and policy browser runners must be invoked through their isolated Django test cases.
 
@@ -50678,7 +51978,7 @@ The browser runner uses Chromium from PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, `/usr
 
 
 
-## document-126
+## document-128
 
 Source: `fuzcake-data/ACCOUNT_TYPES.md`
 
@@ -50707,15 +52007,15 @@ With fuzcake enabled, public registration requires an email and creates a Custom
 
 Prepared personas retain their IDs, passwords, roles, stores and wallet bindings on setup reruns. A newly registered person does not become one of those personas or receive their opening credit. Reading this account description does not create an account, consent, contact verification or an external identity binding. Without the fuzcake profile, fuzzy-pancake keeps its ordinary configurable account registration and a generic platform-account label.
 
-See [the account contract](#document-049) and [the identity boundary](#document-104) for implementation details and the distinction between local identity and optional federation.
+See [the account contract](#document-049) and [the identity boundary](#document-105) for implementation details and the distinction between local identity and optional federation.
 
 #### Rights and reuse
 
-The original descriptor and fictional persona annotations belong to rango-udi and are covered by the collection's CC BY 4.0 license (`fuzcake-data/LICENSE`) and [attribution](#document-127). Keep credit and describe changes when adapting them. This license does not grant access to a running account service or a person's data. Third-party authentication software, icons, fonts and any future identity provider retain their own terms.
+The original descriptor and fictional persona annotations belong to rango-udi and are covered by the collection's CC BY 4.0 license (`fuzcake-data/LICENSE`) and [attribution](#document-129). Keep credit and describe changes when adapting them. This license does not grant access to a running account service or a person's data. Third-party authentication software, icons, fonts and any future identity provider retain their own terms.
 
 
 
-## document-127
+## document-129
 
 Source: `fuzcake-data/ATTRIBUTION.md`
 
@@ -50736,7 +52036,7 @@ List third-party card, icon and font notices separately. Do not credit rango-udi
 
 
 
-## document-128
+## document-130
 
 Source: `fuzcake-data/BRANDS.md`
 
@@ -50879,7 +52179,7 @@ Display typeface: Archivo Black. Palette: #273C75 and #FF805A. Official icon: [L
 
 
 
-## document-129
+## document-131
 
 Source: `fuzcake-data/DESCRIPTION.md`
 
@@ -50888,18 +52188,18 @@ Source: `fuzcake-data/DESCRIPTION.md`
 
 Fuzcake Universe is a reusable collection of fictional people, addresses, financial brands and delivery brands owned by [rango-udi](https://github.com/rango-udi). It supplies meaningful content for prototypes, demonstrations and applications without claiming that a fictional provider is connected to a bank or carrier. The project consuming the collection chooses its platform name and sector; TCG is one consuming profile.
 
-The original material is available under CC BY 4.0 (`fuzcake-data/LICENSE`). Keep the [attribution](#document-127) when reusing or adapting it. Project software retains its own license.
+The original material is available under CC BY 4.0 (`fuzcake-data/LICENSE`). Keep the [attribution](#document-129) when reusing or adapting it. Project software retains its own license.
 
 #### Collection layout
 
 - Brand catalog (`fuzcake-data/catalog/brands.json`): eleven stable brand IDs, names, individual English descriptions, specialties, taglines, palettes, official icon references, proposed display typefaces and detailed identity briefs.
 - Payment source cards (`fuzcake-data/catalog/payment-methods.json`): three bank-card identities and four wallet identities with fictional holders and short display endings; no real payment credentials. The consuming setup binds each created source to its proper account.
-- [Account types](#document-126): the fuzcake email account identity, its separation from platform roles and its optional shared-sign-in direction; machine-readable descriptor (`fuzcake-data/catalog/account-types.json`).
+- [Account types](#document-128): the fuzcake email account identity, its separation from platform roles and its optional shared-sign-in direction; machine-readable descriptor (`fuzcake-data/catalog/account-types.json`).
 - Personas (`fuzcake-data/catalog/personas.json`): the 200 fictional people in the approved requirements; no passwords, bank credentials or consent records.
 - Addresses (`fuzcake-data/catalog/addresses.json`): six coherent fictional address identities, including Tophat Street and Fuzzy Future Street; each consuming app maps the fields its address system requires.
-- [Brand guide](#document-128) and [design guide](#document-130): composition, distinct brand character and accessible usage.
-- [Reusable namecards](#document-131): eleven original PNG compositions, renderer hashes and attribution.
-- [Provenance](#document-132): boundaries between original material, card references, official icons and fonts.
+- [Brand guide](#document-130) and [design guide](#document-132): composition, distinct brand character and accessible usage.
+- [Reusable namecards](#document-133): eleven original PNG compositions, renderer hashes and attribution.
+- [Provenance](#document-134): boundaries between original material, card references, official icons and fonts.
 
 #### Reuse and runtime separation
 
@@ -50913,11 +52213,11 @@ In fuzzy-pancake with the fuzcake profile enabled, the read-only API at `GET /ap
 
 #### Fictional experience policies
 
-catalog/policies.json (`fuzcake-data/catalog/policies.json`) contains eight original English policy texts by rango-udi, covered by this collection’s CC BY 4.0 license and [attribution](#document-127). They explain the Fuzcake experience and its current limits. They are not legal advice or reviewed terms for a live commercial deployment. Reuse requires adapting the text to the actual service and preserving credit; reading or distributing the source does not record anyone’s acceptance. Runtime publication and immutable acceptance records belong to the consuming installation, not to this reusable dataset.
+catalog/policies.json (`fuzcake-data/catalog/policies.json`) contains eight original English policy texts by rango-udi, covered by this collection’s CC BY 4.0 license and [attribution](#document-129). They explain the Fuzcake experience and its current limits. They are not legal advice or reviewed terms for a live commercial deployment. Reuse requires adapting the text to the actual service and preserving credit; reading or distributing the source does not record anyone’s acceptance. Runtime publication and immutable acceptance records belong to the consuming installation, not to this reusable dataset.
 
 
 
-## document-130
+## document-132
 
 Source: `fuzcake-data/DESIGN_GUIDE.md`
 
@@ -50944,7 +52244,7 @@ Display the specialty where space is limited and make the full description avail
 
 
 
-## document-131
+## document-133
 
 Source: `fuzcake-data/NAMECARDS.md`
 
@@ -50953,7 +52253,7 @@ Source: `fuzcake-data/NAMECARDS.md`
 
 #### Contents
 
-The namecard manifest (`fuzcake-data/assets/namecards/manifest.json`) lists eleven original 1280 by 800 PNG compositions. Each has its own typography, palette, spacing and official icon. Original composition owner: rango-udi. Use the [collection attribution](#document-127) and CC BY 4.0 license (`fuzcake-data/LICENSE`); retain the separately supplied icon and font notices.
+The namecard manifest (`fuzcake-data/assets/namecards/manifest.json`) lists eleven original 1280 by 800 PNG compositions. Each has its own typography, palette, spacing and official icon. Original composition owner: rango-udi. Use the [collection attribution](#document-129) and CC BY 4.0 license (`fuzcake-data/LICENSE`); retain the separately supplied icon and font notices.
 
 Copy this collection with its assets and notices when reusing a card in another project. The images are informative brand identity faces, not payment cards with account credentials. They do not show real card numbers or authorize payments, shipping, account access or a change in provider configuration.
 
@@ -50983,7 +52283,7 @@ From frontend-fuzcake-v1, run `npm run export:namecards` with the Brand Library 
 
 
 
-## document-132
+## document-134
 
 Source: `fuzcake-data/PROVENANCE.md`
 
@@ -51012,7 +52312,7 @@ When finished original namecards or compositions are added, record their creator
 
 #### Fictional experience policies
 
-catalog/policies.json (`fuzcake-data/catalog/policies.json`) contains eight original English policy texts by rango-udi, covered by this collection’s CC BY 4.0 license and [attribution](#document-127). They explain the Fuzcake experience and its current limits. They are not legal advice or reviewed terms for a live commercial deployment. Reuse requires adapting the text to the actual service and preserving credit; reading or distributing the source does not record anyone’s acceptance. Runtime publication and immutable acceptance records belong to the consuming installation, not to this reusable dataset.
+catalog/policies.json (`fuzcake-data/catalog/policies.json`) contains eight original English policy texts by rango-udi, covered by this collection’s CC BY 4.0 license and [attribution](#document-129). They explain the Fuzcake experience and its current limits. They are not legal advice or reviewed terms for a live commercial deployment. Reuse requires adapting the text to the actual service and preserving credit; reading or distributing the source does not record anyone’s acceptance. Runtime publication and immutable acceptance records belong to the consuming installation, not to this reusable dataset.
 
 
 [Navigation](NAVIGATION.md)

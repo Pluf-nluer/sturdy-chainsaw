@@ -313,6 +313,20 @@ Defaults below come from the template, not the running environment. The server v
 | `grading_guide.max_validity_days` | `POLICY_GRADING_GUIDE_MAX_VALIDITY_DAYS` | `90` |
 | `grading_guide.currencies` | `POLICY_GRADING_GUIDE_CURRENCIES` | `VND,USD,EUR` |
 
+## grading_journey
+
+| Policy key | Environment variable | Template default |
+|---|---|---|
+| `grading_journey.enabled` | `POLICY_GRADING_JOURNEY_ENABLED` | `false` |
+| `grading_journey.fuzcake_delegation_enabled` | `POLICY_GRADING_JOURNEY_FUZCAKE_DELEGATION_ENABLED` | `false` |
+| `grading_journey.page_size` | `POLICY_GRADING_JOURNEY_PAGE_SIZE` | `20` |
+| `grading_journey.max_events` | `POLICY_GRADING_JOURNEY_MAX_EVENTS` | `500` |
+| `grading_journey.max_affected` | `POLICY_GRADING_JOURNEY_MAX_AFFECTED` | `50` |
+| `grading_journey.lookback_days` | `POLICY_GRADING_JOURNEY_LOOKBACK_DAYS` | `365` |
+| `grading_journey.text_max_length` | `POLICY_GRADING_JOURNEY_TEXT_MAX_LENGTH` | `2000` |
+| `grading_journey.detail_retention_days` | `POLICY_GRADING_JOURNEY_DETAIL_RETENTION_DAYS` | `365` |
+| `grading_journey.cleanup_batch_size` | `POLICY_GRADING_JOURNEY_CLEANUP_BATCH_SIZE` | `100` |
+
 ## grading_listings
 
 | Policy key | Environment variable | Template default |

@@ -2,7 +2,7 @@
 
 # Documentation index
 
-132 product documents are listed below. FUZZY_PANCAKE_DOCUMENTATION.md consolidates their current contracts and guides. Generated entry points live inside the fuzzy-pancake source root.
+134 product documents are listed below. FUZZY_PANCAKE_DOCUMENTATION.md consolidates their current contracts and guides. Generated entry points live inside the fuzzy-pancake source root.
 
 ## Module contracts
 
@@ -36,6 +36,7 @@
 - [documents/modules/FUZCAKE_CATALOG_IMPORT.md](<documents/modules/FUZCAKE_CATALOG_IMPORT.md>)
 - [documents/modules/FUZCAKE_DELIVERY.md](<documents/modules/FUZCAKE_DELIVERY.md>)
 - [documents/modules/FUZCAKE_WALLET.md](<documents/modules/FUZCAKE_WALLET.md>)
+- [documents/modules/GRADESUBMIT.md](<documents/modules/GRADESUBMIT.md>)
 - [documents/modules/GRADING_BATCHES.md](<documents/modules/GRADING_BATCHES.md>)
 - [documents/modules/GRADING_CASES.md](<documents/modules/GRADING_CASES.md>)
 - [documents/modules/GRADING_LISTINGS.md](<documents/modules/GRADING_LISTINGS.md>)
@@ -80,6 +81,7 @@
 - [documents/modules/VIOLATION_REPORTS.md](<documents/modules/VIOLATION_REPORTS.md>)
 - [documents/modules/VNPAY_SANDBOX.md](<documents/modules/VNPAY_SANDBOX.md>)
 - [documents/modules/WALLET_ORDER_PAYMENTS.md](<documents/modules/WALLET_ORDER_PAYMENTS.md>)
+- [documents/modules/WALLET_STATEMENT.md](<documents/modules/WALLET_STATEMENT.md>)
 - [documents/modules/WAREHOUSE.md](<documents/modules/WAREHOUSE.md>)
 
 ## Frontend documentation

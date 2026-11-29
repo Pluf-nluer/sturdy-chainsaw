@@ -941,6 +941,232 @@ query AdminFuzcakeDeliverySummary {
 }
 ```
 
+## adminGradeSubmitCommand
+
+`query` → `GradeSubmitCommandProof!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `clientReference` | `UUID!` | req | `—` |  |
+
+```graphql
+query AdminGradeSubmitCommand($clientReference: UUID!) {
+  adminGradeSubmitCommand(clientReference: $clientReference) {
+    commandId
+    operation
+    capacity
+    affected
+    createdAt
+  }
+}
+```
+
+## adminGradeSubmitHistory
+
+`query` → `AdminGradeSubmitHistory!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `submissionId` | `ID!` | req | `—` |  |
+| `first` | `Int` | opt | `—` |  |
+| `beforeId` | `ID` | opt | `—` |  |
+
+```graphql
+query AdminGradeSubmitHistory($submissionId: ID!, $first: Int, $beforeId: ID) {
+  adminGradeSubmitHistory(
+    submissionId: $submissionId
+    first: $first
+    beforeId: $beforeId
+  ) {
+    items {
+      id
+      kind
+      milestone
+      revision
+      cardReferences
+      occurredAt
+      recordedAt
+      publicMessage
+      isRedacted
+      privateExpiresAt
+      sourceKind
+      sourceId
+      capacity
+      actorId
+      internalNote
+      reason
+      evidenceReference
+      before
+      after
+      source
+    }
+    totalCount
+    hasNextPage
+    endId
+  }
+}
+```
+
+## adminGradeSubmitJourney
+
+`query` → `GradeSubmitJourney!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `submissionId` | `ID!` | req | `—` |  |
+
+```graphql
+query AdminGradeSubmitJourney($submissionId: ID!) {
+  adminGradeSubmitJourney(submissionId: $submissionId) {
+    submissionId
+    submissionStatus
+    submissionRevision
+    revision
+    status
+    cards {
+      reference
+      milestone
+      currentMilestone
+      checkRequired
+      listingState
+      publicationObservedAt
+    }
+    completedAt
+    hasOpenCase
+    source
+    providerVerified
+  }
+}
+```
+
+## adminGradeSubmitJourneys
+
+`query` → `GradeSubmitPage!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `first` | `Int` | opt | `—` |  |
+| `cursor` | `String` | opt | `—` |  |
+| `status` | `String` | opt | `—` |  |
+| `packageCode` | `String` | opt | `—` |  |
+| `cardQuery` | `String` | opt | `—` |  |
+| `milestone` | `String` | opt | `—` |  |
+| `checkRequired` | `Boolean` | opt | `—` |  |
+| `outboundBatchId` | `ID` | opt | `—` |  |
+| `internationalReturnId` | `ID` | opt | `—` |  |
+| `ownerReturnId` | `ID` | opt | `—` |  |
+
+```graphql
+query AdminGradeSubmitJourneys($first: Int, $cursor: String, $status: String, $packageCode: String, $cardQuery: String, $milestone: String, $checkRequired: Boolean, $outboundBatchId: ID, $internationalReturnId: ID, $ownerReturnId: ID) {
+  adminGradeSubmitJourneys(
+    first: $first
+    cursor: $cursor
+    status: $status
+    packageCode: $packageCode
+    cardQuery: $cardQuery
+    milestone: $milestone
+    checkRequired: $checkRequired
+    outboundBatchId: $outboundBatchId
+    internationalReturnId: $internationalReturnId
+    ownerReturnId: $ownerReturnId
+  ) {
+    items {
+      submissionId
+      submissionStatus
+      submissionRevision
+      revision
+      status
+      cards {
+        reference
+        milestone
+        currentMilestone
+        checkRequired
+        listingState
+        publicationObservedAt
+      }
+      completedAt
+      hasOpenCase
+      source
+      providerVerified
+    }
+    totalCount
+    hasNextPage
+    nextCursor
+  }
+}
+```
+
+## adminGradeSubmitOwnerOffer
+
+`query` → `GenericScalar!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `submissionId` | `ID!` | req | `—` |  |
+| `kind` | `String!` | req | `—` |  |
+
+```graphql
+query AdminGradeSubmitOwnerOffer($submissionId: ID!, $kind: String!) {
+  adminGradeSubmitOwnerOffer(submissionId: $submissionId, kind: $kind)
+}
+```
+
+## adminGradeSubmitPreview
+
+`query` → `GradeSubmitPreview!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `scopeKind` | `String!` | req | `—` |  |
+| `scopeId` | `ID!` | req | `—` |  |
+| `milestone` | `String!` | req | `—` |  |
+| `kind` | `String` | def | `"MILESTONE"` |  |
+| `cardReferences` | `[String!]` | opt | `—` |  |
+
+```graphql
+query AdminGradeSubmitPreview($scopeKind: String!, $scopeId: ID!, $milestone: String!, $kind: String, $cardReferences: [String!]) {
+  adminGradeSubmitPreview(
+    scopeKind: $scopeKind
+    scopeId: $scopeId
+    milestone: $milestone
+    kind: $kind
+    cardReferences: $cardReferences
+  ) {
+    canRecord
+    previewDigest
+    scopeKind
+    scopeId
+    milestone
+    affected {
+      canRecord
+      blockers {
+        code
+        severity
+        field
+        message
+        params
+      }
+      submissionId
+      submissionRevision
+      journeyRevision
+      cardReferences
+    }
+  }
+}
+```
+
 ## adminGradingBatch
 
 `query` → `AdminGradingBatch!` · resolver: `apps.grading.batch_schema`.
@@ -4027,6 +4253,36 @@ query FeaturedProducts($first: Int, $after: String) {
 }
 ```
 
+## gradeSubmitConfig
+
+`query` → `GradeSubmitConfig!` · resolver: `apps.grading.journey_schema`.
+
+
+
+No arguments.
+
+```graphql
+query GradeSubmitConfig {
+  gradeSubmitConfig {
+    enabled
+    fuzcakeDelegationEnabled
+    pageSize
+    maxAffected
+    maxEvents
+    detailRetentionDays
+    lookbackDays
+    textMaxLength
+    milestones {
+      code
+      number
+      label
+      scopes
+    }
+    ownerOperations
+  }
+}
+```
+
 ## gradingBatchCandidates
 
 `query` → `BatchCandidatePage!` · resolver: `apps.grading.batch_schema`.
@@ -5959,6 +6215,140 @@ query MyFuzcakeDelivery($id: ID!) {
 }
 ```
 
+## myGradeSubmitHistory
+
+`query` → `GradeSubmitHistory!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `submissionId` | `ID!` | req | `—` |  |
+| `first` | `Int` | opt | `—` |  |
+| `beforeId` | `ID` | opt | `—` |  |
+
+```graphql
+query MyGradeSubmitHistory($submissionId: ID!, $first: Int, $beforeId: ID) {
+  myGradeSubmitHistory(
+    submissionId: $submissionId
+    first: $first
+    beforeId: $beforeId
+  ) {
+    items {
+      id
+      kind
+      milestone
+      revision
+      cardReferences
+      occurredAt
+      recordedAt
+      publicMessage
+      isRedacted
+      privateExpiresAt
+      sourceKind
+      sourceId
+      capacity
+    }
+    totalCount
+    hasNextPage
+    endId
+  }
+}
+```
+
+## myGradeSubmitJourney
+
+`query` → `GradeSubmitJourney!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `submissionId` | `ID!` | req | `—` |  |
+
+```graphql
+query MyGradeSubmitJourney($submissionId: ID!) {
+  myGradeSubmitJourney(submissionId: $submissionId) {
+    submissionId
+    submissionStatus
+    submissionRevision
+    revision
+    status
+    cards {
+      reference
+      milestone
+      currentMilestone
+      checkRequired
+      listingState
+      publicationObservedAt
+    }
+    completedAt
+    hasOpenCase
+    source
+    providerVerified
+  }
+}
+```
+
+## myGradeSubmitJourneys
+
+`query` → `GradeSubmitPage!` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `first` | `Int` | opt | `—` |  |
+| `cursor` | `String` | opt | `—` |  |
+| `status` | `String` | opt | `—` |  |
+| `packageCode` | `String` | opt | `—` |  |
+| `cardQuery` | `String` | opt | `—` |  |
+| `milestone` | `String` | opt | `—` |  |
+| `checkRequired` | `Boolean` | opt | `—` |  |
+| `outboundBatchId` | `ID` | opt | `—` |  |
+| `internationalReturnId` | `ID` | opt | `—` |  |
+| `ownerReturnId` | `ID` | opt | `—` |  |
+
+```graphql
+query MyGradeSubmitJourneys($first: Int, $cursor: String, $status: String, $packageCode: String, $cardQuery: String, $milestone: String, $checkRequired: Boolean, $outboundBatchId: ID, $internationalReturnId: ID, $ownerReturnId: ID) {
+  myGradeSubmitJourneys(
+    first: $first
+    cursor: $cursor
+    status: $status
+    packageCode: $packageCode
+    cardQuery: $cardQuery
+    milestone: $milestone
+    checkRequired: $checkRequired
+    outboundBatchId: $outboundBatchId
+    internationalReturnId: $internationalReturnId
+    ownerReturnId: $ownerReturnId
+  ) {
+    items {
+      submissionId
+      submissionStatus
+      submissionRevision
+      revision
+      status
+      cards {
+        reference
+        milestone
+        currentMilestone
+        checkRequired
+        listingState
+        publicationObservedAt
+      }
+      completedAt
+      hasOpenCase
+      source
+      providerVerified
+    }
+    totalCount
+    hasNextPage
+    nextCursor
+  }
+}
+```
+
 ## myGradingBatch
 
 `query` → `GradingBatch!` · resolver: `apps.grading.batch_schema`.
@@ -6773,6 +7163,25 @@ query MyGradingSubmissionHistory($id: ID!, $first: Int, $beforeId: ID) {
 ```graphql
 query MyGradingSubmissionProgress($submissionId: ID!) {
   myGradingSubmissionProgress(submissionId: $submissionId) {
+    journey {
+      submissionId
+      submissionStatus
+      submissionRevision
+      revision
+      status
+      cards {
+        reference
+        milestone
+        currentMilestone
+        checkRequired
+        listingState
+        publicationObservedAt
+      }
+      completedAt
+      hasOpenCase
+      source
+      providerVerified
+    }
     submissionId
     status
     revision

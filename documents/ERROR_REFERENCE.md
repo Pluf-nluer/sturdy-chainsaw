@@ -84,6 +84,10 @@ Stable machine codes are separate from translatable messages. ERROR rejects the 
 | `GRADING_CASE_UPDATE_LIMIT` | This case has reached its update limit. Contact the operator; closing the inquiry is still available. |
 | `GRADING_CURRENCY_MISMATCH` | Choose grading packages with the same currency. Currency conversion is not supported. |
 | `GRADING_INTAKE_POLICY_CHANGED` | The intake terms or receiving instructions have changed. A new request with explicit acceptance is required. |
+| `GRADING_JOURNEY_LIMIT` | This grading journey has reached its operational limit. |
+| `GRADING_JOURNEY_REVIEW_REQUIRED` | Resolve the outstanding inspection or support case before completing this journey. |
+| `GRADING_JOURNEY_SOURCE` | The recorded source does not prove this grading milestone. |
+| `GRADING_JOURNEY_STATE` | The milestone is not available from the current card progress. |
 | `GRADING_LISTING_EXPIRED` | Private grading listing request history has expired. |
 | `GRADING_LISTING_LIMIT` | The retained grading listing request limit has been reached. |
 | `GRADING_LISTING_STATE` | The source result, store or listing request does not allow this operation. |

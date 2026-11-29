@@ -14,6 +14,7 @@ Backend xử lý quyền marketplace, chủ gian hàng, đồng thuận, tranh c
 |---|---|
 | Credit fuzcake cho đơn một shop | Tổng đơn VND nguyên, giữ credit trước native create, phục hồi UNKNOWN, chuyển cho Seller đủ điều kiện và hoàn đủ sau hủy native trước bàn giao theo [WALLET_ORDER_PAYMENTS](modules/WALLET_ORDER_PAYMENTS.md). |
 | Đấu giá credit và SCO | PARTICIPATION, BID_TOTAL, PREFUNDED_LIMIT, native hold, consent của đúng người, review/bồi thường, order binding và phí nền tảng theo [MARKETPLACE_AUCTIONS](modules/MARKETPLACE_AUCTIONS.md). |
+| Sổ và đối soát credit | Giao dịch, từng khoản giữ, lịch sử đơn/đấu giá/SCO và kiểm tổng sổ local theo [WALLET_STATEMENT](modules/WALLET_STATEMENT.md); chỉ đọc, không sửa số dư hoặc xác nhận native/bank. |
 | COD | Đơn và nguồn thu tiền mặt do operator ghi nhận; native posting là thao tác có quyền, bằng chứng và gate riêng. Xem [COD_COLLECTIONS](modules/COD_COLLECTIONS.md) và [COD_NATIVE_POSTING](modules/COD_NATIVE_POSTING.md). |
 | Chuyển khoản do operator quản lý | Sổ custody/nghĩa vụ/quyết định cùng bằng chứng theo [HELD_TRANSFERS](modules/HELD_TRANSFERS.md); không tự gọi ngân hàng. |
 | VNPAY sandbox | Luồng thử riêng theo [VNPAY_SANDBOX](modules/VNPAY_SANDBOX.md); thành công sandbox không là native paid hoặc tiền đã chuyển. |
@@ -29,6 +30,10 @@ Phí Buyer của đấu giá có ledger riêng; không đồng nghĩa đã có h
 ## Các backend liên quan
 
 Quyền Buyer/Seller/Admin và lịch sử giao dịch áp dụng cho đơn, giao nhận, đánh giá sản phẩm, đấu giá và các hành trình grading/kho đã có hợp đồng. [DIRECT_MESSAGES](modules/DIRECT_MESSAGES.md) và [PRODUCT_MEDIA](modules/PRODUCT_MEDIA.md) mô tả file, quyền, cleanup và vòng đời riêng; TTL tin nhắn không áp sang media sản phẩm. Hướng dẫn đầy đủ được định tuyến qua [MODULE_REFERENCE](MODULE_REFERENCE.md).
+
+[GradeSubmit](modules/GRADESUBMIT.md) có 22 số bước, nhánh 16A/16B, lưu kho và hủy; mỗi thẻ giữ trạng thái riêng. Admin ghi quan sát thực tế theo scope hồ sơ/thẻ/lô/kiện sau preview tập ảnh hưởng, có revision, nonce, audit và lịch sử kiểm lại. Nghiệp vụ receipt/result/return/storage/listing vẫn là nguồn thực thi. Trả thẻ chỉ kết thúc sau owner confirmation, lưu kho sau RELEASED; nhánh đăng bán hoàn tất grading tại bàn giao draft và giữ quan sát công khai riêng, không hứa đã bán hoặc đã xác minh chứng chỉ.
+
+Admin của profile fuzcake chỉ được tự xử lý hoặc đại diện owner khi có grant, flags và Persona phù hợp; API riêng giữ chủ hồ sơ, người thao tác thật và các xác nhận canonical. Bootstrap không tự bật delegation hoặc tạo dữ liệu mẫu. GradeSubmit cần migration grading 0012 và notifications 0004; không backfill lịch sử cũ. Reverse grading 0012 từ chối khi đã có audit, nên phục hồi bằng backup được đối chứng thay vì xóa ledger. Giao diện GradeSubmit mới có phạm vi triển khai riêng với backend.
 
 Frontend mới, AI đánh giá ảnh/dự đoán PSA, cá nhân hóa, Google/Facebook, liên kết tài khoản, SMS thật, GIF/sticker và provider tiền thật không được suy là đã triển khai từ backend hoặc generated client. Grading thủ công và tìm kiếm giữ hợp đồng riêng, không phụ thuộc AI. Các phiên showcase mô phỏng vẫn giữ nguồn hư cấu, không được tự nâng thành consent hoặc native hold.
 

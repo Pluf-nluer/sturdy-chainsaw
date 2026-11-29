@@ -70,4 +70,8 @@ API backend hiện hành phục vụ POST /api/messages/uploads/ (multipart, ses
 
 Backend phục vụ POST /api/products/uploads/, POST /api/products/media/actions/, GET/HEAD /api/products/media/UUID/ và GET/POST /api/stores/ID/closure/. Các endpoint dùng cổng API hiện hành. Task maintain_product_media dùng worker hiện hành. Xem [PRODUCT_MEDIA](modules/PRODUCT_MEDIA.md).
 
+## GradeSubmit background cleanup
+
+GradeSubmit sử dụng API GraphQL hiện có, không thêm cổng web. Celery beat lên lịch `apps.core.tasks.prune_gradesubmit_events` mỗi 300 giây trên queue compatibility `cxtra`; worker xử lý bounded private-detail redaction. Giữ queue identifier khi nâng cấp. Có thể chạy management command riêng theo [SCRIPTS](../SCRIPTS.md).
+
 [Điều hướng tài liệu](../NAVIGATION.md)

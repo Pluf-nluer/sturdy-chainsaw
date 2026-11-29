@@ -16,6 +16,19 @@ def configure_fuzcake(root):
     current = read_env(path)
     lines = path.read_text().splitlines()
     values = workflow_updates(current)
+    for suffix in ('ENABLED','FUZCAKE_DELEGATION_ENABLED'):
+        key='POLICY_GRADING_JOURNEY_'+suffix
+        if key in source:
+            value=literal_value(source[key]).lower()
+            if value not in ('true','false'):raise ValueError(f'{key} must be true or false.')
+            values[key]=value
+    for suffix,minimum,maximum in (('PAGE_SIZE',1,100),('MAX_EVENTS',50,10000),('MAX_AFFECTED',1,100),('LOOKBACK_DAYS',1,3650),('TEXT_MAX_LENGTH',100,4000),('DETAIL_RETENTION_DAYS',1,3650),('CLEANUP_BATCH_SIZE',1,500)):
+        key='POLICY_GRADING_JOURNEY_'+suffix
+        if key in source:
+            try:value=int(literal_value(source[key]))
+            except ValueError:raise ValueError(f'{key} must be an integer.') from None
+            if not minimum<=value<=maximum:raise ValueError(f'{key} must be between {minimum} and {maximum}.')
+            values[key]=str(value)
     for suffix in ('ENABLED','UPLOADS_ENABLED'):
         key='POLICY_DIRECT_MESSAGING_'+suffix
         if key in source:
@@ -86,6 +99,7 @@ def configure_fuzcake(root):
             raise ValueError('POLICY_CARRIER_CHANGES_ENABLED must be true or false.')
         values['POLICY_CARRIER_CHANGES_ENABLED'] = flag
     for key,minimum,maximum in (
+        ('FUZCAKE_WALLET_STATEMENT_PAGE_SIZE',1,100),
         ('POLICY_CARRIER_CHANGES_PAGE_SIZE',1,100),
         ('POLICY_CARRIER_CHANGES_MAX_REQUESTS',1,100),
         ('POLICY_CARRIER_CHANGES_REASON_MAX_LENGTH',10,3000),

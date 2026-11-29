@@ -94,7 +94,8 @@ def topup_view(row):
 
 
 def snapshot(wallet, before=None):
-    entries = wallet.entries.select_related('topup','order_debit','order_credit','auction_compensation_debit','auction_compensation_credit').order_by('-id')
+    from .wallet_statement import entry_rows, entry_view
+    entries = entry_rows(wallet).order_by('-id')
     if before is not None:
         entries = entries.filter(pk__lt=before)
     batch = list(entries[:51])
@@ -103,9 +104,7 @@ def snapshot(wallet, before=None):
             'heldBalance': str(wallet.held_balance), 'currency': 'VND', 'testCredit': True,
             'topupEnabled': topup_enabled(), 'maxTopupAmount': str(settings.EXPERIENCE['FUZCAKE_WALLET_TOPUP_MAX_AMOUNT']),
             'pendingTopup': topup_view(draft) if draft else None,
-            'transactions': [{'reference': e.reference, 'amount': str(e.amount), 'currency': 'VND', 'createdAt': e.created_at.isoformat(),
-                              'kind': 'TOPUP' if getattr(e, 'topup', None) else 'ORDER_DEBIT' if getattr(e,'order_debit',None) else 'ORDER_CREDIT' if getattr(e,'order_credit',None) else 'AUCTION_COMPENSATION_DEBIT' if getattr(e,'auction_compensation_debit',None) else 'AUCTION_COMPENSATION_CREDIT' if getattr(e,'auction_compensation_credit',None) else 'OPENING_CREDIT',
-                              'topup': topup_view(e.topup) if getattr(e, 'topup', None) else None} for e in batch[:50]],
+            'transactions': [entry_view(e) for e in batch[:50]],
             'nextBefore': batch[49].pk if len(batch) > 50 else None}
 
 

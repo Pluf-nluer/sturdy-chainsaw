@@ -14,6 +14,7 @@ from apps.accounts.models import User, RateBucket
 from apps.accounts.services import require_user
 from apps.accounts.administration import identifier
 from apps.core.errors import DomainError, ErrorCode
+from apps.grading import access
 from . import services as guide
 from .models import ServicePackage, Submission, SubmissionEvent
 
@@ -127,10 +128,11 @@ def owned(request,id,review=False,lock=False):
     user=actor(request,lock=lock,review=review)
     rows=Submission.objects.select_for_update() if lock else Submission.objects
     if not review:
-        rows=rows.filter(owner=user)
+        rows=rows.filter(owner=access.owner(user))
     row=rows.filter(pk=identifier(id)).first()
     if row is None:
         raise DomainError(ErrorCode.NOT_FOUND,'id')
+    access.require_target(row)
     return user,row
 
 
@@ -143,7 +145,7 @@ def detail(request,id,review=False):
 def listing(request,review=False,status=None,**values):
     """List only the caller scope; reviewer access never follows from a role string alone."""
     user=actor(request,review=review)
-    rows=Submission.objects.all() if review else Submission.objects.filter(owner=user)
+    rows=Submission.objects.all() if review else Submission.objects.filter(owner=access.owner(user))
     if status is not None:
         if status not in STATUSES:
             guide.invalid('status')
@@ -191,7 +193,7 @@ def submit(request,client_reference,package_code,expected_package_revision,cards
     if accepted_terms is not True:
         raise DomainError(ErrorCode.GRADING_TERMS_REQUIRED,'acceptedTerms')
     normalized=normalize_cards(cards)
-    existing=Submission.objects.filter(owner=user,client_reference=reference).first()
+    existing=Submission.objects.filter(owner=access.owner(user),client_reference=reference).first()
     # Use original currency for retries, even if an operator subsequently changes the package.
     package=None if existing else ServicePackage.objects.select_for_update().filter(code=package_code).first()
     if not existing:
@@ -218,14 +220,15 @@ def submit(request,client_reference,package_code,expected_package_revision,cards
         raise DomainError(ErrorCode.GRADING_PACKAGE_INELIGIBLE,'cards',params={'reason':'MINIMUM_CARDS'})
     if package.maximum_declared_value is not None and any(Decimal(c['declared_value'])>package.maximum_declared_value for c in normalized):
         raise DomainError(ErrorCode.GRADING_PACKAGE_INELIGIBLE,'cards',params={'reason':'DECLARED_VALUE_EXCEEDED'})
-    if Submission.objects.filter(owner=user,status__in=['SUBMITTED','IN_REVIEW','READY_TO_SEND','RECEIPT_REVIEW','RECEIPT_DISPUTED','RECEIPT_CONFIRMED','BATCHED','SENT_TO_GRADER','AT_GRADER']).count()>=p['max_open_submissions']:
+    if Submission.objects.filter(owner=access.owner(user),status__in=['SUBMITTED','IN_REVIEW','READY_TO_SEND','RECEIPT_REVIEW','RECEIPT_DISPUTED','RECEIPT_CONFIRMED','BATCHED','SENT_TO_GRADER','AT_GRADER']).count()>=p['max_open_submissions']:
         raise DomainError(ErrorCode.GRADING_SUBMISSION_LIMIT)
     consume_budget(user)
     snapshot={key:(value.isoformat() if hasattr(value,'isoformat') else str(value) if isinstance(value,Decimal) else value)
               for key,value in guide.project(package).items()}
-    row=Submission.objects.create(owner=user,client_reference=reference,package=package,request_digest=digest,cards=normalized,
+    row=Submission.objects.create(owner=access.owner(user),client_reference=reference,package=package,request_digest=digest,cards=normalized,
         package_snapshot=snapshot,policy_snapshot=dict(terms_version=p['terms_version'],accepted_at=timezone.now().isoformat(),intake_instructions=p['intake_instructions'],
-        responsibility_notice=p['responsibility_notice'],cancellation_cutoff='READY_TO_SEND'),currency=unit,
+        responsibility_notice=p['responsibility_notice'],cancellation_cutoff='READY_TO_SEND',
+        **({'acceptance_capacity':access.acceptance_capacity()} if access.acceptance_capacity() else {})),currency=unit,
         fee_total=package.fee_per_card*len(normalized)+package.handling_fee)
     SubmissionEvent.objects.create(submission=row,actor=user,status=row.status,reason='USER_SUBMITTED',revision=row.revision)
     return project(row),True
@@ -250,7 +253,7 @@ def cancel(request,id,expected_revision):
 def review(request,id,expected_revision,status,reason,message=''):
     """Record an operator decision and owner-visible explanation, never physical receipt."""
     user,row=owned(request,id,review=True,lock=True)
-    if row.owner_id==user.pk:
+    if access.self_forbidden(user,row.owner_id):
         raise DomainError(ErrorCode.AUTH_FORBIDDEN)
     revision(row,expected_revision)
     if status not in REASONS or reason not in REASONS[status]:

@@ -183,6 +183,7 @@ SERVICE_VERSION = validate_version(os.environ.get("SERVICE_VERSION") or software
 # Administrative history cleanup is isolated from user activity collection.
 from celery.schedules import crontab
 CELERY_BEAT_SCHEDULE = {
+    'gradesubmit-detail-retention': {'task':'apps.core.tasks.prune_gradesubmit_events','schedule':300.0,'options':{'queue':'cxtra'}},
     'product-media-cleanup': {'task': 'apps.core.tasks.maintain_product_media', 'schedule': 300.0, 'options': {'queue': 'cxtra'}},
     'direct-media-cleanup': {'task':'apps.core.tasks.prune_direct_media','schedule':300.0,'options':{'queue':'cxtra'}},
     'credit-auction-deadlines': {'task':'apps.core.tasks.advance_credit_auction_deadlines','schedule':60.0,'options':{'queue':'cxtra'}},

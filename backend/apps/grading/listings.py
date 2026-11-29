@@ -14,6 +14,7 @@ from apps.accounts.models import User
 from apps.accounts.services import require_user
 from apps.accounts.administration import identifier
 from apps.core.errors import DomainError, ErrorCode
+from apps.grading import access
 from apps.core import provenance as pr
 from apps.catalog import management as catalog
 from apps.catalog.presets import CONDITIONS, LANGUAGES
@@ -35,7 +36,7 @@ def actor(request,permission=None,seller=False,lock=False):
     current=require_user(request);user=(User.objects.select_for_update() if lock else User.objects).get(pk=current.pk)
     if not user.is_active:raise DomainError(ErrorCode.AUTH_REQUIRED)
     if permission and (user.role!='ADMIN' or not user.has_perm('grading.'+permission)):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
-    if seller and user.role!='SELLER':raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    if seller and access.owner(user).role!='SELLER' and not access.fuzcake_operator(user,access.owner(user).pk):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
     if not config()['enabled']:raise DomainError(ErrorCode.FEATURE_DISABLED)
     return user
 
@@ -60,7 +61,7 @@ def source(submission,user):
 
 
 def store_for(user,lock=False):
-    if not user.is_active or user.role!='SELLER':raise DomainError(ErrorCode.GRADING_LISTING_STATE,'store')
+    if not user.is_active or user.role!='SELLER' and not access.fuzcake_operator(user,user.pk):raise DomainError(ErrorCode.GRADING_LISTING_STATE,'store')
     rows=Store.objects.select_for_update() if lock else Store.objects
     store=rows.filter(owner=user,is_active=True,is_suspended=False).first()
     if store is None:raise DomainError(ErrorCode.GRADING_LISTING_STATE,'store')
@@ -71,14 +72,14 @@ def terms():return dict(version=config()['terms_version'],notice=config()['terms
 
 
 def offer_digest(user,submission,result,store,native,notice):
-    return fingerprint([user.pk,submission.pk,result.pk,submission.revision,store.pk,native['id'],native['currencyCode'],notice])
+    return fingerprint([access.owner(user).pk,submission.pk,result.pk,submission.revision,store.pk,native['id'],native['currencyCode'],notice])
 
 
 def offer(request,submission_id):
     user=actor(request,seller=True)
-    row=Submission.objects.filter(pk=identifier(submission_id,'submissionId'),owner=user).first()
+    row=Submission.objects.filter(pk=identifier(submission_id,'submissionId'),owner=access.owner(user)).first()
     if row is None:raise DomainError(ErrorCode.NOT_FOUND,'submissionId')
-    result=source(row,user);store=store_for(user);native=channel();notice=terms()
+    result=source(row,user);store=store_for(access.owner(user));native=channel();notice=terms()
     return dict(submission_id=row.pk,result_id=result.pk,submission_revision=row.revision,store_id=store.pk,
         currency=native['currencyCode'],terms_version=notice['version'],terms=notice['notice'],offer_digest=offer_digest(user,row,result,store,native,notice),
         cards=[{k:c[k] for k in ('reference','name','outcome','grade','certificate_number')} for c in result.payload['cards']],
@@ -100,10 +101,11 @@ def alive(row):
 
 def lookup(id,user,staff=False,lock=False):
     rows=Request.objects.select_for_update() if lock else Request.objects
-    if not staff:rows=rows.filter(owner=user)
+    if not staff:rows=rows.filter(owner=access.owner(user))
     row=rows.filter(pk=intake_reference(id,'id')).first()
     if row is None:raise DomainError(ErrorCode.NOT_FOUND,'id')
-    if staff and row.owner_id==user.pk:raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    if staff and access.self_forbidden(user,row.owner_id):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    access.require_target_id(row.submission_id)
     alive(row);return row
 
 
@@ -128,7 +130,7 @@ def detail(request,id,staff=False):return project(lookup(id,actor(request,'view_
 def listing(request,staff=False,before_id=None,status=None):
     user=actor(request,'view_grading_listing_requests' if staff else None)
     rows=Request.objects.filter(redacted_at__isnull=True).exclude(private_expires_at__lte=timezone.now())
-    rows=rows.exclude(owner=user) if staff else rows.filter(owner=user)
+    rows=rows if staff and access.fuzcake_operator(user,user.pk) else rows.exclude(owner=user) if staff else rows.filter(owner=access.owner(user))
     if status is not None:
         if status not in ('PENDING','APPROVED','REJECTED','WITHDRAWN'):raise DomainError(ErrorCode.VALIDATION_INVALID,'status')
         rows=rows.filter(status=status)
@@ -159,26 +161,26 @@ def create(request,submission_id,card_reference,client_reference,expected_submis
     value=price(price_value,currency);notice_digest=intake.text(offer_digest_value,'offerDigest',64);note=intake.text(seller_note,'sellerNote',config()['message_max_length'],empty=True)
     if condition not in CONDITIONS or language not in LANGUAGES:raise DomainError(ErrorCode.VALIDATION_INVALID,'condition' if condition not in CONDITIONS else 'language')
     digest=fingerprint([user.pk,'CREATE',id,ref,expected_submission_revision,notice_digest,title,value,currency,condition,language,note])
-    old=Request.objects.filter(owner=user,client_reference=nonce).first()
+    old=Request.objects.filter(owner=access.owner(user),client_reference=nonce).first()
     if old:
         alive(old)
         if old.digest!=digest:raise DomainError(ErrorCode.CONFLICT,'clientReference')
         return project(old),False
-    candidate=Submission.objects.filter(pk=id,owner=user).first()
+    candidate=Submission.objects.filter(pk=id,owner=access.owner(user)).first()
     if candidate is None:raise DomainError(ErrorCode.NOT_FOUND,'submissionId')
-    source(candidate,user);store_for(user)
+    source(candidate,user);store_for(access.owner(user))
     native=channel()
     with transaction.atomic():
         user=actor(request,seller=True,lock=True);pr.gate('MANUAL')
-        old=Request.objects.filter(owner=user,client_reference=nonce).first()
+        old=Request.objects.filter(owner=access.owner(user),client_reference=nonce).first()
         if old:
             alive(old)
             if old.digest!=digest:raise DomainError(ErrorCode.CONFLICT,'clientReference')
             return project(old),False
         if Event.objects.filter(actor=user,client_reference=nonce).exists():raise DomainError(ErrorCode.CONFLICT,'clientReference')
-        submission=Submission.objects.select_for_update().filter(pk=id,owner=user).first()
+        submission=Submission.objects.select_for_update().filter(pk=id,owner=access.owner(user)).first()
         if submission is None:raise DomainError(ErrorCode.NOT_FOUND,'submissionId')
-        intake.revision(submission,expected_submission_revision);result=source(submission,user);store=store_for(user,True);notice=terms()
+        intake.revision(submission,expected_submission_revision);result=source(submission,user);store=store_for(access.owner(user),True);notice=terms()
         if currency!=native['currencyCode']:raise DomainError(ErrorCode.CATALOG_CURRENCY_MISMATCH,'currency')
         if notice_digest!=offer_digest(user,submission,result,store,native,notice):raise DomainError(ErrorCode.CONFLICT,'offerDigest')
         card=next((c for c in result.payload['cards'] if c['reference']==ref),None)
@@ -186,10 +188,10 @@ def create(request,submission_id,card_reference,client_reference,expected_submis
         effective_title=intake.text(title or card['name'],'title',min(250,settings.POLICY['products']['name_max_length']))
         card_key=hashlib.sha256(json.dumps([id,ref],separators=(',',':')).encode()).hexdigest()
         if Request.objects.filter(submission=submission,card_key=card_key,status__in=['PENDING','APPROVED']).exists():raise DomainError(ErrorCode.GRADING_LISTING_STATE)
-        retained=Request.objects.filter(owner=user,redacted_at__isnull=True)
+        retained=Request.objects.filter(owner=access.owner(user),redacted_at__isnull=True)
         if retained.count()>=config()['max_requests_per_owner'] or retained.filter(submission=submission,card_key=card_key).count()>=config()['max_requests_per_card']:raise DomainError(ErrorCode.GRADING_LISTING_LIMIT)
         snapshot={k:card[k] for k in ('reference','name','outcome','grade','certificate_number')};snapshot['organization']=result.payload['organization']
-        row=Request.objects.create(owner=user,submission=submission,result=result,source_revision=submission.revision,store=store,card_key=card_key,
+        row=Request.objects.create(owner=access.owner(user),submission=submission,result=result,source_revision=submission.revision,store=store,card_key=card_key,
             card_snapshot=snapshot,terms_snapshot=notice,client_reference=nonce,digest=digest,title=effective_title,price=Decimal(value),currency=currency,condition=condition,language=language,seller_note=note)
         append(row,user,nonce,digest);return project(row),True
 

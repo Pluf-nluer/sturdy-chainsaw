@@ -113,4 +113,8 @@ Trong backend đã cấu hình, python manage.py maintain_product_media tiếp t
 
 start/restart chỉ tác động container hiện có thuộc project và service được chọn. Khi không chọn service, bao gồm runtime backend và các UI đã được tạo; bỏ migration/init đã hoàn tất. Lệnh không tạo lại container hoặc chạy seed, và service chưa có container cần dùng up. Stop/down vẫn theo phạm vi project. Sau start/restart, dùng status và smoke để xác nhận dịch vụ đã sẵn sàng.
 
+## Dọn chi tiết GradeSubmit
+
+Từ backend hoặc container API, `python manage.py prune_gradesubmit_events` redact tối đa grading_journey.cleanup_batch_size sự kiện đã hết privateExpiresAt và in số bản đã dọn. Không có argument chọn owner hoặc force; không xóa timeline/source/custody/inspection latch. Lặp lệnh nếu còn backlog. Worker/beat cũng chạy `apps.core.tasks.prune_gradesubmit_events`; reader che dữ liệu hết hạn trước khi job chạy. Xem [GRADESUBMIT](documents/modules/GRADESUBMIT.md).
+
 [Điều hướng tài liệu](NAVIGATION.md)

@@ -10,7 +10,7 @@ kiểm tra và công bố riêng. Không tự thu phí, chuyển custody, giữ 
 
 ## Điều kiện và nguồn dữ liệu
 
-Caller tạo request phải active SELLER và có Store active, không suspended của chính mình. Customer chưa
+Caller tạo request phải active SELLER và có Store active, không suspended của chính mình; Admin Persona có grant fuzcake ở mục GradeSubmit cũng được dùng shop của chính mình. Customer chưa
 có gian hàng cần hoàn tất onboarding seller hiện có; chọn LIST_FOR_SALE không tự nâng role hoặc tạo
 Store. Owner vẫn được xem/rút yêu cầu cũ khi role thay đổi, miễn account active và còn private retention.
 
@@ -185,5 +185,9 @@ GRADING_LISTING_EXPIRED cho private history hết hạn. CATALOG_CURRENCY_MISMAT
 channel currency hoặc downstream sync khác expectedCurrency. Các lỗi AUTH/NOT_FOUND/CONFLICT/
 VALIDATION_INVALID/FEATURE_DISABLED/OPERATION_ACK_REQUIRED và provider giữ registry chung.
 Quyết định listing không tự xác nhận custody, chứng nhận hoặc publication; đọc trạng thái native theo binding và hợp đồng đồng bộ sản phẩm.
+
+## GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](GRADESUBMIT.md) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

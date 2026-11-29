@@ -13,6 +13,7 @@ from apps.accounts.models import User
 from apps.accounts.services import require_user
 from apps.accounts.administration import identifier
 from apps.core.errors import DomainError, ErrorCode
+from apps.grading import access
 from apps.core import provenance as pr
 from apps.grading import submissions as intake
 from apps.grading.models import Submission
@@ -63,7 +64,7 @@ def contract(submission,result):
 
 
 def offer(request,submission_id):
-    user=actor(request);row=Submission.objects.filter(pk=identifier(submission_id,'submissionId'),owner=user).first()
+    user=actor(request);row=Submission.objects.filter(pk=identifier(submission_id,'submissionId'),owner=access.owner(user)).first()
     if row is None:raise DomainError(ErrorCode.NOT_FOUND,'submissionId')
     result=source(row,user);terms=contract(row,result)
     return dict(submission_id=row.pk,result_id=result.pk,submission_revision=row.revision,contract=terms,
@@ -76,10 +77,11 @@ def alive(row):
 
 def lookup(id,user,staff=False,lock=False):
     rows=Holding.objects.select_for_update() if lock else Holding.objects
-    if not staff:rows=rows.filter(owner=user)
+    if not staff:rows=rows.filter(owner=access.owner(user))
     row=rows.filter(pk=identifier(id)).first()
     if row is None:raise DomainError(ErrorCode.NOT_FOUND,'id')
-    if staff and row.owner_id==user.pk:raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    if staff and access.self_forbidden(user,row.owner_id):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    access.require_target_id(row.submission_id)
     alive(row);return row
 
 
@@ -107,7 +109,7 @@ def detail(request,id,staff=False):return project(lookup(id,actor(request,'view_
 def listing(request,staff=False,before_id=None,status=None):
     user=actor(request,'view_storage' if staff else None)
     rows=Holding.objects.filter(redacted_at__isnull=True).exclude(private_expires_at__lte=timezone.now())
-    rows=rows.exclude(owner=user) if staff else rows.filter(owner=user)
+    rows=rows if staff and access.fuzcake_operator(user,user.pk) else rows.exclude(owner=user) if staff else rows.filter(owner=access.owner(user))
     if status is not None:
         if status not in ('REQUESTED','STORED','WITHDRAWAL_REQUESTED','RELEASE_READY','HANDED_OVER','RELEASED','CANCELLED'):raise DomainError(ErrorCode.VALIDATION_INVALID,'status')
         rows=rows.filter(status=status)
@@ -136,20 +138,20 @@ def create(request,submission_id,client_reference,expected_submission_revision,t
     user=actor(request,lock=True);pr.gate('MANUAL');pr.ack(operations_confirmed);nonce=reference(client_reference)
     id=identifier(submission_id,'submissionId');terms_digest=intake.text(terms_digest,'termsDigest',64)
     digest=fingerprint([user.pk,'CREATE',id,expected_submission_revision,terms_digest])
-    old=Holding.objects.filter(owner=user,client_reference=nonce).first()
+    old=Holding.objects.filter(owner=access.owner(user),client_reference=nonce).first()
     if old:
         alive(old)
         if old.digest!=digest:raise DomainError(ErrorCode.CONFLICT,'clientReference')
         return project(old),False
     if StorageEvent.objects.filter(actor=user,client_reference=nonce).exists():raise DomainError(ErrorCode.CONFLICT,'clientReference')
-    submission=Submission.objects.select_for_update().filter(pk=id,owner=user).first()
+    submission=Submission.objects.select_for_update().filter(pk=id,owner=access.owner(user)).first()
     if submission is None:raise DomainError(ErrorCode.NOT_FOUND,'submissionId')
     intake.revision(submission,expected_submission_revision);result=source(submission,user);terms=contract(submission,result)
     if terms_digest!=fingerprint([user.pk,id,result.pk,submission.revision,terms]):raise DomainError(ErrorCode.CONFLICT,'termsDigest')
     if Holding.objects.filter(submission=submission).exclude(status='CANCELLED').exists():raise DomainError(ErrorCode.STORAGE_STATE)
-    if Holding.objects.filter(owner=user,redacted_at__isnull=True).count()>=config()['max_holdings_per_owner']:raise DomainError(ErrorCode.STORAGE_LIMIT)
+    if Holding.objects.filter(owner=access.owner(user),redacted_at__isnull=True).count()>=config()['max_holdings_per_owner']:raise DomainError(ErrorCode.STORAGE_LIMIT)
     cards=[{k:c[k] for k in ('reference','name','outcome','grade','certificate_number')} for c in result.payload['cards']]
-    row=Holding.objects.create(submission=submission,result=result,owner=user,client_reference=nonce,digest=digest,contract=terms,
+    row=Holding.objects.create(submission=submission,result=result,owner=access.owner(user),client_reference=nonce,digest=digest,contract=terms,
         cards=cards,currency=submission.currency,total_days=terms['initial_days'])
     append(row,user,nonce,digest,'REQUESTED');return project(row),True
 

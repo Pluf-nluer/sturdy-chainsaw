@@ -17,6 +17,7 @@ def load_experience(environ=None):
         'MESSAGE_MEDIA_RETENTION_DAYS': (14, 1, 3650),
         'FUZCAKE_WALLET_TOPUP_MAX_AMOUNT': (50000000, 1, 999999999999999999),
         'FUZCAKE_WALLET_TOPUPS_PER_HOUR': (60, 1, 10000),
+        'FUZCAKE_WALLET_STATEMENT_PAGE_SIZE': (50, 1, 100),
     }
     result = {}
     for name, (default, minimum, maximum) in bounds.items():

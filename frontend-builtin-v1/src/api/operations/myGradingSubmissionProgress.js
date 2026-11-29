@@ -6,6 +6,25 @@ import { graphql } from '../client.js';
 export const document = /* GraphQL */ `
 query MyGradingSubmissionProgress($submissionId: ID!) {
   myGradingSubmissionProgress(submissionId: $submissionId) {
+    journey {
+      submissionId
+      submissionStatus
+      submissionRevision
+      revision
+      status
+      cards {
+        reference
+        milestone
+        currentMilestone
+        checkRequired
+        listingState
+        publicationObservedAt
+      }
+      completedAt
+      hasOpenCase
+      source
+      providerVerified
+    }
     submissionId
     status
     revision

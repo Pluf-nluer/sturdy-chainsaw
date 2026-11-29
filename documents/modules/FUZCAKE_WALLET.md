@@ -23,7 +23,7 @@ Wallet.balance là tổng credit, Wallet.held_balance là phần đang giữ, s�
 
 Khoản opening-credit từ 10–50 triệu được tạo đúng một lần lúc tạo ví. Chạy setup lại giữ số dư và khoản giữ đã thay đổi. Một lần nạp hoàn thành tạo WalletEntry riêng với reference `topup:<UUID>` cùng WalletTopup chứa nguồn nạp, số tiền, thời điểm và số dư tổng sau nạp. Các writer hiện hành không sửa hoặc xóa các entry đã ghi. Giao dịch cùng một ví/tham chiếu chỉ có một entry.
 
-Tác vụ nạp không tạo khoản giữ, thanh toán đơn hàng/đấu giá, hoàn tiền hoặc giải ngân. Trường tổng khoản giữ không thay thế sổ nghĩa vụ cần thiết cho những tác vụ đó. Mua đơn một shop dùng sổ WalletOrderPayment trong [WALLET_ORDER_PAYMENTS](WALLET_ORDER_PAYMENTS.md), với tham chiếu nghĩa vụ và writer giữ/chuyển/hoàn riêng. Những nghĩa vụ khác như đấu giá chưa được nối vào ví; không được chỉ sửa con số để giả rằng đã thu hoặc giải ngân.
+Tác vụ nạp không tạo khoản giữ, thanh toán đơn hàng/đấu giá, hoàn tiền hoặc giải ngân. Trường tổng khoản giữ không thay thế sổ nghĩa vụ cần thiết cho những tác vụ đó. Mua đơn một shop dùng sổ WalletOrderPayment trong [WALLET_ORDER_PAYMENTS](WALLET_ORDER_PAYMENTS.md), với tham chiếu nghĩa vụ và writer giữ/chuyển/hoàn riêng. Đấu giá/SCO dùng sổ AuctionCreditHold, chuyển khoản giữ vào payment và ledger phí/bồi thường theo [MARKETPLACE_AUCTIONS](MARKETPLACE_AUCTIONS.md); không chỉ sửa con số để giả rằng đã thu hoặc giải ngân.
 
 ## Nguồn nạp
 
@@ -80,7 +80,7 @@ Tất cả response riêng tư có Cache-Control private/no-store. POST dùng se
 | source.id/kind/brandId/name/holder/ending/simulated | Chuỗi ID ổn định tối đa 64 ký tự; bank-card/wallet; ID brand; tên hãng; display name; chuỗi đúng bốn chữ số; true | Nguồn theo tài khoản. Snapshot trong biên nhận giữ nguyên các trường này. |
 | source.brand | Đối tượng brand công khai, bắt buộc trong danh sách chọn nguồn | Theo [FUZCAKE_BRANDS](FUZCAKE_BRANDS.md); không chép artwork/brief vào snapshot biên nhận. |
 | topup.createdAt/completedAt/balanceAfter | ISO datetime; datetime/null; chuỗi VND/null | Hai trường cuối chỉ có khi hoàn thành. |
-| transaction.reference/amount/currency/createdAt/kind/topup | Chuỗi tham chiếu, VND nguyên, VND, ISO datetime, OPENING_CREDIT/TOPUP/ORDER_DEBIT/ORDER_CREDIT, topup/null | Phân loại bằng quan hệ entry với topup hoặc debit/credit của order payment, không đoán từ tiền tố reference. Opening entry không tự bị chuyển thành một biên nhận nạp; chuyển credit đơn không tạo topup. |
+| transaction.reference/amount/currency/createdAt/kind/topup | Chuỗi tham chiếu, VND nguyên, VND, ISO datetime, OPENING_CREDIT/TOPUP/ORDER_DEBIT/ORDER_CREDIT/AUCTION_COMPENSATION_DEBIT/AUCTION_COMPENSATION_CREDIT/UNCLASSIFIED, topup/null | Phân loại bằng quan hệ entry với topup hoặc debit/credit của order payment, không đoán từ tiền tố reference. Opening entry không tự bị chuyển thành một biên nhận nạp; chuyển credit đơn không tạo topup. |
 
 POST không nhận trường ngoài danh sách; bỏ trường bắt buộc hoặc null không có nghĩa dùng mặc định. Kết quả lỗi có message và error gồm code/severity/message/field/params. AUTH_REQUIRED 401; AUTH_FORBIDDEN hoặc FEATURE_DISABLED 403; NOT_FOUND 404; CONFLICT 409; RATE_LIMITED 429; PROVIDER_UNAVAILABLE 503; input không hợp lệ 400. Mất mạng hoặc lỗi đọc response sau POST là kết quả chưa rõ; kiểm yêu cầu trước khi tiếp tục, không suy từ lỗi transport rằng tiền chưa được cộng.
 
@@ -97,5 +97,9 @@ Migration `fuzcake.0007_wallet_topups` là thay đổi local database, không g�
 ## Mua hàng bằng credit fuzcake
 
 [WALLET_ORDER_PAYMENTS](WALLET_ORDER_PAYMENTS.md) cung cấp luồng mua đơn một shop bằng credit: RESERVED/HELD, full refund trước bàn giao sau hủy đã xác nhận, và chuyển sang ví seller đủ điều kiện. Wallet.balance là tổng credit; held_balance làm giảm khả dụng. Statement thêm ORDER_DEBIT/ORDER_CREDIT theo liên kết thật. Điều khoản, waiting period và consent theo đơn riêng; nạp tiền không phải thanh toán cho đơn.
+
+## Tra cứu nghĩa vụ và đối soát
+
+[WALLET_STATEMENT](WALLET_STATEMENT.md) mô tả phân trang giao dịch, chi tiết khoản giữ của đơn/đấu giá/SCO, lịch sử giải tỏa/hoàn và kiểm tổng sổ. Các đường đọc chỉ trả nguồn thuộc chính ví, không thực hiện chuyển tiền hoặc sửa sai lệch. Entry không có nguồn hợp lệ trả UNCLASSIFIED; không tự gọi là credit mở ví.
 
 [Navigation](../../NAVIGATION.md)

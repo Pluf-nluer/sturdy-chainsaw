@@ -126,4 +126,8 @@ Lỗi AUTH_REQUIRED cho session/account không active, FEATURE_DISABLED khi root
 tắt, NOT_FOUND cho hồ sơ ngoài ownership hoặc source binding không phù hợp, VALIDATION_INVALID cho
 submissionId. Lỗi hạ tầng vẫn là lỗi, không đổi thành NOT_STARTED. Progress chỉ tổng hợp nguồn đã có, không tạo xác nhận giao nhận hoặc thay quyết định của operator.
 
+## Timeline GradeSubmit
+
+Root có thêm `journey: GradeSubmitJourney` nullable. Khi grading_journey.enabled bật, field dùng projection GradeSubmit của đúng owner; khi tắt trả null. Query GradeSubmit riêng vẫn cho đọc lịch sử đã có khi tắt creation gate. `journey` có declared reference, milestone/currentMilestone/checkRequired, completion và trạng thái bàn giao listing; không chứa grade, certificate, địa chỉ hoặc internal note. Tám component nguồn và root Submission.status giữ ý nghĩa riêng; xem [GRADESUBMIT](GRADESUBMIT.md).
+
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

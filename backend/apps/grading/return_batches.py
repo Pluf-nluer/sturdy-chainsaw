@@ -9,8 +9,9 @@ from apps.accounts.services import require_user
 from apps.accounts.administration import identifier
 from apps.core import provenance as pr
 from apps.core.errors import DomainError, ErrorCode
+from . import access
 from . import batches, submissions as intake
-from .models import GradingBatch, BatchMember, Submission, GradingResult, GradingReturnBatch as Batch, GradingReturnBatchEvent as Event
+from .models import GradingBatch, BatchMember, Submission, GradingResult, GradingReturnBatch as Batch, GradingReturnBatchEvent as Event, GradeSubmitJourney, GradingResultDecision
 
 STATES = ('DISPATCHED','IN_TRANSIT','DELAYED','RECEIVED')
 NEXT = {state:('IN_TRANSIT','DELAYED','RECEIVED') for state in STATES[:-1]}
@@ -140,10 +141,27 @@ def dispatch(request, outbound_batch_id, client_reference, carrier, tracking_num
         raise DomainError(ErrorCode.CONFLICT,'outboundBatchId')
     members = list(BatchMember.objects.filter(batch=source,active=True).order_by('submission_id'))
     submissions = {row.pk:row for row in Submission.objects.select_for_update().filter(pk__in=[m.submission_id for m in members]).order_by('pk')}
+    # Legacy receipt-before-report and GradeSubmit report/choice-before-return
+    # are distinct complete-manifest routes; never mix demo or partial members.
+    legacy = all(row.status=='AT_GRADER' and not GradingResult.objects.filter(submission=row).exists() for row in submissions.values())
+    selected = True
+    latest_dates = []
+    for submission in submissions.values():
+        report=GradingResult.objects.filter(submission=submission).order_by('-version').first()
+        decision=GradingResultDecision.objects.filter(result=report,decision='CONFIRM').first() if report else None
+        if (submission.status!='RESULT_CONFIRMED' or report is None or report.mode!='MANUAL'
+            or report.unresolved_issues or decision is None
+            or not GradeSubmitJourney.objects.filter(submission=submission).exists()):
+            selected=False
+        elif report:
+            from django.utils.dateparse import parse_datetime
+            latest_dates.extend([parse_datetime(report.payload['received_at']),decision.created_at])
+    if selected and latest_dates and date<max(latest_dates):
+        raise DomainError(ErrorCode.VALIDATION_INVALID,'dispatchedAt')
     if (source.status!='DELIVERED' or not members or len(members)>settings.POLICY['grading_batches']['max_submissions']
         or source.card_count>settings.POLICY['grading_batches']['max_cards'] or len(members)!=source.members.count()
-        or any(row.owner_id==user.pk or row.status!='AT_GRADER' for row in submissions.values())
-        or GradingResult.objects.filter(submission_id__in=submissions).exists()):
+        or any(access.self_forbidden(user,row.owner_id) for row in submissions.values())
+        or not (legacy or selected)):
         raise DomainError(ErrorCode.GRADING_RETURN_BATCH_INELIGIBLE)
     if source.last_observed_at is None or not max(source.last_observed_at,timezone.now()-timedelta(days=settings.POLICY['grading_batches']['lookback_days']))<=date<=timezone.now():
         raise DomainError(ErrorCode.VALIDATION_INVALID,'dispatchedAt')
@@ -170,7 +188,7 @@ def progress(request, id, client_reference, expected_revision, status, observed_
     row = retained().select_for_update().filter(pk=identifier(id)).first()
     if row is None:
         raise DomainError(ErrorCode.NOT_FOUND,'id')
-    if any(entry['owner_id']==user.pk for entry in row.manifest):
+    if any(access.self_forbidden(user,entry['owner_id']) for entry in row.manifest):
         raise DomainError(ErrorCode.AUTH_FORBIDDEN)
     digest = batches.fingerprint('grading-return-progress',[status,expected_revision,date.isoformat(),public,note,location,str(evidence)])
     old = row.events.filter(client_reference=nonce).first()

@@ -62,8 +62,16 @@ Nhóm POLICY_DIRECT_MESSAGING_* điều khiển gửi/upload, phân trang, text,
 
 Các giới hạn evidence, pagination và batch của marketplace_auctions được khai báo trong manifest và .env.template, có kiểm bounds khi khởi động. Cập nhật file env hiện có qua devctl init trước migrate hoặc dựng image mới.
 
-Đường credit cần ví persona fuzcake, SALEOR_ORDERS_APP_TOKEN hợp lệ và native SiteSettings.reserve_stock_duration_anonymous_user lớn hơn 0. Operator cấu hình thiết lập native bằng quyền settings phù hợp. Thời lượng checkout thường không thay thời gian giữ của auction. Channel cần tắt tự confirm/gift-card fulfillment, với expireOrdersAfter=null cho order đấu giá. devctl saleor-check --auction-stock là phép kiểm chỉ đọc.
+Đường credit cần ví persona fuzcake, SALEOR_ORDERS_APP_TOKEN hợp lệ và native SiteSettings.reserve_stock_duration_anonymous_user lớn hơn 0. Operator cấu hình thiết lập native bằng quyền settings phù hợp. Thời lượng checkout thường không thay thời gian giữ của auction. Channel cần tắt tự confirm/gift-card fulfillment, với expireOrdersAfter=null cho order đấu giá. Command backend check_saleor --auction-stock là phép kiểm chỉ đọc, xem [STARTUP_RECOVERY](../STARTUP_RECOVERY.md).
 
 Native API, worker và beat phải nạp cùng fuzzy_saleor.settings và package được phân phối. Dừng writer, backup phối hợp hai database, áp migration và cấu hình đồng bộ rồi mở lại. Các record có nghĩa vụ, consent hoặc ledger mới chặn reverse gây mất dữ liệu. Xem [hợp đồng đấu giá](modules/MARKETPLACE_AUCTIONS.md).
+
+## Phân trang sổ ví credit
+
+FUZCAKE_WALLET_STATEMENT_PAGE_SIZE mặc định 50, giới hạn 1..100 cho các trang giao dịch, nghĩa vụ và event trong [WALLET_STATEMENT](modules/WALLET_STATEMENT.md). Bỏ first dùng mặc định này; client không thể vượt giới hạn. Đây là cấu hình đọc, không bật ví, tạo credit hoặc thay điều kiện thanh toán.
+
+## GradeSubmit policy
+
+`backend/config/modules/grading_journey.toml` khai hai flags, giới hạn page/fanout/events/text/lookback và per-event retention/cleanup. Bootstrap mặc định tắt; template fuzcake khai bật enabled và fuzcake_delegation_enabled, không tự cấp permission hoặc xác nhận owner. Setup chỉ áp dụng key được khai và kiểm toàn bộ trước khi ghi; giữ overrides runtime khác/credential. Bảng env/default/range và quy trình migration nằm ở [GRADESUBMIT](modules/GRADESUBMIT.md).
 
 [Điều hướng tài liệu](../NAVIGATION.md)

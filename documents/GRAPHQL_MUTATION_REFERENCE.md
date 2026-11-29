@@ -4827,6 +4827,44 @@ mutation EditMyDemoAuctionPlan($clientReference: UUID!, $demoAccepted: Boolean!,
 }
 ```
 
+## executeAdminGradeSubmitOwnerAction
+
+`mutation` → `GradeSubmitOperation` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `arguments` | `GenericScalar!` | req | `—` |  |
+| `clientReference` | `UUID!` | req | `—` |  |
+| `operation` | `String!` | req | `—` |  |
+| `operationsConfirmed` | `Boolean!` | req | `—` |  |
+| `submissionId` | `ID!` | req | `—` |  |
+
+```graphql
+mutation ExecuteAdminGradeSubmitOwnerAction($arguments: GenericScalar!, $clientReference: UUID!, $operation: String!, $operationsConfirmed: Boolean!, $submissionId: ID!) {
+  executeAdminGradeSubmitOwnerAction(
+    arguments: $arguments
+    clientReference: $clientReference
+    operation: $operation
+    operationsConfirmed: $operationsConfirmed
+    submissionId: $submissionId
+  ) {
+    ok
+    recorded
+    commandId
+    affected
+    errors {
+      code
+      severity
+      field
+      message
+      params
+    }
+  }
+}
+```
+
 ## followAuctionPreview
 
 `mutation` → `FollowOperation` · resolver: `apps.core.manual_schema`.
@@ -5532,6 +5570,42 @@ mutation ModerateReportedSellerProposal($clientReference: UUID!, $expectedModera
       kind
       status
     }
+    errors {
+      code
+      severity
+      field
+      message
+      params
+    }
+  }
+}
+```
+
+## observeAdminGradeSubmitPublication
+
+`mutation` → `GradeSubmitOperation` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `clientReference` | `UUID!` | req | `—` |  |
+| `expectedProductRevision` | `Int!` | req | `—` |  |
+| `listingId` | `UUID!` | req | `—` |  |
+| `operationsConfirmed` | `Boolean!` | req | `—` |  |
+
+```graphql
+mutation ObserveAdminGradeSubmitPublication($clientReference: UUID!, $expectedProductRevision: Int!, $listingId: UUID!, $operationsConfirmed: Boolean!) {
+  observeAdminGradeSubmitPublication(
+    clientReference: $clientReference
+    expectedProductRevision: $expectedProductRevision
+    listingId: $listingId
+    operationsConfirmed: $operationsConfirmed
+  ) {
+    ok
+    recorded
+    commandId
+    affected
     errors {
       code
       severity
@@ -6910,6 +6984,60 @@ mutation ReconcileMyOrderPlacement($clientReference: UUID!) {
       createdAt
       updatedAt
     }
+    errors {
+      code
+      severity
+      field
+      message
+      params
+    }
+  }
+}
+```
+
+## recordAdminGradeSubmitMilestone
+
+`mutation` → `GradeSubmitOperation` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `cardReferences` | `[String!]` | opt | `—` |  |
+| `clientReference` | `UUID!` | req | `—` |  |
+| `evidenceReference` | `UUID!` | req | `—` |  |
+| `internalNote` | `String` | def | `""` |  |
+| `kind` | `String` | def | `"MILESTONE"` |  |
+| `milestone` | `String!` | req | `—` |  |
+| `occurredAt` | `DateTime!` | req | `—` |  |
+| `operationsConfirmed` | `Boolean!` | req | `—` |  |
+| `previewDigest` | `String!` | req | `—` |  |
+| `publicMessage` | `String!` | req | `—` |  |
+| `reason` | `String` | def | `""` |  |
+| `scopeId` | `ID!` | req | `—` |  |
+| `scopeKind` | `String!` | req | `—` |  |
+
+```graphql
+mutation RecordAdminGradeSubmitMilestone($cardReferences: [String!], $clientReference: UUID!, $evidenceReference: UUID!, $internalNote: String, $kind: String, $milestone: String!, $occurredAt: DateTime!, $operationsConfirmed: Boolean!, $previewDigest: String!, $publicMessage: String!, $reason: String, $scopeId: ID!, $scopeKind: String!) {
+  recordAdminGradeSubmitMilestone(
+    cardReferences: $cardReferences
+    clientReference: $clientReference
+    evidenceReference: $evidenceReference
+    internalNote: $internalNote
+    kind: $kind
+    milestone: $milestone
+    occurredAt: $occurredAt
+    operationsConfirmed: $operationsConfirmed
+    previewDigest: $previewDigest
+    publicMessage: $publicMessage
+    reason: $reason
+    scopeId: $scopeId
+    scopeKind: $scopeKind
+  ) {
+    ok
+    recorded
+    commandId
+    affected
     errors {
       code
       severity
@@ -12009,6 +12137,50 @@ mutation StartMyVnpaySandboxPayment($clientReference: UUID!, $demoAccepted: Bool
       bankCode
       paymentUrl
     }
+    errors {
+      code
+      severity
+      field
+      message
+      params
+    }
+  }
+}
+```
+
+## submitAdminFuzcakeGrading
+
+`mutation` → `GradeSubmitOperation` · resolver: `apps.grading.journey_schema`.
+
+
+
+| Argument | GraphQL type | req/opt/def | Default | Description |
+|---|---|---|---|---|
+| `acceptedTerms` | `Boolean!` | req | `—` |  |
+| `cards` | `[SubmissionCardInput!]!` | req | `—` |  |
+| `clientReference` | `UUID!` | req | `—` |  |
+| `expectedPackageRevision` | `Int!` | req | `—` |  |
+| `operationsConfirmed` | `Boolean!` | req | `—` |  |
+| `ownerId` | `ID!` | req | `—` |  |
+| `packageCode` | `String!` | req | `—` |  |
+| `termsVersion` | `String!` | req | `—` |  |
+
+```graphql
+mutation SubmitAdminFuzcakeGrading($acceptedTerms: Boolean!, $cards: [SubmissionCardInput!]!, $clientReference: UUID!, $expectedPackageRevision: Int!, $operationsConfirmed: Boolean!, $ownerId: ID!, $packageCode: String!, $termsVersion: String!) {
+  submitAdminFuzcakeGrading(
+    acceptedTerms: $acceptedTerms
+    cards: $cards
+    clientReference: $clientReference
+    expectedPackageRevision: $expectedPackageRevision
+    operationsConfirmed: $operationsConfirmed
+    ownerId: $ownerId
+    packageCode: $packageCode
+    termsVersion: $termsVersion
+  ) {
+    ok
+    recorded
+    commandId
+    affected
     errors {
       code
       severity

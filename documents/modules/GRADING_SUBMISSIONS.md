@@ -35,7 +35,7 @@ Hướng dẫn thực phải có địa chỉ/điểm tiếp nhận và liên h�
 | myGradingSubmissions / myGradingSubmission / myGradingSubmissionHistory | Owner đang hoạt động, chỉ dữ liệu của mình |
 | cancelMyGradingSubmission | Owner, đúng revision, trước mốc được phép gửi |
 | adminGradingSubmissions / adminGradingSubmission / adminGradingSubmissionHistory | ADMIN đang hoạt động và `grading.review_grading_submissions` |
-| reviewGradingSubmission | Quyền reviewer như trên; không tự duyệt hồ sơ mình |
+| reviewGradingSubmission | Quyền reviewer như trên; self-review chỉ trong ngoại lệ Persona fuzcake/grant ở mục GradeSubmit |
 
 Không nhận ownerId/actorId/role từ client. Permission quản lý gói `grading.manage_service_packages` không cấp quyền đọc hồ sơ. Staff/role ADMIN riêng lẻ không đủ. Không có public lookup bằng clientReference hoặc ID thẻ. Admin local là superuser theo Django nhưng vẫn tuân thủ local-only authentication.
 
@@ -261,5 +261,9 @@ Sau RESULT_CONFIRMED và quyết định RETURN_DOMESTIC, owner có thể tạo 
 ## Tổng quan các workflow liên quan
 
 [GRADING_PROGRESS](GRADING_PROGRESS.md) bổ sung myGradingSubmissionProgress cho đúng owner, gồm receipts, outbound, international return, results, domestic return, storage, listing và support. Status root vẫn là Submission status, không kết luận mọi nhánh hoàn tất; source gates/retention và DEMO/MANUAL được giữ riêng.
+
+## GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](GRADESUBMIT.md) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

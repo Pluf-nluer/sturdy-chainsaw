@@ -14,7 +14,7 @@ from apps.commerce.sandbox_views import ipn as sandbox_ipn, returned as sandbox_
 from apps.core.schema import SafeGraphQLView
 from apps.core.views import live, ready, csrf, activity_placeholder, platform_configuration
 from apps.legal.views import policies, my_acceptance
-from apps.fuzcake.views import wallet as fuzcake_wallet, wallet_sources, wallet_topups
+from apps.fuzcake.views import wallet as fuzcake_wallet, wallet_sources, wallet_topups, wallet_statement
 from apps.fuzcake.brands import catalog as fuzcake_brands
 from apps.fuzcake.community import posts as community_posts, comment_actions
 from apps.fuzcake.reviews import reviews as product_reviews, eligible as review_eligibility
@@ -38,6 +38,11 @@ urlpatterns = [
     path("api/community/<int:post_id>/", community_posts),
     path("api/community/<int:post_id>/<str:section>/", community_posts),
     path("api/fuzcake/wallet/", fuzcake_wallet),
+    path("api/fuzcake/wallet/transactions/", wallet_statement, {'section': 'transactions'}),
+    path("api/fuzcake/wallet/transactions/<int:identifier>/", wallet_statement, {'section': 'transactions'}),
+    path("api/fuzcake/wallet/obligations/", wallet_statement, {'section': 'obligations'}),
+    path("api/fuzcake/wallet/obligations/<str:kind>/<int:identifier>/", wallet_statement, {'section': 'obligations'}),
+    path("api/fuzcake/wallet/reconciliation/", wallet_statement, {'section': 'reconciliation'}),
     path("api/fuzcake/wallet/sources/", wallet_sources),
     path("api/fuzcake/wallet/topups/", wallet_topups),
     path("api/fuzcake/wallet/topups/<uuid:reference>/", wallet_topups),

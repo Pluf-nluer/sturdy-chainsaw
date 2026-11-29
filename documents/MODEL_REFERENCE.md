@@ -2397,6 +2397,80 @@ Permissions: Django model permissions only; API scope still applies.
 
 
 
+## grading.GradeSubmitCommand
+
+Actor-bound idempotent command, including atomic batch fanout or explicit delegation.
+
+| Attribute | Storage type | null / blank | Default | Limits / choices | Relation |
+|---|---|---|---|---|---|
+| `id` | `BigAutoField` | False / True | `NOT_PROVIDED` |  |  |
+| `actor` | `ForeignKey` | False / False | `NOT_PROVIDED` |  | accounts.User |
+| `client_reference` | `UUIDField` | False / False | `NOT_PROVIDED` | max_length=32 |  |
+| `digest` | `CharField` | False / False | `NOT_PROVIDED` | max_length=64 |  |
+| `operation` | `CharField` | False / False | `NOT_PROVIDED` | max_length=64 |  |
+| `capacity` | `CharField` | False / False | `NOT_PROVIDED` | max_length=24 |  |
+| `scope_kind` | `CharField` | False / False | `NOT_PROVIDED` | max_length=24 |  |
+| `scope_id` | `PositiveBigIntegerField` | False / False | `NOT_PROVIDED` |  |  |
+| `affected` | `JSONField` | False / False | `list` |  |  |
+| `created_at` | `DateTimeField` | False / True | `NOT_PROVIDED` |  |  |
+
+Permissions: Django model permissions only; API scope still applies.
+
+- `grade_command_actor_nonce`: `{'name': 'grade_command_actor_nonce', 'fields': ('actor', 'client_reference')}`
+- `grade_command_capacity`: `{'name': 'grade_command_capacity', 'condition': <Q: (AND: ('capacity__in', ['OPERATOR', 'DELEGATED_OWNER']))>}`
+
+## grading.GradeSubmitEvent
+
+Immutable actual observation or inspection correction, with owner/staff projections.
+
+| Attribute | Storage type | null / blank | Default | Limits / choices | Relation |
+|---|---|---|---|---|---|
+| `id` | `BigAutoField` | False / True | `NOT_PROVIDED` |  |  |
+| `journey` | `ForeignKey` | False / False | `NOT_PROVIDED` |  | grading.GradeSubmitJourney |
+| `command` | `ForeignKey` | False / False | `NOT_PROVIDED` |  | grading.GradeSubmitCommand |
+| `revision` | `PositiveIntegerField` | False / False | `NOT_PROVIDED` |  |  |
+| `kind` | `CharField` | False / False | `NOT_PROVIDED` | max_length=24 |  |
+| `milestone` | `CharField` | False / False | `NOT_PROVIDED` | max_length=48 |  |
+| `card_references` | `JSONField` | False / False | `list` |  |  |
+| `before` | `JSONField` | False / False | `dict` |  |  |
+| `after` | `JSONField` | False / False | `dict` |  |  |
+| `source` | `JSONField` | False / False | `dict` |  |  |
+| `occurred_at` | `DateTimeField` | False / False | `NOT_PROVIDED` |  |  |
+| `public_message` | `TextField` | False / False | `NOT_PROVIDED` |  |  |
+| `internal_note` | `TextField` | False / True | `NOT_PROVIDED` |  |  |
+| `reason` | `TextField` | False / True | `NOT_PROVIDED` |  |  |
+| `evidence_reference` | `UUIDField` | True / False | `NOT_PROVIDED` | max_length=32 |  |
+| `private_expires_at` | `DateTimeField` | False / False | `NOT_PROVIDED` |  |  |
+| `redacted_at` | `DateTimeField` | True / False | `NOT_PROVIDED` |  |  |
+| `created_at` | `DateTimeField` | False / True | `NOT_PROVIDED` |  |  |
+
+Permissions: Django model permissions only; API scope still applies.
+
+- `grade_event_journey_revision`: `{'name': 'grade_event_journey_revision', 'fields': ('journey', 'revision')}`
+- `grade_event_command_once`: `{'name': 'grade_event_command_once', 'fields': ('journey', 'command')}`
+- `grade_event_kind_valid`: `{'name': 'grade_event_kind_valid', 'condition': <Q: (AND: ('kind__in', ['MILESTONE', 'ADOPTED', 'CHECK_REQUIRED', 'CHECK_RESOLVED', 'OWNER_ACTION', 'PUBLICATION_OBSERVED']), ('revision__gte', 1))>}`
+
+## grading.GradeSubmitJourney
+
+Per-card operational timeline; source custody and consent ledgers stay authoritative.
+
+| Attribute | Storage type | null / blank | Default | Limits / choices | Relation |
+|---|---|---|---|---|---|
+| `id` | `BigAutoField` | False / True | `NOT_PROVIDED` |  |  |
+| `submission` | `OneToOneField` | False / False | `NOT_PROVIDED` |  | grading.Submission |
+| `phase` | `CharField` | False / False | `NOT_STARTED` | max_length=16 |  |
+| `revision` | `PositiveIntegerField` | False / False | `1` |  |  |
+| `cards` | `JSONField` | False / False | `dict` |  |  |
+| `checks` | `JSONField` | False / False | `dict` |  |  |
+| `completed_at` | `DateTimeField` | True / False | `NOT_PROVIDED` |  |  |
+| `created_at` | `DateTimeField` | False / True | `NOT_PROVIDED` |  |  |
+| `updated_at` | `DateTimeField` | False / True | `NOT_PROVIDED` |  |  |
+
+Permissions: view_grading_journeys: View private GradeSubmit queues and operational timelines; manage_grading_journeys: Record evidenced GradeSubmit milestones and inspection corrections; operate_fuzcake_grading: Perform explicitly audited fuzcake grading owner and self-operator actions
+
+- `grade_journey_revision_valid`: `{'name': 'grade_journey_revision_valid', 'condition': <Q: (AND: ('revision__gte', 1))>}`
+- `grade_journey_phase_valid`: `{'name': 'grade_journey_phase_valid', 'condition': <Q: (OR: (AND: ('completed_at__isnull', False), ('phase', 'COMPLETED')), (AND: ('completed_at__isnull', True), ('phase__in', ['NOT_STARTED', 'ACTIVE', 'CANCELLED'])))>}`
+
 ## grading.GradingBatch
 
 Outbound whole-submission manifest with operator-reported shipment progress.
@@ -3036,7 +3110,7 @@ NotificationEvent(id, key, category, kind, title, body, target, audience, create
 |---|---|---|---|---|---|
 | `id` | `BigAutoField` | False / True | `NOT_PROVIDED` |  |  |
 | `key` | `CharField` | False / False | `NOT_PROVIDED` | max_length=220 |  |
-| `category` | `CharField` | False / False | `NOT_PROVIDED` | max_length=20; choices=MESSAGES,ORDERS,SELLER_NEWS,AUCTIONS,PRODUCTS,ACCOUNT |  |
+| `category` | `CharField` | False / False | `NOT_PROVIDED` | max_length=20; choices=GRADING,MESSAGES,ORDERS,SELLER_NEWS,AUCTIONS,PRODUCTS,ACCOUNT |  |
 | `kind` | `CharField` | False / False | `NOT_PROVIDED` | max_length=60 |  |
 | `title` | `CharField` | False / False | `NOT_PROVIDED` | max_length=250 |  |
 | `body` | `CharField` | False / False | `NOT_PROVIDED` | max_length=1000 |  |

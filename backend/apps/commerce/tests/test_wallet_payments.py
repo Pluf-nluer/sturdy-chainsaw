@@ -299,7 +299,7 @@ class WalletPaymentTests(WalletFixture,TestCase):
         self.assertEqual(wallet_snapshot(self.buyer_wallet)['transactions'][0]['kind'],'ORDER_DEBIT')
         self.assertEqual(wallet_snapshot(self.seller_wallet)['transactions'][0]['kind'],'ORDER_CREDIT')
         WalletEntry.objects.create(wallet=self.buyer_wallet,reference='wallet-order:historical',amount=1)
-        self.assertEqual(wallet_snapshot(self.buyer_wallet)['transactions'][0]['kind'],'OPENING_CREDIT')
+        self.assertEqual(wallet_snapshot(self.buyer_wallet)['transactions'][0]['kind'],'UNCLASSIFIED')
 
     def test_new_policy_and_unsupported_currency_or_self_shop_cannot_create_intent(self):
         self.error(ErrorCode.ORDER_TERMS_REQUIRED,self.buy,terms_version='cod-v1')

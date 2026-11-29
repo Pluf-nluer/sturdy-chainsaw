@@ -10,6 +10,7 @@ from django.utils import timezone
 from apps.accounts.administration import identifier
 from apps.accounts.models import User
 from apps.core.errors import DomainError, ErrorCode
+from . import access
 from . import submissions as intake, services as guide
 from .models import Submission, SubmissionEvent, GradingBatch, BatchMember, BatchEvent
 
@@ -119,7 +120,8 @@ def page(rows,projection,first=None,before_id=None):
 
 def candidates(request,package_code=None,**values):
     user=actor(request,staff=True)
-    rows=Submission.objects.filter(status='RECEIPT_CONFIRMED',owner__is_active=True).exclude(owner=user).exclude(batch_members__active=True)
+    rows=Submission.objects.filter(status='RECEIPT_CONFIRMED',owner__is_active=True).exclude(batch_members__active=True)
+    if not access.fuzcake_operator(user,user.pk):rows=rows.exclude(owner=user)
     if package_code is not None:rows=rows.filter(package_snapshot__code=guide.code(package_code))
     def candidate(row):
         receipt=receipt_for(row)
@@ -144,7 +146,7 @@ def locked_members(batch,user):
     members=list(batch.members.filter(active=True).order_by('submission_id'))
     rows={s.pk:s for s in Submission.objects.select_for_update().filter(pk__in=[m.submission_id for m in members]).order_by('pk')}
     if not members or len(members)!=len(rows):raise DomainError(ErrorCode.GRADING_BATCH_INELIGIBLE)
-    if any(row.owner_id==user.pk for row in rows.values()):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    if any(access.self_forbidden(user,row.owner_id) for row in rows.values()):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
     return members,rows
 
 
@@ -170,7 +172,7 @@ def create(request,code,submission_ids):
     rows=list(Submission.objects.select_for_update().filter(pk__in=ids).order_by('pk'))
     if len(rows)!=len(ids):raise DomainError(ErrorCode.NOT_FOUND,'submissionIds')
     active_owners=set(User.objects.filter(pk__in=[row.owner_id for row in rows],is_active=True).values_list('pk',flat=True))
-    if any(row.owner_id==user.pk for row in rows):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    if any(access.self_forbidden(user,row.owner_id) for row in rows):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
     if any(row.status!='RECEIPT_CONFIRMED' or row.owner_id not in active_owners for row in rows):
         raise DomainError(ErrorCode.GRADING_BATCH_INELIGIBLE,'submissionIds')
     key=lambda row:(row.package_id,row.package_snapshot['revision'],row.currency)

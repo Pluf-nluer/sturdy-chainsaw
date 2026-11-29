@@ -9,7 +9,7 @@ Bản API này ghi nhận việc bàn giao thực tế do nhân viên xác nhậ
 ## Điều kiện gom lô
 
 - Mỗi hồ sơ phải ở RECEIPT_CONFIRMED, có bản tiếp nhận mới nhất đã giải quyết hết sai lệch, có thẻ và có sự kiện OWNER_CONFIRMED liên kết đúng biên bản.
-- Owner còn hoạt động; nhân viên không tự lập/gửi lô chứa hồ sơ của chính mình.
+- Owner còn hoạt động; nhân viên không tự lập/gửi lô chứa hồ sơ của chính mình ngoài ngoại lệ fuzcake được cấp quyền ở mục GradeSubmit.
 - Các hồ sơ cùng package ID, package snapshot revision và currency. Không trộn tổ chức/cấp dịch vụ qua gói khác hoặc tự đổi gói.
 - Lấy toàn bộ thẻ của biên bản đã xác nhận, không lấy số lượng khai báo ban đầu. Không tách một hồ sơ qua nhiều lô trong API này.
 - Tổng thẻ phải đạt max(minimumCards cấu hình, minimumCards trong snapshot gói), không vượt maxCards; số hồ sơ không vượt maxSubmissions.
@@ -282,5 +282,9 @@ Mutation có ok/changed/batch hoặc proof/errors; query lỗi dùng top-level e
 ## Hành trình từ grader trở về
 
 [GRADING_RETURN_BATCHES](GRADING_RETURN_BATCHES.md) ghi actual whole-manifest return dispatch, progress và parcel receipt, có permission/evidence riêng. Ledger outbound cũ không bị đổi hoặc tự nhận kết quả grading; owner chỉ xem own manifest slice.
+
+## GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](GRADESUBMIT.md) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

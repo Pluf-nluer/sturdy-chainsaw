@@ -12,6 +12,7 @@ from apps.accounts.models import User, RateBucket
 from apps.accounts.services import require_user
 from apps.accounts.administration import identifier
 from apps.core.errors import DomainError, ErrorCode
+from . import access
 from . import submissions as intake, services as guide
 from .models import Submission, GradingCase, GradingCaseEvent
 from . import case_shipments
@@ -60,9 +61,10 @@ def bound(request,id,staff=False,lock=False):
     user=actor(request,staff,lock)
     rows=retained()
     if lock:rows=rows.select_for_update()
-    if not staff:rows=rows.filter(owner=user)
+    if not staff:rows=rows.filter(owner=access.owner(user))
     row=rows.filter(pk=identifier(id)).first()
     if row is None:raise DomainError(ErrorCode.NOT_FOUND,'id')
+    access.require_target_id(row.submission_id)
     return user,row
 
 
@@ -82,7 +84,7 @@ def detail(request,id,staff=False):
 
 def listing(request,staff=False,status=None,kind=None,shipment_leg=None,**values):
     user=actor(request,staff)
-    rows=retained() if staff else retained().filter(owner=user)
+    rows=retained() if staff else retained().filter(owner=access.owner(user))
     if status is not None:
         if status not in ACTIVE+TERMINAL:guide.invalid('status')
         rows=rows.filter(status=status)
@@ -147,16 +149,17 @@ def _open_case(request,submission_id,client_reference,kind,details,shipment_leg=
     details=intake.text(details,'details',config()['details_max_length'])
     payload=[submission_id,kind,details] if shipment_leg is None else ['SHIPMENT_CASE',submission_id,shipment_leg,shipment_id,kind,details]
     digest=hashlib.sha256(json.dumps(payload,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()
-    existing=GradingCase.objects.filter(owner=user,client_reference=reference).first()
+    existing=GradingCase.objects.filter(owner=access.owner(user),client_reference=reference).first()
     if existing:
         if not retained().filter(pk=existing.pk).exists():raise DomainError(ErrorCode.GRADING_CASE_EXPIRED,'clientReference')
         if existing.digest!=digest:raise DomainError(ErrorCode.CONFLICT,'clientReference')
         return project(existing),False
-    row=Submission.objects.select_for_update().filter(pk=submission_id,owner=user).first()
+    row=Submission.objects.select_for_update().filter(pk=submission_id,owner=access.owner(user)).first()
     if row is None:raise DomainError(ErrorCode.NOT_FOUND,'submissionId')
+    access.require_target(row)
     if row.status not in ELIGIBLE:raise DomainError(ErrorCode.GRADING_CASE_INELIGIBLE,'submissionId')
     if row.support_cases.filter(status__in=ACTIVE).exists():raise DomainError(ErrorCode.GRADING_CASE_ACTIVE,'submissionId')
-    if GradingCase.objects.filter(owner=user,status__in=ACTIVE).count()>=config()['max_open_cases']:
+    if GradingCase.objects.filter(owner=access.owner(user),status__in=ACTIVE).count()>=config()['max_open_cases']:
         raise DomainError(ErrorCode.GRADING_CASE_LIMIT)
     consume_budget(user)
     context=dict(submission_status=row.status,submission_revision=row.revision,package_code=row.package_snapshot['code'],
@@ -174,7 +177,7 @@ def _open_case(request,submission_id,client_reference,kind,details,shipment_leg=
             context['shipment']=dict(batch_id=member.batch_id,batch_code=member.batch.code,status=member.batch.status,
                 carrier=member.batch.carrier,tracking_number=member.batch.tracking_number,source='OPERATOR')
         else:context['shipment']=None
-    case=GradingCase.objects.create(owner=user,submission=row,client_reference=reference,digest=digest,kind=kind,details=details,context=context)
+    case=GradingCase.objects.create(owner=access.owner(user),submission=row,client_reference=reference,digest=digest,kind=kind,details=details,context=context)
     GradingCaseEvent.objects.create(case=case,actor=user,status=case.status,reason='OWNER_OPENED',revision=1)
     return project(case),True
 
@@ -183,7 +186,7 @@ def _open_case(request,submission_id,client_reference,kind,details,shipment_leg=
 def review(request,id,expected_revision,status,reason,message,internal_note='',next_update_at=None):
     """Append a case decision, without changing custody, carrier state, grading result or money."""
     user,row=bound(request,id,staff=True,lock=True)
-    if row.owner_id==user.pk:raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    if access.self_forbidden(user,row.owner_id):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
     intake.revision(row,expected_revision)
     if status not in REASONS or reason not in REASONS[status]:guide.invalid('reason' if status in REASONS else 'status')
     if row.status not in ACTIVE:raise DomainError(ErrorCode.GRADING_CASE_STATE)

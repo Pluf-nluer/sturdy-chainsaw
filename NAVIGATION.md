@@ -67,4 +67,12 @@ Tên chuẩn là **fuzcake setup**; lệnh chính là `fuzcake-setup`, `builtin-
 
 [Upload, tham chiếu tệp và đóng gian hàng vĩnh viễn](documents/modules/PRODUCT_MEDIA.md).
 
+## Sổ ví credit
+
+[WALLET_STATEMENT](documents/modules/WALLET_STATEMENT.md) — giao dịch, khoản giữ, liên kết đơn/đấu giá/SCO và đối soát local.
+
+## Hành trình GradeSubmit
+
+[GRADESUBMIT](documents/modules/GRADESUBMIT.md) mô tả catalog 22 mốc, scope/preview, lịch sử chỉnh sửa, nhánh kết thúc và thao tác Admin trong profile fuzcake.
+
 [Điều hướng tài liệu](NAVIGATION.md)

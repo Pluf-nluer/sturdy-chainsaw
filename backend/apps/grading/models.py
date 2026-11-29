@@ -457,3 +457,65 @@ class GradingListingEvent(models.Model):
     class Meta:
         constraints=[models.UniqueConstraint(fields=['actor','client_reference'],name='grading_listing_event_nonce'),
             models.UniqueConstraint(fields=['request','revision'],name='grading_listing_event_revision')]
+
+
+class GradeSubmitJourney(models.Model):
+    """Per-card operational timeline; source custody and consent ledgers stay authoritative."""
+    submission = models.OneToOneField(Submission, on_delete=models.PROTECT, related_name='journey')
+    phase = models.CharField(max_length=16, default='NOT_STARTED')
+    revision = models.PositiveIntegerField(default=1)
+    cards = models.JSONField(default=dict)
+    checks = models.JSONField(default=dict)
+    completed_at = models.DateTimeField(null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        permissions = [('view_grading_journeys', 'View private GradeSubmit queues and operational timelines'),
+                       ('manage_grading_journeys', 'Record evidenced GradeSubmit milestones and inspection corrections'),
+                       ('operate_fuzcake_grading', 'Perform explicitly audited fuzcake grading owner and self-operator actions')]
+        constraints = [models.CheckConstraint(condition=Q(revision__gte=1), name='grade_journey_revision_valid'),
+                       models.CheckConstraint(condition=(Q(phase='COMPLETED',completed_at__isnull=False) | Q(phase__in=['NOT_STARTED','ACTIVE','CANCELLED'],completed_at__isnull=True)),name='grade_journey_phase_valid')]
+
+
+class GradeSubmitCommand(models.Model):
+    """Actor-bound idempotent command, including atomic batch fanout or explicit delegation."""
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
+    client_reference = models.UUIDField()
+    digest = models.CharField(max_length=64)
+    operation = models.CharField(max_length=64)
+    capacity = models.CharField(max_length=24)
+    scope_kind = models.CharField(max_length=24)
+    scope_id = models.PositiveBigIntegerField()
+    affected = models.JSONField(default=list)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['actor', 'client_reference'], name='grade_command_actor_nonce'),
+                       models.CheckConstraint(condition=Q(capacity__in=['OPERATOR','DELEGATED_OWNER']), name='grade_command_capacity')]
+
+
+class GradeSubmitEvent(models.Model):
+    """Immutable actual observation or inspection correction, with owner/staff projections."""
+    journey = models.ForeignKey(GradeSubmitJourney, on_delete=models.PROTECT, related_name='events')
+    command = models.ForeignKey(GradeSubmitCommand, on_delete=models.PROTECT, related_name='events')
+    revision = models.PositiveIntegerField()
+    kind = models.CharField(max_length=24)
+    milestone = models.CharField(max_length=48)
+    card_references = models.JSONField(default=list)
+    before = models.JSONField(default=dict)
+    after = models.JSONField(default=dict)
+    source = models.JSONField(default=dict)
+    occurred_at = models.DateTimeField()
+    public_message = models.TextField()
+    internal_note = models.TextField(blank=True)
+    reason = models.TextField(blank=True)
+    evidence_reference = models.UUIDField(null=True)
+    private_expires_at = models.DateTimeField(db_index=True)
+    redacted_at = models.DateTimeField(null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['journey','revision'], name='grade_event_journey_revision'),
+                       models.UniqueConstraint(fields=['journey','command'], name='grade_event_command_once'),
+                       models.CheckConstraint(condition=Q(revision__gte=1,kind__in=['MILESTONE','ADOPTED','CHECK_REQUIRED','CHECK_RESOLVED','OWNER_ACTION','PUBLICATION_OBSERVED']), name='grade_event_kind_valid')]

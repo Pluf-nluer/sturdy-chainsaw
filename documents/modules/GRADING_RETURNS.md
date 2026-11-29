@@ -24,7 +24,7 @@ Quyết định HOLD/LIST_FOR_SALE không đủ điều kiện. Luồng demo kh�
 Admin cần role ADMIN đang hoạt động và permission riêng `grading.manage_grading_returns` để xem
 địa chỉ riêng và cập nhật hành trình. Quyền review intake, receive, outbound batch hoặc record result
 không cấp quyền này. Staff flag hoặc permission gán cho customer không đủ. Admin không được tự cập nhật
-hành trình của hồ sơ mình, kể cả superuser; owner endpoint không có admin bypass.
+hành trình của hồ sơ mình ngoài ngoại lệ Persona fuzcake có grant ở mục GradeSubmit; owner endpoint không có admin bypass.
 
 Cổng `grading_returns` độc lập với các cổng grading khác. Khi đã có dữ liệu đầu vào, có thể đọc/thao tác
 return demo mà không bật lại module upstream. Owner bị khóa không được dùng owner API; operator được
@@ -229,5 +229,13 @@ Owner dùng `myDemoGradingReturn(id)` để đọc hành trình và sau DELIVERE
 ## Hỗ trợ theo chặng trả owner
 
 [GRADING_SHIPMENT_CASES](GRADING_SHIPMENT_CASES.md) hỗ trợ RETURN_TO_OWNER từ request MANUAL còn hạn của chính owner. Không copy địa chỉ/phone/evidence, không dùng DEMO hoặc request CANCELLED/OWNER_CONFIRMED cho inquiry vận chuyển mới. Quyết định case không đổi carrier/status hoặc owner receipt.
+
+## GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](GRADESUBMIT.md) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
+
+## Liên kết hành trình quốc tế
+
+Với hồ sơ đã theo dõi GradeSubmit, chuyển kiện MANUAL sang IN_TRANSIT cần actual international-return parcel RECEIVED của đúng active outbound batch. PACKED hoặc owner chọn RETURN_DOMESTIC chưa đủ căn cứ bàn giao nội địa. Timeline bước 20/21 không tự cập nhật kiện hoặc xác nhận owner; bước 22 cần OWNER_CONFIRMED. Tombstone terminal sau private redaction giữ căn cứ xác nhận mà không trả lại địa chỉ.
 
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

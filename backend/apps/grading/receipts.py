@@ -8,6 +8,7 @@ from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 from apps.core.errors import DomainError, ErrorCode
+from apps.grading import access
 from apps.accounts.administration import identifier
 from . import services as guide, submissions as intake
 from .models import Submission, SubmissionEvent, IntakeReceipt, IntakeImage
@@ -33,10 +34,11 @@ def bound(request,id,staff=False,lock=False):
     if staff and (user.role!='ADMIN' or not user.has_perm('grading.receive_grading_cards')):
         raise DomainError(ErrorCode.AUTH_FORBIDDEN)
     rows=Submission.objects.select_for_update() if lock else Submission.objects
-    if not staff:rows=rows.filter(owner=user)
+    if not staff:rows=rows.filter(owner=access.owner(user))
     row=rows.filter(pk=identifier(id)).first()
     if row is None:raise DomainError(ErrorCode.NOT_FOUND,'id')
-    if staff and row.owner_id==user.pk:raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    if staff and access.self_forbidden(user,row.owner_id):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    access.require_target(row)
     return user,row
 
 

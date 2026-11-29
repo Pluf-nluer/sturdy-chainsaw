@@ -400,6 +400,44 @@ Administrative summary; private contacts are masked unless explicitly allowed.
 | `guaranteeEvents` | `[DemoGuaranteeEvent!]!` | — |  |
 | `userId` | `ID!` | — |  |
 
+## AdminGradeSubmitEvent
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `id` | `ID!` | — |  |
+| `kind` | `String!` | — |  |
+| `milestone` | `String!` | — |  |
+| `revision` | `Int!` | — |  |
+| `cardReferences` | `[String!]!` | — |  |
+| `occurredAt` | `DateTime!` | — |  |
+| `recordedAt` | `DateTime!` | — |  |
+| `publicMessage` | `String!` | — |  |
+| `isRedacted` | `Boolean!` | — |  |
+| `privateExpiresAt` | `DateTime!` | — |  |
+| `sourceKind` | `String!` | — |  |
+| `sourceId` | `ID!` | — |  |
+| `capacity` | `String!` | — |  |
+| `actorId` | `ID!` | — |  |
+| `internalNote` | `String!` | — |  |
+| `reason` | `String!` | — |  |
+| `evidenceReference` | `UUID` | — |  |
+| `before` | `GenericScalar!` | — |  |
+| `after` | `GenericScalar!` | — |  |
+| `source` | `GenericScalar!` | — |  |
+
+## AdminGradeSubmitHistory
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `items` | `[AdminGradeSubmitEvent!]!` | — |  |
+| `totalCount` | `Int!` | — |  |
+| `hasNextPage` | `Boolean!` | — |  |
+| `endId` | `ID` | — |  |
+
 ## AdminGradingBatch
 
 
@@ -2605,6 +2643,156 @@ The `GenericScalar` scalar type represents a generic GraphQL scalar value that c
 | `maxEventsPerOrder` | `Int!` | — |  |
 | `transferInstructions` | `String!` | — |  |
 
+## GradeSubmitAffected
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `canRecord` | `Boolean!` | — |  |
+| `blockers` | `[IssueType!]!` | — |  |
+| `submissionId` | `ID!` | — |  |
+| `submissionRevision` | `Int!` | — |  |
+| `journeyRevision` | `Int!` | — |  |
+| `cardReferences` | `[String!]!` | — |  |
+
+## GradeSubmitCard
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `reference` | `String!` | — |  |
+| `milestone` | `String!` | — |  |
+| `currentMilestone` | `String!` | — |  |
+| `checkRequired` | `Boolean!` | — |  |
+| `listingState` | `String` | — |  |
+| `publicationObservedAt` | `DateTime` | — |  |
+
+## GradeSubmitCommandProof
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `commandId` | `ID!` | — |  |
+| `operation` | `String!` | — |  |
+| `capacity` | `String!` | — |  |
+| `affected` | `[ID!]!` | — |  |
+| `createdAt` | `DateTime!` | — |  |
+
+## GradeSubmitConfig
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `enabled` | `Boolean!` | — |  |
+| `fuzcakeDelegationEnabled` | `Boolean!` | — |  |
+| `pageSize` | `Int!` | — |  |
+| `maxAffected` | `Int!` | — |  |
+| `maxEvents` | `Int!` | — |  |
+| `detailRetentionDays` | `Int!` | — |  |
+| `lookbackDays` | `Int!` | — |  |
+| `textMaxLength` | `Int!` | — |  |
+| `milestones` | `[GradeSubmitMilestone!]!` | — |  |
+| `ownerOperations` | `[String!]!` | — |  |
+
+## GradeSubmitEvent
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `id` | `ID!` | — |  |
+| `kind` | `String!` | — |  |
+| `milestone` | `String!` | — |  |
+| `revision` | `Int!` | — |  |
+| `cardReferences` | `[String!]!` | — |  |
+| `occurredAt` | `DateTime!` | — |  |
+| `recordedAt` | `DateTime!` | — |  |
+| `publicMessage` | `String!` | — |  |
+| `isRedacted` | `Boolean!` | — |  |
+| `privateExpiresAt` | `DateTime!` | — |  |
+| `sourceKind` | `String!` | — |  |
+| `sourceId` | `ID!` | — |  |
+| `capacity` | `String!` | — |  |
+
+## GradeSubmitHistory
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `items` | `[GradeSubmitEvent!]!` | — |  |
+| `totalCount` | `Int!` | — |  |
+| `hasNextPage` | `Boolean!` | — |  |
+| `endId` | `ID` | — |  |
+
+## GradeSubmitJourney
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `submissionId` | `ID!` | — |  |
+| `submissionStatus` | `String!` | — |  |
+| `submissionRevision` | `Int!` | — |  |
+| `revision` | `Int!` | — |  |
+| `status` | `String!` | — |  |
+| `cards` | `[GradeSubmitCard!]!` | — |  |
+| `completedAt` | `DateTime` | — |  |
+| `hasOpenCase` | `Boolean` | — |  |
+| `source` | `String!` | — |  |
+| `providerVerified` | `Boolean!` | — |  |
+
+## GradeSubmitMilestone
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `code` | `String!` | — |  |
+| `number` | `String!` | — |  |
+| `label` | `String!` | — |  |
+| `scopes` | `[String!]!` | — |  |
+
+## GradeSubmitOperation
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `ok` | `Boolean!` | — |  |
+| `recorded` | `Boolean!` | — |  |
+| `commandId` | `ID` | — |  |
+| `affected` | `[ID!]` | — |  |
+| `errors` | `[IssueType!]!` | — |  |
+
+## GradeSubmitPage
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `items` | `[GradeSubmitJourney!]!` | — |  |
+| `totalCount` | `Int!` | — |  |
+| `hasNextPage` | `Boolean!` | — |  |
+| `nextCursor` | `String` | — |  |
+
+## GradeSubmitPreview
+
+
+
+| Field | Type | Default for input | Description |
+|---|---|---|---|
+| `canRecord` | `Boolean!` | — |  |
+| `previewDigest` | `String!` | — |  |
+| `scopeKind` | `String!` | — |  |
+| `scopeId` | `ID!` | — |  |
+| `milestone` | `String!` | — |  |
+| `affected` | `[GradeSubmitAffected!]!` | — |  |
+
 ## GradingBatch
 
 
@@ -2955,6 +3143,7 @@ The `GenericScalar` scalar type represents a generic GraphQL scalar value that c
 
 | Field | Type | Default for input | Description |
 |---|---|---|---|
+| `journey` | `GradeSubmitJourney` | — |  |
 | `submissionId` | `ID!` | — |  |
 | `status` | `String!` | — |  |
 | `revision` | `Int!` | — |  |

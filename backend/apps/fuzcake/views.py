@@ -7,6 +7,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods
 from apps.core.errors import DomainError, ErrorCode
 from . import wallet as service
+from . import wallet_statement as statement
 
 
 def failure(error):
@@ -76,5 +77,40 @@ def wallet_topups(request, reference=None):
                 raise DomainError(ErrorCode.VALIDATION_INVALID, 'action', 'Choose confirm or cancel.')
             topup, row = service.act(request, reference, values.get('action'), values.get('walletScope'))
         return JsonResponse({'topup': topup, 'wallet': row})
+    except DomainError as error:
+        return failure(error)
+
+
+@never_cache
+@require_GET
+def wallet_statement(request, section, identifier=None, kind=None):
+    """Read the current wallet only; filters and signed cursors never select owners."""
+    try:
+        with transaction.atomic():
+            user, row = service.owned_wallet(request)
+            allowed = {'first', 'cursor', 'kind'} if section == 'transactions' else {'first', 'cursor', 'kind', 'side', 'status'}
+            if identifier is not None:
+                allowed = set() if section == 'transactions' else {'first', 'cursor', 'side'}
+            if section == 'reconciliation':
+                allowed = set()
+            if set(request.GET)-allowed or any(len(request.GET.getlist(key)) != 1 for key in request.GET):
+                statement.invalid('filters')
+            values = request.GET.dict()
+            if 'first' in values:
+                value = values['first']
+                if not value.isascii() or not value.isdecimal() or len(value) > 3:
+                    statement.invalid('first')
+                values['first'] = int(value)
+            if 'cursor' in values and not 1 <= len(values['cursor']) <= 2048:
+                statement.invalid('cursor')
+            if section == 'reconciliation':
+                result = statement.reconciliation(row)
+            elif section == 'transactions':
+                result = statement.transaction_detail(row, identifier) if identifier is not None else statement.transactions(row, **values)
+            elif identifier is not None:
+                result = statement.obligation_detail(row, kind, identifier, **values)
+            else:
+                result = statement.obligations(row, **values)
+            return JsonResponse({'ownerScope': service.wallet_scope(row), **result})
     except DomainError as error:
         return failure(error)

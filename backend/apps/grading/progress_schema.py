@@ -2,6 +2,7 @@
 """Typed owner-only grading overview; record references never grant write capabilities."""
 import graphene
 from . import progress
+from .journey_schema import GradeSubmitJourney
 
 
 class GradingProgressRecord(graphene.ObjectType):
@@ -30,6 +31,7 @@ class GradingProgressComponent(graphene.ObjectType):
 
 
 class GradingProgress(graphene.ObjectType):
+    journey=graphene.Field(GradeSubmitJourney)
     submission_id = graphene.ID(required=True)
     status = graphene.String(required=True)
     revision = graphene.Int(required=True)

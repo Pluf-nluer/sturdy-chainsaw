@@ -19,6 +19,7 @@ chi tiết do server tạo. Thứ tự danh mục giữ ổn định; thứ tự
 | `SELLER_NEWS` | Shop news | Người theo dõi shop tại lúc phát sinh tin; loại tài khoản không hạn chế |
 | `AUCTIONS` | Auctions | Chủ phiên, tài khoản đã bid, người follow; người thắng/người nhận SCO và chủ phiên nhận thêm thông báo offer riêng |
 | `PRODUCTS` | Products | Chủ favorite hoặc subscription sản phẩm; một người chỉ nhận một bản cho cùng sự kiện dù dùng cả hai |
+| `GRADING` | Grading | Chủ hồ sơ GradeSubmit, loại actual actor; sự kiện milestone, inspection, owner action và quan sát công khai |
 | `ACCOUNT` | Account & operations | Người gửi hồ sơ seller/chủ shop; admin có quyền `stores.review_sellerapplication` nhận hồ sơ cần duyệt |
 
 Danh mục có cả nhóm chưa có thông báo. API danh mục cần đăng nhập vì số lượng và tùy chọn là dữ liệu riêng.
@@ -196,5 +197,9 @@ WalletPaymentEvent ghi ORDERS outbox cùng trạng thái credit, đúng buyer/se
 ## Thông báo tin nhắn riêng
 
 Category MESSAGES có preference riêng cho tin mới trong [DIRECT_MESSAGES](DIRECT_MESSAGES.md). Outbox chỉ có lời nhắc chung và link hội thoại, không có body/tệp/filename/contact; chỉ SEND phát sự kiện, replay và thao tác đọc/sửa/gỡ/chặn không gửi lại. Admin không được đọc chat từ link nếu không là thành viên.
+
+## GradeSubmit outbox
+
+Sự kiện GradeSubmit tạo category GRADING, kind GRADESUBMIT_<event kind> trong transaction nghiệp vụ, key theo journey/revision. Body tối thiểu không mang internal note/evidence hoặc PII; target /grading. Dispatch áp dụng preference/dedupe/retention hiện có, không gửi email/SMS hoặc tạo activity. Không backfill các quan sát chưa xảy ra. [GRADESUBMIT](GRADESUBMIT.md) mô tả quyền đọc và private retention độc lập.
 
 [Điều hướng tài liệu](../../NAVIGATION.md)

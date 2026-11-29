@@ -4,6 +4,7 @@ from django.conf import settings
 from django.db import models
 
 CATEGORIES = (
+    ('GRADING', 'Grading', 'Grading milestones, inspections and recorded owner actions'),
     ('MESSAGES', 'Messages', 'New private messages'),
     ('ORDERS', 'Orders', 'Order, preparation, delivery and payment status'),
     ('SELLER_NEWS', 'Shop news', 'Updates from shops you follow'),

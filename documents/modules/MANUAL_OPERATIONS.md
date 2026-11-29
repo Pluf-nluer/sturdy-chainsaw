@@ -195,4 +195,8 @@ confirmation hai bên và điều kiện authorize disposition, không PSP autho
 
 [FUZCAKE_DELIVERY](FUZCAKE_DELIVERY.md) có quyền điều phối riêng, profile fuzcake và nguồn ghi nhận riêng. Admin quản lý hãng có thể ghi nhận kiện của đơn mình mua; đây không phải xác nhận nhận hàng, đồng thuận tài chính hoặc quyền ký thay buyer. API MANUAL chung từ chối sửa kiện courier đã liên kết.
 
+## GradeSubmit và phạm vi fuzcake
+
+[GradeSubmit](GRADESUBMIT.md) nối các workflow nguồn bằng 22 mốc có scope/per-card audit, preview và correction append-only. Ngoại lệ self-processing chỉ dành cho active Admin có `grading.operate_fuzcake_grading`, profile fuzcake bật delegation và cả actor/owner có Persona; quyền nghiệp vụ nguồn vẫn bắt buộc. API Admin owner-action riêng giữ owner thật, actor thật và xác nhận/điều khoản/revision canonical; owner endpoints không nhận selector hoặc thay request.user. Bootstrap và namespace ngoài fuzcake giữ cấm tự xử lý.
+
 [🧭 Điều hướng tài liệu](../../NAVIGATION.md)

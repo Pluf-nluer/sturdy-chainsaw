@@ -72,9 +72,15 @@ Luồng courier riêng: [FUZCAKE_DELIVERY](modules/FUZCAKE_DELIVERY.md) cấp m�
 
 [WALLET_ORDER_PAYMENTS](modules/WALLET_ORDER_PAYMENTS.md) nối order native với khoản giữ credit fuzcake riêng; không trộn vào sổ held transfer hoặc native charges.
 
+[WALLET_STATEMENT](modules/WALLET_STATEMENT.md) mô tả các API đọc giao dịch, khoản giữ của ví, liên kết order/auction/SCO và đối soát local cùng command operator chỉ đọc.
+
 
 ## Nhắn tin riêng và media
 
 [DIRECT_MESSAGES](modules/DIRECT_MESSAGES.md) mô tả hội thoại hai bên, nguồn liên hệ, sửa/trích dẫn, hộp thư/read/block, upload filesystem, quyền đọc file, retention và phục hồi kết quả gửi.
+
+## GradeSubmit
+
+Namespace `grading.journey`, `journey_owner`, `journey_publication` giữ timeline, signed preview, scoped Persona delegation, anonymous publication observation và cleanup. Models GradeSubmitJourney/Command/Event có migration và permission riêng; [GRADESUBMIT](modules/GRADESUBMIT.md) là hợp đồng scope, consent, cap và nâng cấp.
 
 [🧭 Điều hướng tài liệu](../NAVIGATION.md)

@@ -10,6 +10,7 @@ from apps.accounts.administration import identifier
 from apps.accounts.models import User
 from apps.accounts.services import require_user
 from apps.core.errors import DomainError, ErrorCode
+from apps.grading import access
 from . import submissions as intake, services as guide, batches
 from .models import Submission, SubmissionEvent, BatchMember, GradingBatch, GradingResult, GradingResultDecision, GradingReturnBatch
 
@@ -34,10 +35,11 @@ def actor(request,staff=False,lock=False,manual=False):
 
 def submission(id,user,staff=False,lock=False):
     rows=Submission.objects.select_for_update() if lock else Submission.objects
-    if not staff:rows=rows.filter(owner=user)
+    if not staff:rows=rows.filter(owner=access.owner(user))
     row=rows.filter(pk=identifier(id)).first()
     if row is None:raise DomainError(ErrorCode.NOT_FOUND,'submissionId')
-    if staff and row.owner_id==user.pk:raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    if staff and access.self_forbidden(user,row.owner_id):raise DomainError(ErrorCode.AUTH_FORBIDDEN)
+    access.require_target(row)
     return row
 
 
@@ -174,7 +176,7 @@ def _decide(request,submission_id,result_id,client_reference,expected_revision,d
     if decision not in ('CONFIRM','DISPUTE') or (decision=='CONFIRM' and action not in ACTIONS) or (decision=='DISPUTE' and (action or not message)):
         guide.invalid('decision')
     digest=batches.fingerprint('grading-result-decision' if mode=='DEMO' else 'manual-grading-result-decision',[row.pk,result_id,decision,action,message])
-    old=GradingResultDecision.objects.filter(owner=user,client_reference=ref).first()
+    old=GradingResultDecision.objects.filter(owner=access.owner(user),client_reference=ref).first()
     if old:
         if old.digest!=digest:raise DomainError(ErrorCode.CONFLICT,'clientReference')
         return decision_project(old),False
@@ -185,7 +187,7 @@ def _decide(request,submission_id,result_id,client_reference,expected_revision,d
     if decision=='CONFIRM' and result.unresolved_issues:raise DomainError(ErrorCode.GRADING_RESULT_UNRESOLVED)
     row.status='RESULT_CONFIRMED' if decision=='CONFIRM' else 'RESULT_DISPUTED';row.revision+=1
     row.save(update_fields=['status','revision','updated_at'])
-    receipt=GradingResultDecision.objects.create(result=result,owner=user,client_reference=ref,digest=digest,decision=decision,
+    receipt=GradingResultDecision.objects.create(result=result,owner=access.owner(user),client_reference=ref,digest=digest,decision=decision,
         requested_action=action,message=message,submission_revision=row.revision)
     SubmissionEvent.objects.create(submission=row,result=result,batch=result.member.batch,receipt=result.member.receipt,actor=user,status=row.status,
         reason='RESULTS_CONFIRMED' if decision=='CONFIRM' else 'RESULTS_DISPUTED',revision=row.revision,message=message)

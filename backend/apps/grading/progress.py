@@ -91,5 +91,7 @@ def overview(request, submission_id):
     sections.append(component('SUPPORT',p['grading_cases']['enabled'],cases,
         lambda row:record(row,'OWNER_SUPPORT_CASE',revision=row.revision,updated_at=row.updated_at),
         retained=retained_cases,status_field='status'))
+    from . import journey
+    timeline=journey.detail(request,submission.pk) if p['grading_journey']['enabled'] else None
     return dict(submission_id=submission.pk,status=submission.status,revision=submission.revision,
-                created_at=submission.created_at,updated_at=submission.updated_at,observed_at=timezone.now(),components=sections)
+                created_at=submission.created_at,updated_at=submission.updated_at,observed_at=timezone.now(),components=sections,journey=timeline)

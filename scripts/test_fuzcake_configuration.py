@@ -138,10 +138,47 @@ class FuzcakeConfigurationTests(unittest.TestCase):
             self.assertEqual(values['POLICY_ACCOUNTS_REGISTRATION_EMAIL_VERIFICATION_REQUIRED'], 'true')
             self.assertEqual(values['CATALOG_SEARCH_PRICE_DIGITS'],'24')
             self.assertEqual(values['CATALOG_SEARCH_PRICE_DECIMALS'],'4')
+
             first=(root/'.env').read_bytes()
             with patch.dict(os.environ, {'FUZCAKE_SETUP_ACK':'CREATE_FUZCAKE_DATA'}):
                 configure_fuzcake(root)
             self.assertEqual((root/'.env').read_bytes(), first)
+
+    def test_gradesubmit_flags_and_limits_are_explicit_atomic_and_preserve_existing_values(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);runtime=root/'.env';profile=root/'.env.fuzcake'
+            runtime.write_text('DJANGO_SECRET_KEY=preserved\nPOLICY_GRADING_JOURNEY_MAX_EVENTS=700\n')
+            profile.write_text('POLICY_GRADING_JOURNEY_ENABLED=true\nPOLICY_GRADING_JOURNEY_FUZCAKE_DELEGATION_ENABLED=false\nPOLICY_GRADING_JOURNEY_PAGE_SIZE=15\n')
+            with patch.dict(os.environ, {'FUZCAKE_SETUP_ACK':'CREATE_FUZCAKE_DATA'}):configure_fuzcake(root)
+            values=read_env(runtime)
+            self.assertEqual(values['POLICY_GRADING_JOURNEY_ENABLED'],'true')
+            self.assertEqual(values['POLICY_GRADING_JOURNEY_FUZCAKE_DELEGATION_ENABLED'],'false')
+            self.assertEqual(values['POLICY_GRADING_JOURNEY_PAGE_SIZE'],'15')
+            self.assertEqual(values['POLICY_GRADING_JOURNEY_MAX_EVENTS'],'700')
+            before=runtime.read_bytes()
+            for suffix,value in (('ENABLED','invalid'),('FUZCAKE_DELEGATION_ENABLED','invalid'),('PAGE_SIZE','101'),('MAX_EVENTS','49'),('DETAIL_RETENTION_DAYS','0'),('CLEANUP_BATCH_SIZE','501')):
+                profile.write_text('POLICY_GRADING_JOURNEY_'+suffix+'='+value+'\n')
+                with patch.dict(os.environ, {'FUZCAKE_SETUP_ACK':'CREATE_FUZCAKE_DATA'}),self.assertRaises(ValueError):configure_fuzcake(root)
+                self.assertEqual(runtime.read_bytes(),before)
+            self.assertEqual(read_env(runtime)['DJANGO_SECRET_KEY'],'preserved')
+
+    def test_wallet_statement_page_bound_is_optional_validated_and_atomic(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            runtime=root/'.env';profile=root/'.env.fuzcake'
+            for value in ('0','101','invalid'):
+                runtime.write_text('DJANGO_SECRET_KEY=preserved\nFUZCAKE_WALLET_STATEMENT_PAGE_SIZE=25\n')
+                profile.write_text('FUZCAKE_WALLET_STATEMENT_PAGE_SIZE='+value+'\n')
+                before=runtime.read_bytes()
+                with patch.dict(os.environ, {'FUZCAKE_SETUP_ACK':'CREATE_FUZCAKE_DATA'}), self.assertRaises(ValueError):
+                    configure_fuzcake(root)
+                self.assertEqual(runtime.read_bytes(),before)
+            profile.write_text('FUZCAKE_WALLET_STATEMENT_PAGE_SIZE=10\n')
+            with patch.dict(os.environ, {'FUZCAKE_SETUP_ACK':'CREATE_FUZCAKE_DATA'}):configure_fuzcake(root)
+            self.assertEqual(read_env(runtime)['FUZCAKE_WALLET_STATEMENT_PAGE_SIZE'],'10')
+            profile.write_text('')
+            with patch.dict(os.environ, {'FUZCAKE_SETUP_ACK':'CREATE_FUZCAKE_DATA'}):configure_fuzcake(root)
+            self.assertEqual(read_env(runtime)['FUZCAKE_WALLET_STATEMENT_PAGE_SIZE'],'10')
 
     def test_missing_ack_leaves_configuration_untouched(self):
         with tempfile.TemporaryDirectory() as directory:

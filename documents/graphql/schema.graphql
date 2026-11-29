@@ -238,6 +238,16 @@ type Query {
   myConversations(first: Int, beforeId: String, search: String, unreadOnly: Boolean): DirectConversationPage!
   myConversation(id: UUID!): DirectConversationView!
   myConversationMessages(id: UUID!, first: Int, beforeId: ID, search: String): DirectMessagePage!
+  gradeSubmitConfig: GradeSubmitConfig!
+  adminGradeSubmitCommand(clientReference: UUID!): GradeSubmitCommandProof!
+  myGradeSubmitJourney(submissionId: ID!): GradeSubmitJourney!
+  adminGradeSubmitJourney(submissionId: ID!): GradeSubmitJourney!
+  myGradeSubmitJourneys(first: Int, cursor: String, status: String, packageCode: String, cardQuery: String, milestone: String, checkRequired: Boolean, outboundBatchId: ID, internationalReturnId: ID, ownerReturnId: ID): GradeSubmitPage!
+  adminGradeSubmitJourneys(first: Int, cursor: String, status: String, packageCode: String, cardQuery: String, milestone: String, checkRequired: Boolean, outboundBatchId: ID, internationalReturnId: ID, ownerReturnId: ID): GradeSubmitPage!
+  myGradeSubmitHistory(submissionId: ID!, first: Int, beforeId: ID): GradeSubmitHistory!
+  adminGradeSubmitHistory(submissionId: ID!, first: Int, beforeId: ID): AdminGradeSubmitHistory!
+  adminGradeSubmitPreview(scopeKind: String!, scopeId: ID!, milestone: String!, kind: String = "MILESTONE", cardReferences: [String!]): GradeSubmitPreview!
+  adminGradeSubmitOwnerOffer(submissionId: ID!, kind: String!): GenericScalar!
   serviceVersion: String!
   publicConfig: PublicConfig!
 }
@@ -2834,6 +2844,7 @@ type AdminGradingReturnBatchEvent {
 }
 
 type GradingProgress {
+  journey: GradeSubmitJourney
   submissionId: ID!
   status: String!
   revision: Int!
@@ -2841,6 +2852,28 @@ type GradingProgress {
   updatedAt: DateTime!
   observedAt: DateTime!
   components: [GradingProgressComponent!]!
+}
+
+type GradeSubmitJourney {
+  submissionId: ID!
+  submissionStatus: String!
+  submissionRevision: Int!
+  revision: Int!
+  status: String!
+  cards: [GradeSubmitCard!]!
+  completedAt: DateTime
+  hasOpenCase: Boolean
+  source: String!
+  providerVerified: Boolean!
+}
+
+type GradeSubmitCard {
+  reference: String!
+  milestone: String!
+  currentMilestone: String!
+  checkRequired: Boolean!
+  listingState: String
+  publicationObservedAt: DateTime
 }
 
 type GradingProgressComponent {
@@ -3632,6 +3665,112 @@ type DirectMessagePage {
   endId: ID
 }
 
+type GradeSubmitConfig {
+  enabled: Boolean!
+  fuzcakeDelegationEnabled: Boolean!
+  pageSize: Int!
+  maxAffected: Int!
+  maxEvents: Int!
+  detailRetentionDays: Int!
+  lookbackDays: Int!
+  textMaxLength: Int!
+  milestones: [GradeSubmitMilestone!]!
+  ownerOperations: [String!]!
+}
+
+type GradeSubmitMilestone {
+  code: String!
+  number: String!
+  label: String!
+  scopes: [String!]!
+}
+
+type GradeSubmitCommandProof {
+  commandId: ID!
+  operation: String!
+  capacity: String!
+  affected: [ID!]!
+  createdAt: DateTime!
+}
+
+type GradeSubmitPage {
+  items: [GradeSubmitJourney!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  nextCursor: String
+}
+
+type GradeSubmitHistory {
+  items: [GradeSubmitEvent!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type GradeSubmitEvent {
+  id: ID!
+  kind: String!
+  milestone: String!
+  revision: Int!
+  cardReferences: [String!]!
+  occurredAt: DateTime!
+  recordedAt: DateTime!
+  publicMessage: String!
+  isRedacted: Boolean!
+  privateExpiresAt: DateTime!
+  sourceKind: String!
+  sourceId: ID!
+  capacity: String!
+}
+
+type AdminGradeSubmitHistory {
+  items: [AdminGradeSubmitEvent!]!
+  totalCount: Int!
+  hasNextPage: Boolean!
+  endId: ID
+}
+
+type AdminGradeSubmitEvent {
+  id: ID!
+  kind: String!
+  milestone: String!
+  revision: Int!
+  cardReferences: [String!]!
+  occurredAt: DateTime!
+  recordedAt: DateTime!
+  publicMessage: String!
+  isRedacted: Boolean!
+  privateExpiresAt: DateTime!
+  sourceKind: String!
+  sourceId: ID!
+  capacity: String!
+  actorId: ID!
+  internalNote: String!
+  reason: String!
+  evidenceReference: UUID
+  before: GenericScalar!
+  after: GenericScalar!
+  source: GenericScalar!
+}
+
+type GradeSubmitPreview {
+  canRecord: Boolean!
+  previewDigest: String!
+  scopeKind: String!
+  scopeId: ID!
+  milestone: String!
+  affected: [GradeSubmitAffected!]!
+}
+
+type GradeSubmitAffected {
+  canRecord: Boolean!
+  blockers: [IssueType!]!
+  submissionId: ID!
+  submissionRevision: Int!
+  journeyRevision: Int!
+  cardReferences: [String!]!
+}
+
 type PublicConfig {
   directMessaging: DirectMessagingPolicy!
   walletPayments: WalletPaymentsPolicy!
@@ -4388,6 +4527,10 @@ type Mutation {
   changeMyDirectMessage(accountScope: String!, action: String!, body: String, clientReference: UUID!, expectedRevision: Int!, id: ID!): DirectResult
   setMyConversationState(accountScope: String!, action: String!, clientReference: UUID!, expectedRevision: Int, id: UUID!, throughMessageId: ID): DirectResult
   dropMyMessageUpload(accountScope: String!, clientReference: UUID!, id: UUID!): DirectResult
+  submitAdminFuzcakeGrading(acceptedTerms: Boolean!, cards: [SubmissionCardInput!]!, clientReference: UUID!, expectedPackageRevision: Int!, operationsConfirmed: Boolean!, ownerId: ID!, packageCode: String!, termsVersion: String!): GradeSubmitOperation
+  recordAdminGradeSubmitMilestone(cardReferences: [String!], clientReference: UUID!, evidenceReference: UUID!, internalNote: String = "", kind: String = "MILESTONE", milestone: String!, occurredAt: DateTime!, operationsConfirmed: Boolean!, previewDigest: String!, publicMessage: String!, reason: String = "", scopeId: ID!, scopeKind: String!): GradeSubmitOperation
+  observeAdminGradeSubmitPublication(clientReference: UUID!, expectedProductRevision: Int!, listingId: UUID!, operationsConfirmed: Boolean!): GradeSubmitOperation
+  executeAdminGradeSubmitOwnerAction(arguments: GenericScalar!, clientReference: UUID!, operation: String!, operationsConfirmed: Boolean!, submissionId: ID!): GradeSubmitOperation
 }
 
 """An explicit desired-state save or sync result with safe errors."""
@@ -5146,5 +5289,13 @@ type DirectResult {
   conversation: DirectConversationView
   message: DirectMessageView
   attachment: DirectAttachmentView
+  errors: [IssueType!]!
+}
+
+type GradeSubmitOperation {
+  ok: Boolean!
+  recorded: Boolean!
+  commandId: ID
+  affected: [ID!]
   errors: [IssueType!]!
 }

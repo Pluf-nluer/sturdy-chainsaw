@@ -133,4 +133,8 @@ Khiếu nại có scope riêng từng seller slice; trạng thái prepare/handov
 manual custody không đồng nghĩa ngân hàng giữ hạn mức. [MODULE_REFERENCE](MODULE_REFERENCE.md) nối các
 namespace với contract, không thay đổi danh mục yêu cầu nguồn 102 chức năng.
 
+## GradeSubmit backend
+
+[GradeSubmit](modules/GRADESUBMIT.md) quản lý 22 mốc theo hồ sơ/thẻ/lô/kiện, preview affected set, lịch sử kiểm lại, Admin owner actions trong namespace fuzcake và ba nhánh trả thẻ/đăng bán/lưu kho. Source workflows giữ authority; draft khác public observation, delivered khác owner confirmation. API đọc/ghi có hợp đồng riêng; giao diện mới cần triển khai trên các API này.
+
 [🧭 Điều hướng tài liệu](../NAVIGATION.md)

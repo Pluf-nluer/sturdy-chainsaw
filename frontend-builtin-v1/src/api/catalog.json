@@ -655,6 +655,308 @@
     "args": []
   },
   {
+    "name": "adminGradeSubmitCommand",
+    "operationName": "AdminGradeSubmitCommand",
+    "kind": "query",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "clientReference",
+        "type": "UUID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "UUID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "adminGradeSubmitHistory",
+    "operationName": "AdminGradeSubmitHistory",
+    "kind": "query",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "submissionId",
+        "type": "ID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "first",
+        "type": "Int",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Int",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "beforeId",
+        "type": "ID",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "adminGradeSubmitJourney",
+    "operationName": "AdminGradeSubmitJourney",
+    "kind": "query",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "submissionId",
+        "type": "ID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "adminGradeSubmitJourneys",
+    "operationName": "AdminGradeSubmitJourneys",
+    "kind": "query",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "first",
+        "type": "Int",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Int",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "cursor",
+        "type": "String",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "status",
+        "type": "String",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "packageCode",
+        "type": "String",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "cardQuery",
+        "type": "String",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "milestone",
+        "type": "String",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "checkRequired",
+        "type": "Boolean",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Boolean",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "outboundBatchId",
+        "type": "ID",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "internationalReturnId",
+        "type": "ID",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "ownerReturnId",
+        "type": "ID",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "adminGradeSubmitOwnerOffer",
+    "operationName": "AdminGradeSubmitOwnerOffer",
+    "kind": "query",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "submissionId",
+        "type": "ID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "kind",
+        "type": "String!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "adminGradeSubmitPreview",
+    "operationName": "AdminGradeSubmitPreview",
+    "kind": "query",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "scopeKind",
+        "type": "String!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "scopeId",
+        "type": "ID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "milestone",
+        "type": "String!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "kind",
+        "type": "String",
+        "required": false,
+        "default": "MILESTONE",
+        "hasDefault": true,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "cardReferences",
+        "type": "[String!]",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": true,
+        "options": []
+      }
+    ]
+  },
+  {
     "name": "adminGradingBatch",
     "operationName": "AdminGradingBatch",
     "kind": "query",
@@ -2863,6 +3165,15 @@
     ]
   },
   {
+    "name": "gradeSubmitConfig",
+    "operationName": "GradeSubmitConfig",
+    "kind": "query",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": []
+  },
+  {
     "name": "gradingBatchCandidates",
     "operationName": "GradingBatchCandidates",
     "kind": "query",
@@ -4233,6 +4544,190 @@
         "name": "id",
         "type": "ID!",
         "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "myGradeSubmitHistory",
+    "operationName": "MyGradeSubmitHistory",
+    "kind": "query",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "submissionId",
+        "type": "ID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "first",
+        "type": "Int",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Int",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "beforeId",
+        "type": "ID",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "myGradeSubmitJourney",
+    "operationName": "MyGradeSubmitJourney",
+    "kind": "query",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "submissionId",
+        "type": "ID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "myGradeSubmitJourneys",
+    "operationName": "MyGradeSubmitJourneys",
+    "kind": "query",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "first",
+        "type": "Int",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Int",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "cursor",
+        "type": "String",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "status",
+        "type": "String",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "packageCode",
+        "type": "String",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "cardQuery",
+        "type": "String",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "milestone",
+        "type": "String",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "checkRequired",
+        "type": "Boolean",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Boolean",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "outboundBatchId",
+        "type": "ID",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "internationalReturnId",
+        "type": "ID",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "ownerReturnId",
+        "type": "ID",
+        "required": false,
         "default": null,
         "hasDefault": false,
         "description": "",
@@ -12064,6 +12559,71 @@
     ]
   },
   {
+    "name": "executeAdminGradeSubmitOwnerAction",
+    "operationName": "ExecuteAdminGradeSubmitOwnerAction",
+    "kind": "mutation",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "arguments",
+        "type": "GenericScalar!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "GenericScalar",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "clientReference",
+        "type": "UUID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "UUID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "operation",
+        "type": "String!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "operationsConfirmed",
+        "type": "Boolean!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Boolean",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "submissionId",
+        "type": "ID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
     "name": "followAuctionPreview",
     "operationName": "FollowAuctionPreview",
     "kind": "mutation",
@@ -12715,6 +13275,60 @@
         "hasDefault": false,
         "description": "",
         "scalar": "ID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "observeAdminGradeSubmitPublication",
+    "operationName": "ObserveAdminGradeSubmitPublication",
+    "kind": "mutation",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "clientReference",
+        "type": "UUID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "UUID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "expectedProductRevision",
+        "type": "Int!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Int",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "listingId",
+        "type": "UUID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "UUID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "operationsConfirmed",
+        "type": "Boolean!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Boolean",
         "json": false,
         "options": []
       }
@@ -13844,6 +14458,159 @@
         "hasDefault": false,
         "description": "",
         "scalar": "UUID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "recordAdminGradeSubmitMilestone",
+    "operationName": "RecordAdminGradeSubmitMilestone",
+    "kind": "mutation",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "cardReferences",
+        "type": "[String!]",
+        "required": false,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": true,
+        "options": []
+      },
+      {
+        "name": "clientReference",
+        "type": "UUID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "UUID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "evidenceReference",
+        "type": "UUID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "UUID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "internalNote",
+        "type": "String",
+        "required": false,
+        "default": "",
+        "hasDefault": true,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "kind",
+        "type": "String",
+        "required": false,
+        "default": "MILESTONE",
+        "hasDefault": true,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "milestone",
+        "type": "String!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "occurredAt",
+        "type": "DateTime!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "DateTime",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "operationsConfirmed",
+        "type": "Boolean!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Boolean",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "previewDigest",
+        "type": "String!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "publicMessage",
+        "type": "String!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "reason",
+        "type": "String",
+        "required": false,
+        "default": "",
+        "hasDefault": true,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "scopeId",
+        "type": "ID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "scopeKind",
+        "type": "String!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
         "json": false,
         "options": []
       }
@@ -18284,6 +19051,104 @@
         "hasDefault": false,
         "description": "",
         "scalar": "ID",
+        "json": false,
+        "options": []
+      }
+    ]
+  },
+  {
+    "name": "submitAdminFuzcakeGrading",
+    "operationName": "SubmitAdminFuzcakeGrading",
+    "kind": "mutation",
+    "group": "Grading & warehouse",
+    "module": "apps.grading.journey_schema",
+    "description": "",
+    "args": [
+      {
+        "name": "acceptedTerms",
+        "type": "Boolean!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Boolean",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "cards",
+        "type": "[SubmissionCardInput!]!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "SubmissionCardInput",
+        "json": true,
+        "options": []
+      },
+      {
+        "name": "clientReference",
+        "type": "UUID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "UUID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "expectedPackageRevision",
+        "type": "Int!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Int",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "operationsConfirmed",
+        "type": "Boolean!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "Boolean",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "ownerId",
+        "type": "ID!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "ID",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "packageCode",
+        "type": "String!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
+        "json": false,
+        "options": []
+      },
+      {
+        "name": "termsVersion",
+        "type": "String!",
+        "required": true,
+        "default": null,
+        "hasDefault": false,
+        "description": "",
+        "scalar": "String",
         "json": false,
         "options": []
       }

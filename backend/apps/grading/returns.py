@@ -12,6 +12,7 @@ from apps.accounts.models import User, Address
 from apps.accounts.services import require_user
 from apps.accounts.administration import identifier
 from apps.core.errors import DomainError, ErrorCode
+from apps.grading import access
 from . import submissions as intake, batches, services as guide
 from apps.core import provenance as pr
 from .models import Submission, GradingResultDecision, GradingReturnRequest as Request, GradingReturnEvent as Event
@@ -77,7 +78,7 @@ def detail(request, id, staff=False, mode='DEMO'):
     pr.validate(mode);user = actor(request, staff, mode=mode)
     rows = Request.objects.select_related('decision')
     if not staff:
-        rows = rows.filter(owner=user)
+        rows = rows.filter(owner=access.owner(user))
     row = rows.filter(pk=identifier(id),mode=mode).first()
     if row is None:
         raise DomainError(ErrorCode.NOT_FOUND, 'id')
@@ -90,7 +91,7 @@ def listing(request, staff=False, before_id=None, status=None, mode='DEMO'):
     pr.validate(mode);user = actor(request, staff, mode=mode)
     rows = retained().filter(mode=mode).select_related('decision')
     if not staff:
-        rows = rows.filter(owner=user)
+        rows = rows.filter(owner=access.owner(user))
     if before_id is not None:
         rows = rows.filter(pk__lt=identifier(before_id, 'beforeId'))
     if status is not None:
@@ -141,13 +142,14 @@ def create(request, submission_id, address_id, client_reference, expected_submis
     (acknowledge if mode=='DEMO' else pr.ack)(demo_accepted)
     if confirm_address is not True:
         raise DomainError(ErrorCode.GRADING_RETURN_ACK_REQUIRED, 'confirmAddress')
-    submission = Submission.objects.select_for_update().filter(pk=identifier(submission_id, 'submissionId'), owner=user).first()
+    submission = Submission.objects.select_for_update().filter(pk=identifier(submission_id, 'submissionId'), owner=access.owner(user)).first()
     if submission is None:
         raise DomainError(ErrorCode.NOT_FOUND, 'submissionId')
+    access.require_target(submission)
     address_id = identifier(address_id, 'addressId')
     nonce = batches.reference(client_reference)
     digest = fingerprint(pr.bind(['CREATE', user.pk, submission.pk, address_id, expected_submission_revision],mode))
-    old = Request.objects.filter(owner=user, client_reference=nonce).select_related('decision').first()
+    old = Request.objects.filter(owner=access.owner(user), client_reference=nonce).select_related('decision').first()
     if old:
         pr.require(old,mode)
         if expired(old):
@@ -164,11 +166,11 @@ def create(request, submission_id, address_id, client_reference, expected_submis
         raise DomainError(ErrorCode.GRADING_RETURN_STATE)
     if Request.objects.filter(submission=submission).count() >= config()['max_requests_per_submission']:
         raise DomainError(ErrorCode.GRADING_RETURN_LIMIT)
-    address = Address.objects.select_for_update().filter(pk=address_id, user=user).first()
+    address = Address.objects.select_for_update().filter(pk=address_id, user=access.owner(user)).first()
     if address is None:
         raise DomainError(ErrorCode.NOT_FOUND, 'addressId')
     snapshot = address_snapshot(address)
-    row = Request.objects.create(submission=submission, decision=decision, owner=user, client_reference=nonce,
+    row = Request.objects.create(submission=submission, decision=decision, owner=access.owner(user), client_reference=nonce,
         digest=digest, address_id_snapshot=address_id, address_snapshot=snapshot, card_references=refs, last_observed_at=timezone.now(),mode=mode)
     append(row, user, nonce, digest)
     return project(row), True
@@ -182,14 +184,15 @@ def update(request, id, client_reference, expected_revision, status, demo_accept
     (acknowledge if mode=='DEMO' else pr.ack)(demo_accepted)
     evidence=pr.evidence(evidence_reference,mode) if staff else None
     if not staff and evidence_reference is not None:guide.invalid('evidenceReference')
-    candidates = Request.objects if staff else Request.objects.filter(owner=user)
+    candidates = Request.objects if staff else Request.objects.filter(owner=access.owner(user))
     candidate = candidates.filter(pk=identifier(id)).first()
     if candidate is None:
         raise DomainError(ErrorCode.NOT_FOUND, 'id')
     submission = Submission.objects.select_for_update().get(pk=candidate.submission_id)
     row = Request.objects.select_for_update().select_related('decision').get(pk=candidate.pk)
+    access.require_target(submission)
     pr.require(row,mode)
-    if staff and row.owner_id == user.pk:
+    if staff and access.self_forbidden(user,row.owner_id):
         raise DomainError(ErrorCode.AUTH_FORBIDDEN)
     if expired(row):
         raise DomainError(ErrorCode.GRADING_RETURN_EXPIRED)
@@ -232,6 +235,11 @@ def update(request, id, client_reference, expected_revision, status, demo_accept
     if staff and observed_at < row.last_observed_at:
         guide.invalid('observedAt')
     dispatching = row.status == 'PACKED' and status == 'IN_TRANSIT'
+    if dispatching and mode=='MANUAL':
+        from .models import GradeSubmitJourney, GradingReturnBatch
+        if GradeSubmitJourney.objects.filter(submission=submission).exists():
+            if not GradingReturnBatch.objects.filter(outbound=row.decision.result.member.batch,status='RECEIVED').exists():
+                raise DomainError(ErrorCode.GRADING_RETURN_BATCH_STATE)
     if dispatching:
         if not carrier or not tracking_number:
             guide.invalid('trackingNumber')
