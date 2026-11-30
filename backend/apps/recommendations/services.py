@@ -29,13 +29,13 @@ def _clamp_limit(limit):
 # ── Write path ───────────────────────────────────────────────────────────────
 
 def refresh(user) -> dict:
-    """Recompute scores from ActivityEvent and persist to RecommendationCache.
+    """Recompute scores from recent ActivityEvent + Favorites and persist to RecommendationCache.
 
     Replaces the previous cache for this user atomically (delete + bulk_create).
     Returns a summary dict suitable for returning to the caller.
     """
     subject_id = make_subject(user)
-    scored = compute_scores(subject_id)
+    scored = compute_scores(subject_id, user=user)
 
     # Persist profile stats snapshot
     UserBrowsingProfile.objects.update_or_create(

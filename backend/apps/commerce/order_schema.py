@@ -11,6 +11,7 @@ from . import orders
 
 
 class BuyerOrderLine(graphene.ObjectType):
+    product_id=graphene.String()
     product_name=graphene.String(required=True)
     variant_name=graphene.String(required=True)
     sku=graphene.String()

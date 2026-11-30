@@ -62,9 +62,17 @@ def refresh_active_users_recommendations():
 
     logger.info('recommendations: refreshing %d active subjects', len(active_subjects))
 
+    # Build subject_id -> User lookup so Favorites are included in periodic refresh
+    subject_user_map = {}
+    active_set = set(active_subjects)
+    for u in User.objects.filter(is_active=True).only('id', 'date_joined'):
+        sid = make_subject(u)
+        if sid in active_set:
+            subject_user_map[sid] = u
+
     for subject_id in active_subjects:
         try:
-            scored = compute_scores(subject_id)
+            scored = compute_scores(subject_id, user=subject_user_map.get(subject_id))
             # Atomic replace
             UserBrowsingProfile.objects.update_or_create(
                 subject_id=subject_id,
