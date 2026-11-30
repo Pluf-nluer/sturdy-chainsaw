@@ -15,7 +15,6 @@ from django.utils import timezone
 from datetime import timedelta
 from apps.core.errors import DomainError, ErrorCode
 from apps.accounts.models import User
-from apps.accounts.administration import administrator, identifier
 from apps.activity.contract import TYPES
 
 
@@ -58,6 +57,7 @@ class AdminRecommendationPage(graphene.ObjectType):
 
 def _resolve_target(user_id: str) -> User:
     """Validate user_id and return the User object; raise DomainError if not found."""
+    from apps.accounts.administration import identifier
     target_id = identifier(user_id, 'userId')
     target = User.objects.filter(pk=target_id).first()
     if target is None:
@@ -69,6 +69,7 @@ def _resolve_target(user_id: str) -> User:
 
 def resolve_admin_user_activity(root, info, user_id, type=None, first=None, before_id=None):
     """Admin: paginated activity event log for a given user."""
+    from apps.accounts.administration import administrator, identifier
     administrator(info.context)  # re-reads actor from DB; raises if not ADMIN
 
     from apps.activity.collector import subject as make_subject
@@ -120,6 +121,7 @@ def resolve_admin_user_activity(root, info, user_id, type=None, first=None, befo
 
 def resolve_admin_user_recommendations(root, info, user_id, limit=10):
     """Admin: view the cached recommendation list for a given user."""
+    from apps.accounts.administration import administrator
     administrator(info.context)
 
     from apps.activity.collector import subject as make_subject
