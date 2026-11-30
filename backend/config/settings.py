@@ -23,7 +23,7 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "false").lower() == "true"
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,api").split(",")
 CSRF_TRUSTED_ORIGINS = [x for x in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if x]
 INSTALLED_APPS = ["django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
-                  "django.contrib.staticfiles", "graphene_django", "apps.core", "apps.legal", "apps.fuzcake", "apps.accounts", "apps.stores", "apps.catalog", "apps.commerce", "apps.activity", "apps.conversations", "apps.moderation", "apps.buying_requests", "apps.grading", "apps.reporting", "apps.auctions", "apps.warehouse", "apps.notifications.apps.NotificationsConfig"]
+                  "django.contrib.staticfiles", "graphene_django", "apps.core", "apps.legal", "apps.fuzcake", "apps.accounts", "apps.stores", "apps.catalog", "apps.commerce", "apps.activity", "apps.conversations", "apps.moderation", "apps.buying_requests", "apps.grading", "apps.reporting", "apps.auctions", "apps.warehouse", "apps.notifications.apps.NotificationsConfig", "apps.recommendations"]
 MIDDLEWARE = ["apps.core.middleware.RequestIdMiddleware", "apps.core.access.TunnelAccessMiddleware",
               "django.middleware.security.SecurityMiddleware",
               "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -216,6 +216,17 @@ CELERY_BEAT_SCHEDULE = {
     'prune-account-status-history': {
         'task': 'apps.core.tasks.prune_account_status_history',
         'schedule': crontab(hour=3, minute=0),
+        'options': {'queue': 'cxtra'},
+    },
+    # ── Personalization / Recommendations ────────────────────────────────────
+    'recommendations-refresh-active-users': {
+        'task': 'recommendations.refresh_active_users_recommendations',
+        'schedule': 900.0,  # every 15 minutes
+        'options': {'queue': 'cxtra'},
+    },
+    'recommendations-cleanup-stale': {
+        'task': 'recommendations.cleanup_stale_recommendations',
+        'schedule': crontab(hour=2, minute=0),  # daily at 02:00
         'options': {'queue': 'cxtra'},
     },
 }

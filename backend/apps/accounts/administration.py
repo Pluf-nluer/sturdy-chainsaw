@@ -10,6 +10,11 @@ from apps.core.errors import DomainError, ErrorCode
 from .models import User, AccountStatusEvent
 from .services import require_user
 from .schema import IssueType
+from apps.recommendations.admin_schema import (
+    AdminActivityPage, AdminRecommendationPage,
+    AdminActivityEventType, AdminRecommendationItem,
+    resolve_admin_user_activity, resolve_admin_user_recommendations,
+)
 
 REASONS = ('POLICY_VIOLATION', 'SECURITY_REVIEW', 'USER_REQUEST', 'ADMIN_CORRECTION')
 
@@ -97,6 +102,23 @@ class AccountAdministrationQuery(graphene.ObjectType):
     admin_account = graphene.Field(AdminAccount, id=graphene.ID(required=True), required=True)
     account_status_history = graphene.Field(AccountStatusPage, user_id=graphene.ID(required=True),
                                            first=graphene.Int(), before_id=graphene.ID(), required=True)
+    # ── Personalization: admin can inspect any user's browsing activity ──────
+    admin_user_activity = graphene.Field(
+        AdminActivityPage,
+        user_id=graphene.ID(required=True),
+        type=graphene.String(),
+        first=graphene.Int(),
+        before_id=graphene.ID(),
+        required=True,
+        description='Admin: paginated activity event log for a given user (requires ADMIN role).',
+    )
+    admin_user_recommendations = graphene.Field(
+        AdminRecommendationPage,
+        user_id=graphene.ID(required=True),
+        limit=graphene.Int(),
+        required=True,
+        description='Admin: cached recommendation list for a given user (requires ADMIN role).',
+    )
 
     @staticmethod
     def resolve_admin_accounts(root, info, first=None, after_id=None, search=None, active=None, role=None):
@@ -141,6 +163,15 @@ class AccountAdministrationQuery(graphene.ObjectType):
         batch = list(rows[:size + 1])
         return dict(events=batch[:size], has_next_page=len(batch) > size,
                     end_id=batch[min(size, len(batch)) - 1].pk if batch else None)
+
+    # ── Personalization resolvers ─────────────────────────────────────────────
+    @staticmethod
+    def resolve_admin_user_activity(root, info, user_id, type=None, first=None, before_id=None):
+        return resolve_admin_user_activity(root, info, user_id, type=type, first=first, before_id=before_id)
+
+    @staticmethod
+    def resolve_admin_user_recommendations(root, info, user_id, limit=10):
+        return resolve_admin_user_recommendations(root, info, user_id, limit=limit)
 
 
 @transaction.atomic
