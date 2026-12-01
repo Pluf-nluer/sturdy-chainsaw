@@ -12,6 +12,27 @@ from .onboarding_schema import SellerApplicationVersionQuery, SellerApplicationV
 class SellerApplicationType(DjangoObjectType):
     """Private onboarding details visible to the owner or authorized reviewer."""
 
+    applicant_id = graphene.ID(required=True)
+    applicant_username = graphene.String(required=True)
+    applicant_email = graphene.String(required=True)
+    applicant_display_name = graphene.String(required=True)
+
+    @staticmethod
+    def resolve_applicant_id(root, info):
+        return root.user_id
+
+    @staticmethod
+    def resolve_applicant_username(root, info):
+        return root.user.username
+
+    @staticmethod
+    def resolve_applicant_email(root, info):
+        return root.user.email
+
+    @staticmethod
+    def resolve_applicant_display_name(root, info):
+        return root.user.display_name or root.user.username
+
     class Meta:
         model = SellerApplication
         fields = ('id', 'store_name', 'legal_name', 'business_registration', 'country',

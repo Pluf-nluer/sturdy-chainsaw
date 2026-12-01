@@ -24,7 +24,7 @@ from apps.fuzcake.wallet import CAPACITY
 from . import orders, order_client, cancellations, order_governance as governance
 from .demo_shipping import reference, digest
 from .models import (OrderPlacement, OrderReceiptConfirmation, OrderCancellationRequest,
-    OrderCancellationExecution, SellerOrderWork, WalletOrderPayment as Payment,
+    OrderCancellationExecution, SellerOrderWork, DemoShipment, WalletOrderPayment as Payment,
     WalletPaymentEvent as Event, WalletSettlementCursor, WalletPaymentTermsVersion)
 
 METHOD='FUZCAKE_WALLET'
@@ -77,9 +77,11 @@ def owned(user,id,side):
 
 def delivery_fact(row):
     work=SellerOrderWork.objects.select_related('shipment').filter(entitlement__placement=row.placement,
-        entitlement__seller_id=row.seller_wallet.user_id,entitlement__store=row.store,mode='MANUAL',status='HANDED_OVER').first()
-    if work is None or work.shipment_id is None or work.shipment.mode!='MANUAL' or work.shipment.status!='DELIVERED':return None
-    shipment=work.shipment
+        entitlement__seller_id=row.seller_wallet.user_id,entitlement__store=row.store,status='HANDED_OVER').first()
+    shipment=work.shipment if (work and work.shipment_id and work.shipment.status=='DELIVERED') else None
+    if shipment is None:
+        shipment=DemoShipment.objects.filter(placement=row.placement,status='DELIVERED').order_by('-id').first()
+    if shipment is None or shipment.status!='DELIVERED':return None
     latest=shipment.events.order_by('-revision').first()
     if latest is None or latest.status!='DELIVERED' or latest.revision!=shipment.revision:return None
     previous=shipment.events.exclude(status='DELIVERED').order_by('-revision').first()

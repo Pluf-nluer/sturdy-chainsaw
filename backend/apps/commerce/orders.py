@@ -144,10 +144,22 @@ def native_order(value,placement):
     except (KeyError,TypeError,ValueError,InvalidOperation):invalid_provider()
 
 
+def _enrich_lines(row):
+    lines = (row.snapshot or {}).get('lines') or []
+    seller_lines = row.seller_snapshot if isinstance(row.seller_snapshot, list) else []
+    enriched = []
+    for idx, line in enumerate(lines):
+        item = dict(line)
+        if not item.get('product_id') and idx < len(seller_lines) and isinstance(seller_lines[idx], dict):
+            item['product_id'] = seller_lines[idx].get('product_id') or ''
+        enriched.append(item)
+    return enriched
+
+
 def project(row):
     """Local IDs identify only the caller's records; checkout/native order capabilities are excluded."""
     return dict(id=row.pk,client_reference=row.client_reference,status=row.state,payment_method=row.payment_method,failure_code=row.failure_code or None,
-        order={**row.snapshot,'created':parse_datetime(row.snapshot['created']),'updated_at':parse_datetime(row.snapshot['updated_at']),
+        order={**row.snapshot,'lines':_enrich_lines(row),'created':parse_datetime(row.snapshot['created']),'updated_at':parse_datetime(row.snapshot['updated_at']),
                'id':row.pk,'payment_method':row.payment_method,'observed_at':row.observed_at,'attention_reasons':row.attention_reasons} if row.snapshot else None,
         terms_snapshot=row.terms_snapshot,created_at=row.created_at,updated_at=row.updated_at)
 

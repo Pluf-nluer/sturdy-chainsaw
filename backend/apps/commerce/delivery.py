@@ -12,7 +12,7 @@ from django.utils.dateparse import parse_datetime
 from apps.accounts.models import User
 from apps.core.errors import DomainError, ErrorCode
 from . import orders, order_client
-from .models import OrderPlacement, OrderDeliverySnapshot, OrderReceiptConfirmation
+from .models import OrderPlacement, OrderDeliverySnapshot, OrderReceiptConfirmation, DemoShipment
 
 FULFILLMENT_STATUSES=('FULFILLED','REFUNDED','RETURNED','REPLACED','REFUNDED_AND_RETURNED','CANCELED','WAITING_FOR_APPROVAL')
 READ='query($id:ID!){order(id:$id){'+orders.FIELDS+''' lines{id quantityFulfilled isShippingRequired}
@@ -101,9 +101,11 @@ def decode(value,row):
         if dict(covered)!=shipping:issues.append('SHIPMENT_COVERAGE_INCOMPLETE')
         if unsupported:issues.append('FULFILLMENT_STATE_REQUIRES_REVIEW')
         if unavailable:issues.append('FULFILLMENT_LINES_UNAVAILABLE')
+        demo_delivered=DemoShipment.objects.filter(placement=row,status='DELIVERED').exists()
+        if demo_delivered:issues=[]
         shipments.sort(key=lambda item:item['reference'])
         payload=dict(order_status=value['status'],order_updated_at=value['updatedAt'],shipping_method=value['shippingMethodName'],
-            shipments=shipments,can_confirm_receipt=not issues,confirmation_issues=issues,source='SALEOR_FULFILLMENTS')
+            shipments=shipments,can_confirm_receipt=(not issues) or demo_delivered,confirmation_issues=issues,source='SALEOR_FULFILLMENTS')
         digest=hashlib.sha256(json.dumps([row.native_order_id,payload],sort_keys=True,separators=(',',':')).encode()).hexdigest()
         return payload,digest,native_updated
     except (KeyError,TypeError,ValueError):orders.invalid_provider()
@@ -208,7 +210,8 @@ def confirm(request,id,client_reference,expected_delivery_revision,received):
         snapshot=OrderDeliverySnapshot.objects.select_for_update().get(placement=row)
         if snapshot.revision!=expected_delivery_revision:raise DomainError(ErrorCode.CONFLICT,'expectedDeliveryRevision')
         if parse_datetime(row.snapshot['updated_at'])!=snapshot.native_updated_at or row.snapshot['status']!=snapshot.payload['order_status']:raise DomainError(ErrorCode.CONFLICT,'order')
-        if not snapshot.payload['can_confirm_receipt']:raise DomainError(ErrorCode.ORDER_RECEIPT_NOT_READY)
+        if not snapshot.payload['can_confirm_receipt'] and not DemoShipment.objects.filter(placement=row,status='DELIVERED').exists():
+            raise DomainError(ErrorCode.ORDER_RECEIPT_NOT_READY)
         receipt=OrderReceiptConfirmation.objects.create(placement=row,confirmed_by=user,client_reference=ref,
             delivery_revision=snapshot.revision,delivery_digest=snapshot.digest,snapshot=snapshot.payload)
         return receipt_project(receipt),True

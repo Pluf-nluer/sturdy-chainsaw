@@ -19,6 +19,7 @@ from apps.fuzcake.brands import catalog as fuzcake_brands
 from apps.fuzcake.community import posts as community_posts, comment_actions
 from apps.fuzcake.reviews import reviews as product_reviews, eligible as review_eligibility
 from apps.catalog import product_asset_views
+from apps.recommendations.views import recommendations as recommendations_api
 urlpatterns = [
     path("api/products/uploads/", product_asset_views.upload),
     path("api/products/media/actions/", product_asset_views.command),
@@ -67,4 +68,7 @@ urlpatterns = [
     path("health/live/", live), path("health/ready/", ready),
     path("auth/csrf/", csrf),
     path("graphql/", SafeGraphQLView.as_view(graphiql=settings.DEBUG)),
+    # ── Personalization / Recommendations ────────────────────────────────────
+    path('api/recommendations/', recommendations_api),
+    path('api/recommendations/refresh/', recommendations_api),
 ]
